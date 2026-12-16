@@ -33,23 +33,23 @@ const { lang, t } = Astro.props;
 </section>
 
 <article class="gs-content">
-	<section class="gs-section">
-		<h2>{t.gettingStarted.prerequisitesTitle}</h2>
+	<section class="gs-section" id="prerequisites">
+		<h2><a class="gs-anchor" href="#prerequisites">{t.gettingStarted.prerequisitesTitle}</a></h2>
 		<ul>
 			<li set:html={t.gettingStarted.prereq1} />
 			<li set:html={t.gettingStarted.prereq2} />
 		</ul>
 	</section>
-	<section class="gs-section">
-		<h2>{t.gettingStarted.step1Title}</h2>
+	<section class="gs-section" id="install">
+		<h2><a class="gs-anchor" href="#install">{t.gettingStarted.step1Title}</a></h2>
 		<p set:html={t.gettingStarted.step1Desc} />
 
 		<div class="gs-tabs" id="install-tabs">
 			<div class="gs-tab-bar" role="tablist">
-				<button class="gs-tab active" role="tab" aria-selected="true" aria-controls="panel-installer" id="tab-installer">{t.gettingStarted.step1TabInstaller}</button>
-				<button class="gs-tab" role="tab" aria-selected="false" aria-controls="panel-compose" id="tab-compose">{t.gettingStarted.step1TabCompose}</button>
+				<button type="button" class="gs-tab" role="tab" aria-selected="true" tabindex="0" aria-controls="panel-installer" id="tab-installer">{t.gettingStarted.step1TabInstaller}</button>
+				<button type="button" class="gs-tab" role="tab" aria-selected="false" tabindex="-1" aria-controls="panel-compose" id="tab-compose">{t.gettingStarted.step1TabCompose}</button>
 			</div>
-			<div class="gs-tab-panel active" role="tabpanel" id="panel-installer" aria-labelledby="tab-installer">
+			<div class="gs-tab-panel" role="tabpanel" id="panel-installer" aria-labelledby="tab-installer">
 				<p class="gs-os-label">Linux / macOS / WSL2:</p>
 				<pre><code>curl -fsSL https://raw.githubusercontent.com/labsai/EDDI/main/install.sh | bash</code></pre>
 				<p class="gs-os-label">Windows (PowerShell):</p>
@@ -57,7 +57,7 @@ const { lang, t } = Astro.props;
 Unblock-File .\\install.ps1
 .\\install.ps1`}</code></pre>
 			</div>
-			<div class="gs-tab-panel" role="tabpanel" id="panel-compose" aria-labelledby="tab-compose">
+			<div class="gs-tab-panel" role="tabpanel" id="panel-compose" hidden aria-labelledby="tab-compose">
 				<p set:html={t.gettingStarted.step1ComposeDesc} />
 				<pre><code>{`git clone https://github.com/labsai/EDDI.git
 cd EDDI
@@ -69,15 +69,15 @@ docker compose up`}</code></pre>
 
 		<p set:html={t.gettingStarted.step1After} />
 	</section>
-	<section class="gs-section">
-		<h2>{t.gettingStarted.step2Title}</h2>
+	<section class="gs-section" id="connect-mcp">
+		<h2><a class="gs-anchor" href="#connect-mcp">{t.gettingStarted.step2Title}</a></h2>
 		<p set:html={t.gettingStarted.step2Desc} />
 		<div class="gs-tabs" id="mcp-tabs">
 		<div class="gs-tab-bar" role="tablist">
-			<button class="gs-tab active" role="tab" aria-selected="true" aria-controls="panel-mcp-direct" id="tab-mcp-direct">{t.gettingStarted.step2TabDirect}</button>
-			<button class="gs-tab" role="tab" aria-selected="false" aria-controls="panel-mcp-claude" id="tab-mcp-claude">{t.gettingStarted.step2TabClaude}</button>
+			<button type="button" class="gs-tab" role="tab" aria-selected="true" tabindex="0" aria-controls="panel-mcp-direct" id="tab-mcp-direct">{t.gettingStarted.step2TabDirect}</button>
+			<button type="button" class="gs-tab" role="tab" aria-selected="false" tabindex="-1" aria-controls="panel-mcp-claude" id="tab-mcp-claude">{t.gettingStarted.step2TabClaude}</button>
 		</div>
-		<div class="gs-tab-panel active" role="tabpanel" id="panel-mcp-direct" aria-labelledby="tab-mcp-direct">
+		<div class="gs-tab-panel" role="tabpanel" id="panel-mcp-direct" aria-labelledby="tab-mcp-direct">
 			<p set:html={t.gettingStarted.step2DirectNote} />
 			<pre><code>{`{
   "mcpServers": {
@@ -87,7 +87,7 @@ docker compose up`}</code></pre>
   }
 }`}</code></pre>
 		</div>
-		<div class="gs-tab-panel" role="tabpanel" id="panel-mcp-claude" aria-labelledby="tab-mcp-claude">
+		<div class="gs-tab-panel" role="tabpanel" id="panel-mcp-claude" hidden aria-labelledby="tab-mcp-claude">
 			<p set:html={t.gettingStarted.step2ClaudeNote} />
 			<pre><code>{`{
   "mcpServers": {
@@ -104,34 +104,34 @@ docker compose up`}</code></pre>
 		<p class="gs-tip" set:html={t.gettingStarted.step2OAuthNote} />
 		<p set:html={t.gettingStarted.step2DocsLink} />
 	</section>
-	<section class="gs-section">
-		<h2>{t.gettingStarted.step3Title}</h2>
+	<section class="gs-section" id="vault">
+		<h2><a class="gs-anchor" href="#vault">{t.gettingStarted.step3Title}</a></h2>
 		<p set:html={t.gettingStarted.step3VaultIntro} />
 		<div class="gs-tabs" id="vault-tabs">
 			<div class="gs-tab-bar" role="tablist">
-				<button class="gs-tab active" role="tab" aria-selected="true" aria-controls="panel-vault-rest" id="tab-vault-rest">REST API</button>
-				<button class="gs-tab" role="tab" aria-selected="false" aria-controls="panel-vault-ui" id="tab-vault-ui">Manager UI</button>
+				<button type="button" class="gs-tab" role="tab" aria-selected="true" tabindex="0" aria-controls="panel-vault-rest" id="tab-vault-rest">REST API</button>
+				<button type="button" class="gs-tab" role="tab" aria-selected="false" tabindex="-1" aria-controls="panel-vault-ui" id="tab-vault-ui">Manager UI</button>
 			</div>
-			<div class="gs-tab-panel active" role="tabpanel" id="panel-vault-rest" aria-labelledby="tab-vault-rest">
+			<div class="gs-tab-panel" role="tabpanel" id="panel-vault-rest" aria-labelledby="tab-vault-rest">
 				<pre><code>{`curl -X PUT http://localhost:7070/secretstore/secrets/default/my-anthropic-key \\
   -H "Content-Type: application/json" \\
   -d '{"value": "sk-ant-your-actual-key", "description": "Anthropic API key"}'`}</code></pre>
 			</div>
-			<div class="gs-tab-panel" role="tabpanel" id="panel-vault-ui" aria-labelledby="tab-vault-ui">
+			<div class="gs-tab-panel" role="tabpanel" id="panel-vault-ui" hidden aria-labelledby="tab-vault-ui">
 				<p set:html={t.gettingStarted.step3VaultUiDesc} />
 			</div>
 		</div>
 		<p class="gs-tip" set:html={t.gettingStarted.step3VaultTip} />
 	</section>
-	<section class="gs-section">
-		<h2>{t.gettingStarted.step4Title}</h2>
+	<section class="gs-section" id="create-agent">
+		<h2><a class="gs-anchor" href="#create-agent">{t.gettingStarted.step4Title}</a></h2>
 		<p set:html={t.gettingStarted.step4Desc} />
 		<div class="gs-tabs" id="agent-tabs">
 			<div class="gs-tab-bar" role="tablist">
-				<button class="gs-tab active" role="tab" aria-selected="true" aria-controls="panel-agent-mcp" id="tab-agent-mcp">MCP</button>
-				<button class="gs-tab" role="tab" aria-selected="false" aria-controls="panel-agent-rest" id="tab-agent-rest">REST API</button>
+				<button type="button" class="gs-tab" role="tab" aria-selected="true" tabindex="0" aria-controls="panel-agent-mcp" id="tab-agent-mcp">MCP</button>
+				<button type="button" class="gs-tab" role="tab" aria-selected="false" tabindex="-1" aria-controls="panel-agent-rest" id="tab-agent-rest">REST API</button>
 			</div>
-			<div class="gs-tab-panel active" role="tabpanel" id="panel-agent-mcp" aria-labelledby="tab-agent-mcp">
+			<div class="gs-tab-panel" role="tabpanel" id="panel-agent-mcp" aria-labelledby="tab-agent-mcp">
 				<pre><code>{`setup_agent(
   agentName: "My first agent",
   systemPrompt: "You are a helpful assistant that answers questions clearly.",
@@ -140,7 +140,7 @@ docker compose up`}</code></pre>
   apiKey: "\${vault:my-anthropic-key}"
 )`}</code></pre>
 			</div>
-			<div class="gs-tab-panel" role="tabpanel" id="panel-agent-rest" aria-labelledby="tab-agent-rest">
+			<div class="gs-tab-panel" role="tabpanel" id="panel-agent-rest" hidden aria-labelledby="tab-agent-rest">
 				<pre><code>{`curl -X POST http://localhost:7070/administration/agents/setup \\
   -H "Content-Type: application/json" \\
   -d '{
@@ -155,17 +155,17 @@ docker compose up`}</code></pre>
 		<p>{t.gettingStarted.step4After}</p>
 		<p class="gs-tip" set:html={t.gettingStarted.step4Operator} />
 	</section>
-	<section class="gs-section">
-		<h2>{t.gettingStarted.step5Title}</h2>
+	<section class="gs-section" id="chat">
+		<h2><a class="gs-anchor" href="#chat">{t.gettingStarted.step5Title}</a></h2>
 		<div class="gs-tabs" id="chat-tabs">
 			<div class="gs-tab-bar" role="tablist">
-				<button class="gs-tab active" role="tab" aria-selected="true" aria-controls="panel-chat-mcp" id="tab-chat-mcp">MCP</button>
-				<button class="gs-tab" role="tab" aria-selected="false" aria-controls="panel-chat-rest" id="tab-chat-rest">REST API</button>
+				<button type="button" class="gs-tab" role="tab" aria-selected="true" tabindex="0" aria-controls="panel-chat-mcp" id="tab-chat-mcp">MCP</button>
+				<button type="button" class="gs-tab" role="tab" aria-selected="false" tabindex="-1" aria-controls="panel-chat-rest" id="tab-chat-rest">REST API</button>
 			</div>
-			<div class="gs-tab-panel active" role="tabpanel" id="panel-chat-mcp" aria-labelledby="tab-chat-mcp">
+			<div class="gs-tab-panel" role="tabpanel" id="panel-chat-mcp" aria-labelledby="tab-chat-mcp">
 				<pre><code>{`chat_with_agent(agentId: "<your-agent-id>", message: "Hello! What can you do?")`}</code></pre>
 			</div>
-			<div class="gs-tab-panel" role="tabpanel" id="panel-chat-rest" aria-labelledby="tab-chat-rest">
+			<div class="gs-tab-panel" role="tabpanel" id="panel-chat-rest" hidden aria-labelledby="tab-chat-rest">
 				<pre><code>{`# Start a conversation and send a message
 curl -X POST http://localhost:7070/agents/<your-agent-id>/start \\
   -H "Content-Type: application/json" \\
@@ -173,20 +173,20 @@ curl -X POST http://localhost:7070/agents/<your-agent-id>/start \\
 			</div>
 		</div>
 	</section>
-	<section class="gs-section border-b-0 pb-0">
-		<h2>{t.gettingStarted.step6Title}</h2>
+	<section class="gs-section border-b-0 pb-0" id="manager">
+		<h2><a class="gs-anchor" href="#manager">{t.gettingStarted.step6Title}</a></h2>
 		<p set:html={t.gettingStarted.step6Desc} />
 		<div class="mt-8 mb-8 premium-image-wrapper premium-image-wrapper--shot mx-auto max-w-4xl shadow-2xl">
 			<Image src={managerImage} alt={t.gettingStarted.managerImageAlt} widths={[800, 1400]} sizes="(max-width: 900px) 100vw, 896px" loading="lazy" decoding="async" class="w-full h-auto block rounded-[1.25rem]" />
 		</div>
 	</section>
-	<section class="gs-section">
-		<h2>{t.gettingStarted.installerOptionsTitle}</h2>
+	<section class="gs-section" id="installer-options">
+		<h2><a class="gs-anchor" href="#installer-options">{t.gettingStarted.installerOptionsTitle}</a></h2>
 		<p>{t.gettingStarted.installerOptionsDesc}</p>
 		<ul>{t.gettingStarted.installerFlags.map((flag) => <li set:html={flag} />)}</ul>
 	</section>
-	<section class="gs-section">
-		<h2>{t.gettingStarted.updateTitle}</h2>
+	<section class="gs-section" id="update">
+		<h2><a class="gs-anchor" href="#update">{t.gettingStarted.updateTitle}</a></h2>
 		<p set:html={t.gettingStarted.updateDesc} />
 		<pre><code>eddi update</code></pre>
 		<p set:html={t.gettingStarted.updateFallback} />
@@ -194,8 +194,8 @@ curl -X POST http://localhost:7070/agents/<your-agent-id>/start \\
 docker compose --env-file .env -f docker-compose.yml pull
 docker compose --env-file .env -f docker-compose.yml up -d`}</code></pre>
 	</section>
-	<section class="gs-section">
-		<h2>{t.gettingStarted.k8sTitle}</h2>
+	<section class="gs-section" id="kubernetes">
+		<h2><a class="gs-anchor" href="#kubernetes">{t.gettingStarted.k8sTitle}</a></h2>
 		<p>{t.gettingStarted.k8sDesc}</p>
 		<pre><code>kubectl apply -f https://raw.githubusercontent.com/labsai/EDDI/main/k8s/quickstart.yaml</code></pre>
 		<p set:html={t.gettingStarted.k8sOptions} />
@@ -246,6 +246,9 @@ docker compose --env-file .env -f docker-compose.yml up -d`}</code></pre>
 	html[data-theme='dark'] .gs-content pre { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); }
 	html[data-theme='light'] .gs-content pre { background: #f5f6f8; border: 1px solid rgba(0, 0, 0, 0.08); }
 	.gs-section { margin-bottom: 3rem; padding-bottom: 3rem; border-bottom: 1px solid var(--color-border); }
+	.gs-section[id] { scroll-margin-top: calc(var(--total-header-height, 6rem) + 1rem); }
+	.gs-anchor { color: inherit; text-decoration: none; }
+	.gs-anchor:hover::after, .gs-anchor:focus-visible::after { content: '#'; margin-inline-start: 0.5rem; color: var(--color-accent); font-weight: 400; }
 	.gs-next-steps { margin-top: 2rem; }
 	.gs-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
 	.gs-card { display: block; padding: 1.25rem; border-radius: 0.75rem; text-decoration: none; transition: all 0.3s ease; }
@@ -260,9 +263,7 @@ docker compose --env-file .env -f docker-compose.yml up -d`}</code></pre>
 	.gs-tab-bar { display: flex; gap: 0; border-bottom: 1px solid var(--color-border); margin-bottom: 1.25rem; }
 	.gs-tab { background: none; border: none; padding: 0.625rem 1.25rem; font-size: 0.875rem; font-weight: 600; color: var(--color-text-muted); cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.2s ease; font-family: inherit; }
 	.gs-tab:hover { color: var(--color-text); }
-	.gs-tab.active { color: var(--color-accent); border-bottom-color: var(--color-accent); }
-	.gs-tab-panel { display: none; }
-	.gs-tab-panel.active { display: block; }
+	.gs-tab[aria-selected='true'] { color: var(--color-accent); border-bottom-color: var(--color-accent); }
 	.gs-os-label { font-size: 0.8125rem; font-weight: 600; color: var(--color-text); margin: 0 0 0.375rem; }
 	.gs-os-label + pre { margin-bottom: 1rem; }
 	.gs-tip { font-size: 0.8125rem; line-height: 1.6; padding: 0.75rem 1rem; border-radius: 0.5rem; margin: 0 0 1rem; border-inline-start: 3px solid var(--color-accent); }
@@ -271,22 +272,12 @@ docker compose --env-file .env -f docker-compose.yml up -d`}</code></pre>
 </style>
 
 <script>
-	document.addEventListener('DOMContentLoaded', () => {
-		document.querySelectorAll('.gs-tabs').forEach(tabContainer => {
-			const tabBar = tabContainer.querySelector('.gs-tab-bar');
-			if (!tabBar) return;
-			tabBar.addEventListener('click', (e) => {
-				const tab = (e.target as HTMLElement).closest('.gs-tab');
-				if (!tab) return;
-				const tabs = tabBar.querySelectorAll('.gs-tab');
-				const panels = tabContainer.querySelectorAll('.gs-tab-panel');
-				tabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
-				panels.forEach(p => p.classList.remove('active'));
-				tab.classList.add('active');
-				tab.setAttribute('aria-selected', 'true');
-				const panelId = tab.getAttribute('aria-controls');
-				if (panelId) document.getElementById(panelId)?.classList.add('active');
-			});
-		});
-	});
+	import { initTabs } from '../../scripts/tabs';
+	// astro:page-load, not DOMContentLoaded: the latter never fires when this page is
+	// reached through a ClientRouter soft navigation, which left the tabs dead.
+	// One initTabs call per tablist; it collects every [role=tab] under its root.
+	function initGettingStartedTabs() {
+		document.querySelectorAll<HTMLElement>('.gs-tabs').forEach(initTabs);
+	}
+	document.addEventListener('astro:page-load', initGettingStartedTabs);
 </script>

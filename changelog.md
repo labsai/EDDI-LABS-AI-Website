@@ -4,6 +4,12 @@ All notable changes to the EDDI website will be documented in this file.
 
 ## [Unreleased]
 
+### 🧭 Getting Started: Working Tabs and Section Links
+
+- **Tabs did nothing after an in-site navigation** (all five tab groups, all 11 locales). The page bound its click handlers on `DOMContentLoaded`, which does not fire when the page is reached through the `ClientRouter` (e.g. Home → Get Started), so only a hard reload gave working tabs. The page now uses the shared `initTabs` (`src/scripts/tabs.ts`) on `astro:page-load`, like the hero quickstart and the config side-by-side. That also adds arrow / Home / End keyboard navigation and a roving tabindex.
+- Tab state is carried by `aria-selected` and the `hidden` attribute instead of an `.active` class.
+- **Section anchors**: every section has an id and its heading links to itself (a `#` appears on hover and focus). Ids are fixed English words, the same in every locale: `#prerequisites`, `#install`, `#connect-mcp`, `#vault`, `#create-agent`, `#chat`, `#manager`, `#installer-options`, `#update`, `#kubernetes`. Sections get the usual `scroll-margin-top`, so a target lands below the fixed header and banner.
+
 ### 🔗 Features Overview Fix and Cross-Linking
 
 - **Features overview, Model Cascading card**: the card was an `<a>` whose description has its own "evidence" link. Nested anchors make the parser close the card early, so the text spilled into the next grid cell (all 11 locales). Cards are now `FeatureCard`: a div whose title link is stretched over the card, with links in the description raised above it. Each linked card shows an arrow (flipped in RTL).
