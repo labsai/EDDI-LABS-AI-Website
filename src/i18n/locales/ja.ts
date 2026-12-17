@@ -27,7 +27,7 @@ const ja: TranslationSchema = {
 		securityFirst: 'セキュリティファースト',
 		securityFirstDesc: 'Vault、監査証跡、eval()なし',
 		performance: 'パフォーマンス',
-		performanceDesc: '数百万の並列スレッド',
+		performanceDesc: 'Java 25仮想スレッド',
 		multiAgent: 'マルチエージェント',
 		multiAgentDesc: 'グループコラボレーションとインテントルーティング',
 		observability: 'オブザーバビリティ',
@@ -194,7 +194,7 @@ const ja: TranslationSchema = {
 		sol4Title: 'オブザーバビリティ',
 		sol4Desc: 'すべてのパイプラインステップは<strong>不変の監査証跡</strong>に記録されます、トークン、コスト、タイミング、ツール呼び出し。完全なCQRSテレメトリ台帳。',
 		sol5Title: 'エンタープライズ並行性',
-		sol5Desc: 'エンタープライズランタイム上に構築された<strong>数百万の軽量スレッド</strong>、I/OバウンドなLLMワークロード向け。イベントループのブロッキングなし、シングルスレッドのボトルネックなし。',
+		sol5Desc: 'エンタープライズランタイム上に構築された<strong>軽量な仮想スレッド</strong>、I/OバウンドなLLMワークロード向け。イベントループのブロッキングなし、シングルスレッドのボトルネックなし。',
 		sol6Title: 'マルチエージェントオーケストレーション',
 		sol6Desc: 'インテントベースのエージェントディスカバリー、マネージド会話、そして<strong>グループコラボレーション</strong>：エージェントが7つのスタイルで議論し、投票し、共有の成果物を共同編集し、人間にも議論の席を用意します。',
 		trustedTitle: '信頼と認証',
@@ -259,7 +259,7 @@ const ja: TranslationSchema = {
 			'Model Context Protocol（MCP）は、Claude Desktop、IDEプラグイン、カスタムクライアントなどのAIアシスタントが外部ツールとプログラム的に対話できるオープンスタンダードです。EDDIは会話管理、エージェント管理、グループディスカッション、人間による承認、セットアップ自動化、スケジュール管理、診断にわたる108のMCPツールを公開しています。',
 		faq5Q: 'EDDIは本番ワークロードでFlowiseやn8nの代替になりますか？',
 		faq5A:
-			'EDDIはエンタープライズグレードのアーキテクチャで同様のビジュアルビルディング目的を果たします。Flowiseやn8nとは異なり、EDDIは<code>eval()</code>やコードブロックを使用せず、エンタープライズグレードの並行性のために数百万の軽量仮想スレッドを実行し、OIDC/Keycloak認証をサポートし、MongoDBまたはPostgreSQLにデータを保存します。規制産業向けに設計されています。',
+			'EDDIはエンタープライズグレードのアーキテクチャで同様のビジュアルビルディング目的を果たします。Flowiseやn8nとは異なり、EDDIは<code>eval()</code>やコードブロックを使用せず、並行処理に軽量な仮想スレッドを使用し、OIDC/Keycloak認証をサポートし、MongoDBまたはPostgreSQLにデータを保存します。規制産業向けに設計されています。',
 		faq6Q: 'EDDIは「Eddie AI」や「Eddy」という名前の他の製品と関係がありますか？',
 		faq6A: 'いいえ。EDDI（<a href="https://eddi.technology" target="_blank" rel="noopener">LABS.AI</a>による）は、Java/Quarkus上に構築されたセルフホスト型の<strong>AIエージェント管理システム</strong>です。ビデオ編集ツール、HRソフトウェア、チャットボットビルダーなど、似た名前の他製品とは無関係です。',
 		faq7Q: 'EDDIは、AWS BedrockやAzure AI StudioなどのクラウドAIプラットフォームとどう違いますか？',
@@ -399,7 +399,7 @@ const ja: TranslationSchema = {
 		securityCardTitle: '🔐 セキュリティファースト',
 		securityCardDesc: '<code>eval()</code>なし、Vault統合、パストラバーサル保護、OIDC/Keycloak、ユーザーごとのワークスペース、<strong>暗号化監査証跡</strong>。',
 		perfCardTitle: '🚀 パフォーマンス',
-		perfCardDesc: 'エンタープライズランタイムによる<strong>数百万の軽量スレッド</strong>、I/OバウンドLLMワークロード向け。',
+		perfCardDesc: 'エンタープライズランタイムによる<strong>軽量な仮想スレッド</strong>、I/OバウンドLLMワークロード向け。',
 		multiCardTitle: '🤖 マルチエージェント',
 		multiCardDesc: 'インテントベースのディスカバリー、マネージド会話、そして投票、共有アーティファクト、人間のメンバー参加に対応した<strong>グループコラボレーション</strong>。',
 
@@ -700,7 +700,7 @@ const ja: TranslationSchema = {
 		},
 		performance: {
 			title: 'エンタープライズパフォーマンス',
-			description: 'QuarkusでのJava 25仮想スレッド、I/OバウンドLLMワークロードのための数百万の軽量スレッド、サブセカンド起動時間。',
+			description: 'Quarkus上のJava 25仮想スレッド。言語モデル、ツール、データベースの待機に大半の時間を費やすAIエージェントのために構築。',
 			heading1: 'スケール向けに構築',
 			para1:
 				'EDDIは<strong>Java 25とQuarkus</strong>で稼働し、仮想スレッド（Project Loom）を活用した大規模I/O並行性を実現。Node.jsのイベントループとは異なり、仮想スレッドは最小限のオーバーヘッドで真のマルチスレッド並列性を提供。',
@@ -709,7 +709,7 @@ const ja: TranslationSchema = {
 			vtPara2: 'Java仮想スレッドはこれをエレガントに解決します。',
 			heading2: 'パフォーマンスハイライト',
 			items: [
-				'<strong>仮想スレッド</strong>、並行LLM呼び出しのための数百万の軽量スレッド',
+				'<strong>仮想スレッド</strong>、並行LLM呼び出しのための軽量スレッド。各スレッドはI/O待機中に処理を譲渡',
 				'<strong>Quarkusランタイム</strong>、開発モードのホットリロードを備え、コンテナ向けに最適化されたクラウドネイティブJava。従来のJVMスタックと比べて大幅に高いスループット、高速な起動、より小さなメモリフットプリントを実現',
 				'<strong>Loom対応コネクションプール</strong>、Agroalコネクションプーリングは、仮想スレッドワークロード下で従来のプールに影響するThreadLocalボトルネックを回避',
 				'<strong>NATS JetStream</strong>、イベント駆動アーキテクチャによる水平スケーリング',
@@ -720,7 +720,7 @@ const ja: TranslationSchema = {
 			],
 			benchTitle: 'コンテキストにおけるパフォーマンス',
 			benchPara: 'すべてのシナリオで勝つランタイムはありません。純粋なI/Oルーティングに特化したシナリオではNode.jsがJavaを上回ることもありますが、CPU集約型タスクを含むワークロードでは一貫してJavaが優位です、これはまさにAIエージェントが必要とするものです。最新のエージェントは、<strong>大量のI/O</strong>（LLM API呼び出し、ベクトルクエリ）と<strong>集約的な計算</strong>（データ変換、ルーティングロジック、埋め込み処理、コンフィデンス評価）の複雑な組み合わせを実行します。この混合ワークロードのプロファイルこそ、Quarkus上の仮想スレッドが最大の強みを発揮する領域です。',
-			benchPara2: 'EDDIのアーキテクチャはこの現実に合わせて意図的に最適化されています：I/O中心のエージェントオーケストレーション層には仮想スレッドを備えたQuarkusを採用し、高い仮想スレッド並行性の下で従来のプーリングライブラリに見られるThreadLocal競合の問題を回避するLoom対応コネクションプール（Agroal）と組み合わせています。',
+			benchPara2: 'EDDIのアーキテクチャはこの現実に合わせて意図的に最適化されています：I/O中心のエージェントオーケストレーション層には仮想スレッドを備えたQuarkusを採用し、高い仮想スレッド並行性の下で従来のプーリングライブラリに見られるThreadLocal競合の問題を回避するLoom対応コネクションプール（Agroal）と組み合わせています。実測値は<a href="/ja/benchmarks/">EDDI性能ベンチマーク</a>をご覧ください。',
 		},
 		multiAgent: {
 			title: 'マルチエージェントオーケストレーション',
@@ -979,7 +979,7 @@ const ja: TranslationSchema = {
 			rfpDesc: 'AIエージェントオーケストレーションプラットフォームを評価する際、本番グレードのインフラと脆弱なプロトタイプを分けるのは、次の質問です：',
 			rfpItems: [
 				{ category: 'アーキテクチャ', question: 'プラットフォームはランタイムでユーザー提供コードを実行しますか？', eddiAnswer: 'いいえ。EDDIは宣言的なJSON設定のみを使用します。' },
-				{ category: 'パフォーマンス', question: '数千の並行エージェント会話をどのように処理しますか？', eddiAnswer: 'Java 25仮想スレッドが真のOSレベル並列性を提供します。' },
+				{ category: 'パフォーマンス', question: '数千の並行エージェント会話をどのように処理しますか？', eddiAnswer: 'Java 25仮想スレッドにより、会話ごとにOSスレッドを占有することなく、多数の会話が同時にモデルやツールの応答を待てます。' },
 				{ category: '統合', question: 'エージェントはオープンスタンダードを通じて外部ツールを利用できますか？', eddiAnswer: '108のMCPツール、A2Aプロトコル、OpenAPI 3.1、OAuth 2.0/OIDC。さらに任意のOpenAIクライアント向けのOpenAI互換API。' },
 				{ category: 'データプライバシー', question: 'データ主体の権利はどのように実装されていますか？', eddiAnswer: '統一REST APIが5つのデータストア全体にカスケード。15以上のフレームワークに対応。' },
 				{ category: 'セキュリティ', question: 'プラットフォームのアーキテクチャ上のセキュリティ態勢は？', eddiAnswer: '動的コード実行なし。OIDC/Keycloak、AES-256-GCM Vault、HMAC-SHA256監査証跡。' },
@@ -1034,7 +1034,7 @@ const ja: TranslationSchema = {
 			builderComparisonTitle: 'アーキテクチャ比較',
 			builderComparisonHeaders: { dimension: '項目', builders: 'ビジュアルノードビルダー', eddi: 'EDDI' },
 			builderComparisonRows: [
-			{ dimension: 'ランタイム', builders: 'Node.jsのシングルスレッドイベントループ', eddi: '数百万の仮想スレッドを備えたJVM' },
+			{ dimension: 'ランタイム', builders: 'Node.jsのシングルスレッドイベントループ', eddi: '仮想スレッドを備えたJVM' },
 			{ dimension: '並行性モデル', builders: '非同期コールバック、CPU集約型タスクでブロック', eddi: '真のOSレベル並列性、仮想スレッドはI/O待機中にシームレスに処理を譲渡' },
 			{ dimension: 'コード実行', builders: '動的なeval() / コードブロック', eddi: 'eval()ゼロ、宣言的JSONのみ' },
 			{ dimension: 'セキュリティ', builders: '主要プラットフォームで重大なCVEが公に文書化', eddi: '設計上、動的コード実行なし' },

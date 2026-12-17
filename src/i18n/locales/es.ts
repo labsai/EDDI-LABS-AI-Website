@@ -28,7 +28,7 @@ const es: TranslationSchema = {
 		securityFirst: 'Diseñado para la seguridad',
 		securityFirstDesc: 'Vault, auditoría, sin eval()',
 		performance: 'Rendimiento',
-		performanceDesc: 'Millones de hilos concurrentes',
+		performanceDesc: 'Hilos virtuales de Java 25',
 		multiAgent: 'Agentes múltiples',
 		multiAgentDesc: 'Colaboración en grupo y enrutamiento por intenciones',
 		observability: 'Observabilidad',
@@ -204,7 +204,7 @@ const es: TranslationSchema = {
 			'Cada paso del pipeline se registra con una <strong>traza de auditoría inmutable</strong>: uso de tokens, coste, tiempo y uso de herramientas. Registro telemétrico CQRS.',
 		sol5Title: 'Concurrencia empresarial',
 		sol5Desc:
-			'Construido sobre un runtime de nivel empresarial con <strong>millones de hilos ligeros</strong> para cargas de LLM dependientes de E/S. Sin bloqueos en el bucle de eventos, sin los cuellos de botella del nodo único.',
+			'Construido sobre un runtime de nivel empresarial con <strong>hilos virtuales ligeros</strong> para cargas de LLM dependientes de E/S. Sin bloqueos en el bucle de eventos, sin los cuellos de botella del nodo único.',
 		sol6Title: 'Orquestación de múltiples agentes',
 		sol6Desc:
 			'Descubrimiento de agentes basado en intención, conversaciones administradas y <strong>colaboración en grupo</strong>: los agentes deliberan en siete estilos, votan, coeditan productos de trabajo compartidos y dan a las personas un lugar en la mesa.',
@@ -270,7 +270,7 @@ const es: TranslationSchema = {
 			'El Model Context Protocol (MCP) es un estándar abierto que permite a los asistentes de IA como Claude Desktop, los plugins de IDE y los clientes personalizados interactuar con herramientas externas de forma programática. EDDI expone 108 herramientas MCP que abarcan la gestión de conversaciones, la administración de agentes, las discusiones grupales, las aprobaciones humanas, la automatización de configuración, la planificación de tareas y el diagnóstico.',
 		faq5Q: '¿Puede EDDI sustituir a Flowise o n8n en entornos de producción?',
 		faq5A:
-			'EDDI cumple un propósito similar de construcción visual, pero con una arquitectura de nivel empresarial. A diferencia de Flowise y n8n, EDDI no utiliza <code>eval()</code> ni bloques de ejecución de código, ejecuta millones de hilos virtuales ligeros para concurrencia de nivel empresarial, soporta autenticación OIDC/Keycloak y almacena datos en MongoDB o PostgreSQL. Está diseñado para industrias reguladas.',
+			'EDDI cumple un propósito similar de construcción visual, pero con una arquitectura de nivel empresarial. A diferencia de Flowise y n8n, EDDI no utiliza <code>eval()</code> ni bloques de ejecución de código, utiliza hilos virtuales ligeros para la concurrencia, soporta autenticación OIDC/Keycloak y almacena datos en MongoDB o PostgreSQL. Está diseñado para industrias reguladas.',
 		faq6Q: '¿Está EDDI relacionado con "Eddie AI" u otros productos llamados "Eddy"?',
 		faq6A: 'No. EDDI (de <a href="https://eddi.technology" target="_blank" rel="noopener">LABS.AI</a>) es un <strong>sistema de gestión de agentes de IA</strong> autoalojado construido sobre Java/Quarkus. No está relacionado con herramientas de edición de video, software de RRHH, constructores de chatbots u otros productos con nombres similares.',
 		faq7Q: '¿Cómo se compara EDDI con plataformas de IA en la nube como AWS Bedrock o Azure AI Studio?',
@@ -417,7 +417,7 @@ const es: TranslationSchema = {
 		securityCardDesc:
 			'Sin <code>eval()</code>, integración con Vault, protección contra path traversal, OIDC/Keycloak, espacios de trabajo por usuario, <strong>pistas de auditoría criptográficas</strong>.',
 		perfCardTitle: '🚀 Rendimiento',
-		perfCardDesc: 'Runtime de nivel empresarial con <strong>millones de hilos ligeros</strong> para cargas de trabajo LLM vinculadas a E/S.',
+		perfCardDesc: 'Runtime de nivel empresarial con <strong>hilos virtuales ligeros</strong> para cargas de trabajo LLM vinculadas a E/S.',
 		multiCardTitle: '🤖 Multi-agente',
 		multiCardDesc:
 			'Descubrimiento basado en intenciones, conversaciones gestionadas y <strong>colaboración en grupo</strong> con votaciones, artefactos compartidos y personas como miembros.',
@@ -736,7 +736,7 @@ const es: TranslationSchema = {
 		performance: {
 			title: 'Rendimiento empresarial',
 			description:
-				'Hilos virtuales Java 25 sobre Quarkus, millones de hilos ligeros para cargas de trabajo LLM vinculadas a E/S con tiempos de arranque inferiores al segundo.',
+				'Hilos virtuales de Java 25 sobre Quarkus, pensados para agentes de IA que pasan la mayor parte del tiempo esperando a modelos de lenguaje, herramientas y bases de datos.',
 			heading1: 'Diseñado para escalar',
 			para1:
 				'EDDI se ejecuta sobre <strong>Java 25 con Quarkus</strong>, aprovechando los hilos virtuales (Project Loom) para una concurrencia masiva en E/S. A diferencia de los bucles de eventos de Node.js, los hilos virtuales ofrecen verdadero paralelismo multihilo con una sobrecarga mínima.',
@@ -745,7 +745,7 @@ const es: TranslationSchema = {
 			vtPara2: 'Los hilos virtuales de Java resuelven esto con elegancia.',
 			heading2: 'Aspectos destacados de rendimiento',
 			items: [
-				'<strong>Hilos virtuales</strong>: Millones de hilos ligeros para llamadas LLM concurrentes',
+				'<strong>Hilos virtuales</strong>: Hilos ligeros para llamadas LLM concurrentes',
 				'<strong>Runtime Quarkus</strong>: Java nativo para la nube con recarga en caliente en modo dev, optimizado para contenedores. Quarkus ofrece un rendimiento claramente superior y un arranque más rápido que los stacks JVM tradicionales, con una huella de memoria menor',
 				'<strong>Pools de conexión compatibles con Loom</strong>: El pool de conexiones Agroal evita los cuellos de botella ThreadLocal que pueden afectar a los pools tradicionales bajo cargas de hilos virtuales',
 				'<strong>NATS JetStream</strong>: Escalabilidad horizontal con arquitectura basada en eventos',
@@ -756,7 +756,7 @@ const es: TranslationSchema = {
 			],
 			benchTitle: 'Rendimiento en contexto',
 			benchPara: 'Ningún runtime gana en todos los escenarios. Node.js puede superar a Java en escenarios muy específicos de enrutamiento de E/S pura, mientras que Java lidera de forma consistente en cargas de trabajo con tareas intensivas en CPU, que es exactamente lo que requieren los agentes de IA. Los agentes modernos ejecutan una combinación compleja de <strong>E/S masiva</strong> (llamadas a APIs de LLM, consultas vectoriales) y <strong>computación intensiva</strong> (transformación de datos, lógica de enrutamiento, procesamiento de embeddings, evaluación de confianza). Este perfil de carga mixta es donde los hilos virtuales sobre Quarkus ofrecen su mayor ventaja.',
-			benchPara2: 'La arquitectura de EDDI está optimizada intencionadamente para esta realidad: Quarkus con hilos virtuales para la capa de orquestación de agentes intensiva en E/S, combinado con pools de conexiones compatibles con Loom (Agroal) que evitan los problemas de contención de ThreadLocal observados en las bibliotecas de pooling tradicionales bajo alta concurrencia de hilos virtuales.',
+			benchPara2: 'La arquitectura de EDDI está optimizada intencionadamente para esta realidad: Quarkus con hilos virtuales para la capa de orquestación de agentes intensiva en E/S, combinado con pools de conexiones compatibles con Loom (Agroal) que evitan los problemas de contención de ThreadLocal observados en las bibliotecas de pooling tradicionales bajo alta concurrencia de hilos virtuales. Para ver cifras medidas, consulte el <a href="/es/benchmarks/">benchmark de rendimiento de EDDI</a>.',
 
 		},
 		multiAgent: {
@@ -1020,7 +1020,7 @@ const es: TranslationSchema = {
 			rfpDesc: 'Preguntas clave para evaluar plataformas de orquestación de agentes de IA:',
 			rfpItems: [
 				{ category: 'Arquitectura', question: '¿Ejecuta la plataforma código proporcionado por el usuario en tiempo de ejecución?', eddiAnswer: 'No. EDDI usa únicamente configuración JSON declarativa: cero eval(), cero bloques de ejecución de código.' },
-				{ category: 'Rendimiento', question: '¿Cómo gestiona la plataforma miles de conversaciones de agentes concurrentes?', eddiAnswer: 'Los hilos virtuales de Java 25 ofrecen paralelismo real a nivel de SO para millones de operaciones concurrentes de E/S.' },
+				{ category: 'Rendimiento', question: '¿Cómo gestiona la plataforma miles de conversaciones de agentes concurrentes?', eddiAnswer: 'Los hilos virtuales de Java 25 permiten que muchas conversaciones esperen a modelos y herramientas al mismo tiempo, sin ocupar un hilo del sistema operativo por cada una.' },
 				{ category: 'Integración', question: '¿Pueden los agentes consumir herramientas y servicios externos mediante estándares abiertos?', eddiAnswer: '108 herramientas MCP, protocolo A2A, generación/consumo de OpenAPI 3.1 y OAuth 2.0/OIDC: todo estándares abiertos, además de una API compatible con OpenAI para cualquier cliente de OpenAI.' },
 				{ category: 'Privacidad de datos', question: '¿Cómo se implementan los derechos de los interesados (supresión, exportación, restricción)?', eddiAnswer: 'API REST unificada con eliminación en cascada en los 5 almacenes de datos. Un solo endpoint para RGPD, CCPA, LGPD, PIPEDA y más de 15 marcos.' },
 				{ category: 'Seguridad', question: '¿Cuál es el historial de CVE y la postura de seguridad arquitectónica de la plataforma?', eddiAnswer: 'Sin ejecución dinámica de código, lo que elimina clases enteras de vulnerabilidades. OIDC/Keycloak, bóveda AES-256-GCM, auditoría HMAC-SHA256.' },
@@ -1062,7 +1062,7 @@ const es: TranslationSchema = {
 			builderComparisonTitle: 'Comparaci\u00f3n de arquitectura',
 			builderComparisonHeaders: { dimension: 'Dimensi\u00f3n', builders: 'Constructores visuales de nodos', eddi: 'EDDI' },
 			builderComparisonRows: [
-				{ dimension: 'Runtime', builders: 'Event loop de un solo hilo de Node.js', eddi: 'JVM con millones de hilos virtuales (Project Loom)' },
+				{ dimension: 'Runtime', builders: 'Event loop de un solo hilo de Node.js', eddi: 'JVM con hilos virtuales (Project Loom)' },
 				{ dimension: 'Modelo de concurrencia', builders: 'Callbacks as\u00edncronos, se bloquea en tareas intensivas en CPU', eddi: 'Paralelismo real a nivel de SO: los hilos virtuales ceden sin fricci\u00f3n durante las esperas de E/S' },
 				{ dimension: 'Ejecuci\u00f3n de c\u00f3digo', builders: 'eval() din\u00e1mico / bloques de c\u00f3digo para l\u00f3gica personalizada', eddi: 'Cero eval(): el comportamiento del agente es \u00fanicamente configuraci\u00f3n JSON declarativa' },
 				{ dimension: 'Postura de seguridad', builders: 'CVE cr\u00edticos documentados p\u00fablicamente en las principales plataformas', eddi: 'Sin ejecuci\u00f3n din\u00e1mica de c\u00f3digo: elimina clases enteras de vulnerabilidades por dise\u00f1o' },

@@ -4,7 +4,7 @@ All notable changes to the EDDI website will be documented in this file.
 
 ## [Unreleased]
 
-### 📊 EDDI Performance Benchmark (English)
+### 📊 EDDI Performance Benchmark (11 locales)
 
 - `feat(website)`: `/benchmarks/` is now the EDDI performance benchmark, with the results of EDDI 6.7.1 from the public `labsai/eddi-benchmarks` run of 2026-12-15 (commit `2da49113`): turns per second, CPU per turn and reply times at 10 to 800 simulated users. The comparison with Rasa Open Source, n8n, Dify and OpenClaw is one section further down. It states that we build EDDI and that each setup ran once, and covers what favours EDDI, what was not tried, known gaps in the instructions, and how to reproduce the test.
 - Graphics: throughput by load, CPU use over the whole run, reply times by load (including where they get slow), reply time per turn (what a tool call costs), the test setup, and the CPU comparison. The raised Linux network limits of the benchmark machines are disclosed. After an independent review the page also says that audit records were on but not signed (no vault key), that the processor type was not recorded, and which Java setup the 6.7.1 image uses; reply times include the slowest reply, and the comparison table shows CPU per turn over all load levels.
@@ -14,7 +14,12 @@ All notable changes to the EDDI website will be documented in this file.
 - The independent research that was at `/benchmarks/` moved to `/benchmarks/research/`, and every evidence link in all 11 locales follows it (link target only, no text changed). The measurement plan moved to the numbers page unchanged; its six measurements are still open and marked so. `llms.txt` and `llms-full.txt` no longer say that EDDI has no benchmark numbers. `llms.txt` also no longer quotes the withdrawn 60 to 80% cascade saving.
 - Removed from the English copy, README and `llms-full.txt` as unsupported: "millions" of threads and conversations, "sub-millisecond internal pipeline overhead", "half the memory footprint" and "sub-second boot times".
 
-**Next steps:** translate the page and the claim removals into the other 10 locales once the English text is approved (they still carry the old claims); check competitor licences and comparative-advertising rules before publishing.
+**Languages**
+- `/{locale}/benchmarks/` for all 10 other languages: copy in `src/i18n/benchmark/{locale}.ts`, shared figures and number formats in `format.ts`, page in `EddiBenchmarkPage.astro`. Western digits and the Gregorian calendar everywhere. The English test messages stay in English, because they are what was sent. Each translation was checked against the English string by string (keys, figures, links, tags) and then reviewed by a second, independent pass.
+- The unsupported "millions" and "sub-second" claims are removed from the other 10 locales too.
+- `/benchmarks/research/` and the link preview image stay English.
+
+**Next steps:** check competitor licences and comparative-advertising rules; align `RESULTS.md` in `labsai/eddi-benchmarks` with this page, then update `COMMIT` in `src/data/eddi-benchmark.ts`. Seen on the way and not changed: "true OS-level parallelism" in two comparison tables (all locales), and comparison tables that are still English in zh, hi and th.
 
 ### 🩹 EDDI 6.7.1 (11 locales), Model Catalog Refresh, Astro 7.4.13
 

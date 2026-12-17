@@ -27,7 +27,7 @@ const zh: TranslationSchema = {
 		securityFirst: '安全优先',
 		securityFirstDesc: '密钥库、审计跟踪、无eval()',
 		performance: '性能',
-		performanceDesc: '数百万并发线程',
+		performanceDesc: 'Java 25虚拟线程',
 		multiAgent: '多代理',
 		multiAgentDesc: '群组协作与意图路由',
 		observability: '可观测性',
@@ -192,7 +192,7 @@ const zh: TranslationSchema = {
 		sol4Title: '可观测性',
 		sol4Desc: '每个管道步骤都记录在<strong>不可变的审计跟踪</strong>中，令牌、成本、耗时、工具调用。完整的CQRS遥测账本。',
 		sol5Title: '企业级并发',
-		sol5Desc: '基于企业级运行时的<strong>数百万轻量级线程</strong>处理IO密集型LLM工作负载。无事件循环阻塞，无单线程瓶颈。',
+		sol5Desc: '基于企业级运行时的<strong>轻量级虚拟线程</strong>处理IO密集型LLM工作负载。无事件循环阻塞，无单线程瓶颈。',
 		sol6Title: '多代理编排',
 		sol6Desc: '基于意图的代理发现、托管对话和<strong>群组协作</strong>：代理以七种样式进行讨论、投票、共同编辑共享工作成果，并让人类在讨论中占有一席之地。',
 		trustedTitle: '值得信赖且经过认证',
@@ -256,7 +256,7 @@ const zh: TranslationSchema = {
 		faq4A: '模型上下文协议（MCP）是一个开放标准，允许Claude Desktop、IDE插件和自定义客户端等AI助手以编程方式与外部工具交互。EDDI公开了108个MCP工具，涵盖对话管理、代理管理、群组讨论、人工审批、设置自动化、调度管理和诊断。',
 		faq5Q: 'EDDI能否替代Flowise或n8n用于生产工作负载？',
 		faq5A:
-			'EDDI服务于类似的可视化构建目的，但具有企业级架构。与Flowise和n8n不同，EDDI不使用<code>eval()</code>或代码块，运行数百万轻量级虚拟线程以实现企业级并发，支持OIDC/Keycloak认证，并将数据存储在MongoDB或PostgreSQL中。它专为受监管行业设计。',
+			'EDDI服务于类似的可视化构建目的，但具有企业级架构。与Flowise和n8n不同，EDDI不使用<code>eval()</code>或代码块，使用轻量级虚拟线程实现并发，支持OIDC/Keycloak认证，并将数据存储在MongoDB或PostgreSQL中。它专为受监管行业设计。',
 		faq6Q: 'EDDI是否与“Eddie AI”或名为“Eddy”的其他产品有关联？',
 		faq6A: '不。EDDI（由<a href="https://eddi.technology" target="_blank" rel="noopener">LABS.AI</a>开发）是一个自托管的<strong>AI代理管理系统</strong>，基于Java/Quarkus构建。它与消费者视频剪辑工具、HR软件、聊天机器人生成器或其他同名产品无关。',
 		faq7Q: '与AWS Bedrock或Azure AI Studio等云端AI平台相比，EDDI如何？',
@@ -396,7 +396,7 @@ const zh: TranslationSchema = {
 		securityCardTitle: '🔐 安全优先',
 		securityCardDesc: '无<code>eval()</code>，密钥库集成，路径遍历保护，OIDC/Keycloak，按用户工作空间，<strong>加密审计跟踪</strong>。',
 		perfCardTitle: '🚀 性能',
-		perfCardDesc: '企业级运行时提供<strong>数百万轻量级线程</strong>处理IO密集型LLM工作负载。',
+		perfCardDesc: '企业级运行时提供<strong>轻量级虚拟线程</strong>处理IO密集型LLM工作负载。',
 		multiCardTitle: '🤖 多代理',
 		multiCardDesc: '基于意图的发现、托管对话，以及支持投票、共享工件和人类成员的<strong>群组协作</strong>。',
 
@@ -696,7 +696,7 @@ const zh: TranslationSchema = {
 		},
 		performance: {
 			title: '企业级性能',
-			description: 'Java 25虚拟线程运行在Quarkus上，数百万轻量级线程处理IO密集型LLM工作负载，亚秒级启动时间。',
+			description: 'Java 25虚拟线程运行在Quarkus上，专为大部分时间都在等待语言模型、工具和数据库的AI代理而构建。',
 			heading1: '为规模而建',
 			para1: 'EDDI运行在<strong>Java 25和Quarkus</strong>上，利用虚拟线程（Project Loom）实现IO密集型操作的大规模并发。与Node.js事件循环不同，虚拟线程以最小开销提供真正的多线程并行。',
 			vtTitle: '为什么虚拟线程对AI代理很重要',
@@ -704,7 +704,7 @@ const zh: TranslationSchema = {
 			vtPara2: 'Java虚拟线程优雅地解决了这个问题。',
 			heading2: '性能亮点',
 			items: [
-				'<strong>虚拟线程</strong>，数百万轻量级线程用于并发LLM调用',
+				'<strong>虚拟线程</strong>，轻量级线程用于并发LLM调用，每个线程在等待I/O时让出资源',
 				'<strong>Quarkus运行时</strong>，云原生Java，支持开发模式热加载，为容器优化。相比传统JVM技术栈，Quarkus以更小的内存占用提供显著更高的吞吐量和更快的启动速度',
 				'<strong>Loom 友好连接池</strong>，Agroal 连接池避免了在虚拟线程负载下可能影响传统连接池的 ThreadLocal 瓶颈',
 				'<strong>NATS JetStream</strong>，事件驱动架构的水平扩展',
@@ -715,7 +715,7 @@ const zh: TranslationSchema = {
 			],
 			benchTitle: '上下文中的性能',
 			benchPara: '没有任何运行时能在所有场景中胜出。Node.js在高度特定的纯I/O路由场景中可能优于Java，而Java在涉及CPU密集型任务的工作负载中始终保持领先，这正是AI代理所需要的。现代代理执行的是<strong>海量I/O</strong>（LLM API调用、向量查询）与<strong>密集计算</strong>（数据转换、路由逻辑、嵌入处理、置信度评估）的复杂组合。这种混合工作负载特征正是Quarkus虚拟线程发挥最大优势的场景。',
-			benchPara2: 'EDDI的架构正是针对这一现实而优化：I/O密集的代理编排层采用带虚拟线程的Quarkus，并结合Loom友好的连接池（Agroal），避免传统连接池库在高虚拟线程并发下出现的ThreadLocal争用问题。',
+			benchPara2: 'EDDI的架构正是针对这一现实而优化：I/O密集的代理编排层采用带虚拟线程的Quarkus，并结合Loom友好的连接池（Agroal），避免传统连接池库在高虚拟线程并发下出现的ThreadLocal争用问题。实测数据请参阅<a href="/zh/benchmarks/">EDDI性能基准测试</a>。',
 		},
 		multiAgent: {
 			title: '多代理编排',
@@ -970,7 +970,7 @@ const zh: TranslationSchema = {
 			rfpDesc: '在评估AI代理编排平台时，这些问题 that separate production-grade infrastructure from fragile prototypes:',
 			rfpItems: [
 				{ category: 'Architecture', question: 'Does the platform execute user-supplied code at runtime?', eddiAnswer: 'No. EDDI uses declarative JSON configuration only.' },
-				{ category: 'Performance', question: 'How does the platform handle thousands of concurrent agent conversations?', eddiAnswer: 'Java 25 virtual threads provide true OS-level parallelism.' },
+				{ category: 'Performance', question: 'How does the platform handle thousands of concurrent agent conversations?', eddiAnswer: 'Java 25 virtual threads let many conversations wait for models and tools at the same time, without an operating system thread for each.' },
 				{ category: 'Integration', question: 'Can agents consume external tools and services through open standards?', eddiAnswer: '108 MCP tools, A2A protocol, OpenAPI 3.1 generation/consumption, and OAuth 2.0/OIDC, all open standards, plus an OpenAI-compatible API for any OpenAI client.' },
 				{ category: 'Data Privacy', question: 'How are data subject rights implemented?', eddiAnswer: 'Unified REST API cascades across all 5 data stores. 15+ frameworks.' },
 				{ category: 'Security', question: 'What is the platform\'s architectural security posture?', eddiAnswer: 'No dynamic code execution. OIDC/Keycloak, AES-256-GCM vault, HMAC-SHA256 audit trails.' },
@@ -1025,7 +1025,7 @@ const zh: TranslationSchema = {
 			builderComparisonTitle: 'Architecture Comparison',
 			builderComparisonHeaders: { dimension: 'Dimension', builders: 'Visual Node Builders', eddi: 'EDDI' },
 			builderComparisonRows: [
-			{ dimension: 'Runtime', builders: 'Node.js single-threaded event loop', eddi: 'JVM with millions of virtual threads' },
+			{ dimension: 'Runtime', builders: 'Node.js single-threaded event loop', eddi: 'JVM with virtual threads' },
 			{ dimension: 'Concurrency Model', builders: 'Async callbacks, blocks on CPU-intensive tasks', eddi: 'True OS-level parallelism, seamless during I/O waits' },
 			{ dimension: 'Code Execution', builders: 'Dynamic eval() / code blocks', eddi: 'Zero eval()，declarative JSON only' },
 			{ dimension: 'Security', builders: 'Publicly documented critical CVEs', eddi: 'No dynamic code execution by design' },

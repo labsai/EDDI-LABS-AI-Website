@@ -28,7 +28,7 @@ const fr: TranslationSchema = {
 		securityFirst: 'Sécurité intrinsèque',
 		securityFirstDesc: 'Vault, audits, sans eval()',
 		performance: 'Performance',
-		performanceDesc: 'Des millions de threads concurrents',
+		performanceDesc: 'Threads virtuels Java 25',
 		multiAgent: 'Multi-agents',
 		multiAgentDesc: 'Collaboration de groupe et routage par intention',
 		observability: 'Observabilité',
@@ -204,7 +204,7 @@ const fr: TranslationSchema = {
 			'Chaque étape du pipeline est enregistrée avec une <strong>traçabilité d\'audit immuable</strong> : tokens, coûts, délais et appels d\'outils. Télémétrie CQRS complète intégrée.',
 		sol5Title: 'Concurrence pour les entreprises',
 		sol5Desc:
-			'Construit sur un runtime d\'entreprise avec <strong>des millions de threads ultra-légers</strong> pour vos charges de travail LLM limitées par les E/S. Pas de blocage et pas de goulets d\'étranglement single-threading.',
+			'Construit sur un runtime d\'entreprise avec <strong>des threads virtuels légers</strong> pour vos charges de travail LLM limitées par les E/S. Pas de blocage et pas de goulets d\'étranglement single-threading.',
 		sol6Title: 'Orchestration Multi-Agents',
 		sol6Desc:
 			'Découverte d\'agents basée sur les intentions, conversations gérées et <strong>collaboration de groupe</strong> : les agents délibèrent selon sept styles, votent, coéditent des livrables partagés et donnent aux humains une place à la table.',
@@ -270,7 +270,7 @@ const fr: TranslationSchema = {
 			'Le Model Context Protocol (MCP) est un standard ouvert qui permet aux assistants IA comme Claude Desktop, aux plugins d\'IDE et aux clients personnalisés d\'interagir avec des outils externes de manière programmatisée. EDDI expose 108 outils MCP couvrant la gestion des conversations, l\'administration des agents, les discussions de groupe, les approbations humaines, l\'automatisation de la configuration, la planification des tâches et le diagnostic.',
 		faq5Q: 'EDDI peut-il remplacer Flowise ou n8n pour des charges de production ?',
 		faq5A:
-			'EDDI remplit un rôle similaire de construction visuelle, mais avec une architecture de niveau entreprise. Contrairement à Flowise et n8n, EDDI n\'utilise aucun <code>eval()</code> ni bloc d\'exécution de code, exécute des millions de threads virtuels légers pour une concurrence de niveau entreprise, supporte l\'authentification OIDC/Keycloak et stocke les données dans MongoDB ou PostgreSQL. Il est conçu pour les industries réglementées.',
+			'EDDI remplit un rôle similaire de construction visuelle, mais avec une architecture de niveau entreprise. Contrairement à Flowise et n8n, EDDI n\'utilise aucun <code>eval()</code> ni bloc d\'exécution de code, utilise des threads virtuels légers pour la concurrence, supporte l\'authentification OIDC/Keycloak et stocke les données dans MongoDB ou PostgreSQL. Il est conçu pour les industries réglementées.',
 		faq6Q: 'EDDI est-il lié à "Eddie AI" ou à d\'autres produits nommés "Eddy" ?',
 		faq6A: 'Non. EDDI (par <a href="https://eddi.technology" target="_blank" rel="noopener">LABS.AI</a>) est un <strong>système de gestion d\'agents IA</strong> auto-hébergé, construit sur Java/Quarkus. Il n\'est pas lié aux outils de montage vidéo, logiciels RH, constructeurs de chatbots ou autres produits portant des noms similaires.',
 		faq7Q: 'Comment EDDI se compare-t-il aux plateformes IA cloud comme AWS Bedrock ou Azure AI Studio ?',
@@ -418,7 +418,7 @@ const fr: TranslationSchema = {
 			'Aucun <code>eval()</code>, intégration Vault, protection contre le path traversal, OIDC/Keycloak, espaces de travail par utilisateur, <strong>pistes d\'audit cryptographiques</strong>.',
 		perfCardTitle: '🚀 Performance',
 		perfCardDesc:
-			'Runtime d\'entreprise avec <strong>des millions de threads légers</strong> pour les charges de travail LLM liées aux E/S.',
+			'Runtime d\'entreprise avec <strong>des threads virtuels légers</strong> pour les charges de travail LLM liées aux E/S.',
 		multiCardTitle: '🤖 Multi-agents',
 		multiCardDesc:
 			'Découverte basée sur les intentions, conversations gérées et <strong>collaboration de groupe</strong> avec vote, artefacts partagés et humains comme membres.',
@@ -733,7 +733,7 @@ const fr: TranslationSchema = {
 		performance: {
 			title: 'Performance d\'entreprise',
 			description:
-				'Threads virtuels Java 25 sur Quarkus, des millions de threads légers pour les charges de travail LLM liées aux E/S avec des temps de démarrage inférieurs à la seconde.',
+				'Threads virtuels Java 25 sur Quarkus, conçus pour des agents IA qui passent la plupart de leur temps à attendre des modèles de langage, des outils et des bases de données.',
 			heading1: 'Conçu pour la montée en charge',
 			para1:
 				'EDDI fonctionne sur <strong>Java 25 avec Quarkus</strong>, exploitant les threads virtuels (Project Loom) pour une concurrence massive liée aux E/S. Contrairement aux boucles d\'événements de Node.js, les threads virtuels offrent un véritable parallélisme multi-thread avec un overhead minimal.',
@@ -742,7 +742,7 @@ const fr: TranslationSchema = {
 			vtPara2: 'Les threads virtuels Java résolvent ce problème avec élégance : lorsqu\'un agent attend une réponse LLM, son thread virtuel <strong>cède de manière transparente</strong>, libérant le thread porteur pour traiter d\'autres opérations.',
 			heading2: 'Points forts en performance',
 			items: [
-				'<strong>Threads virtuels</strong>, Des millions de threads légers pour les appels LLM concurrents',
+				'<strong>Threads virtuels</strong>, Des threads légers pour les appels LLM concurrents',
 				'<strong>Runtime Quarkus</strong>, Java cloud-native avec rechargement à chaud en mode dev, optimisé pour les conteneurs. Quarkus offre un débit nettement supérieur et un démarrage plus rapide que les stacks JVM traditionnelles, avec une empreinte mémoire réduite',
 				'<strong>Pools de connexion compatibles Loom</strong>, Le pool de connexions Agroal évite les goulots d\'étranglement ThreadLocal qui peuvent affecter les pools traditionnels sous charge de threads virtuels',
 				'<strong>NATS JetStream</strong>, Scalabilité horizontale avec une architecture événementielle',
@@ -753,7 +753,7 @@ const fr: TranslationSchema = {
 			],
 			benchTitle: 'Performance en contexte',
 			benchPara: 'Aucun runtime ne l\'emporte dans tous les scénarios. Node.js peut surpasser Java dans des scénarios de routage très spécifiques et purement E/S, tandis que Java domine régulièrement les charges de travail impliquant des tâches intensives en CPU, exactement ce dont les agents IA ont besoin. Les agents modernes combinent des <strong>E/S massives</strong> (appels d\'API LLM, requêtes vectorielles) et des <strong>calculs intensifs</strong> (transformation de données, logique de routage, traitement des embeddings, évaluation de confiance). C\'est sur ce profil de charge mixte que les threads virtuels sur Quarkus offrent leur plus grand avantage.',
-			benchPara2: 'L\'architecture d\'EDDI est intentionnellement optimisée pour cette réalité : Quarkus avec threads virtuels pour la couche d\'orchestration d\'agents intensive en E/S, combiné à des pools de connexions compatibles Loom (Agroal) qui évitent les problèmes de contention ThreadLocal observés avec les bibliothèques de pooling traditionnelles sous forte concurrence de threads virtuels.',
+			benchPara2: 'L\'architecture d\'EDDI est intentionnellement optimisée pour cette réalité : Quarkus avec threads virtuels pour la couche d\'orchestration d\'agents intensive en E/S, combiné à des pools de connexions compatibles Loom (Agroal) qui évitent les problèmes de contention ThreadLocal observés avec les bibliothèques de pooling traditionnelles sous forte concurrence de threads virtuels. Pour des chiffres mesurés, consultez le <a href="/fr/benchmarks/">benchmark de performance d\'EDDI</a>.',
 		},
 		multiAgent: {
 			title: 'Orchestration multi-agents',
@@ -1019,7 +1019,7 @@ const fr: TranslationSchema = {
 			rfpDesc: 'Lors de l\'évaluation des plateformes d\'orchestration d\'agents IA, voici les questions qui séparent l\'infrastructure de production des prototypes fragiles :',
 			rfpItems: [
 				{ category: 'Architecture', question: 'La plateforme exécute-t-elle du code fourni par l\'utilisateur à l\'exécution ?', eddiAnswer: 'Non. EDDI utilise uniquement une configuration JSON déclarative.' },
-				{ category: 'Performance', question: 'Comment la plateforme gère-t-elle des milliers de conversations d\'agents simultanées ?', eddiAnswer: 'Les threads virtuels Java 25 offrent un véritable parallélisme au niveau OS.' },
+				{ category: 'Performance', question: 'Comment la plateforme gère-t-elle des milliers de conversations d\'agents simultanées ?', eddiAnswer: 'Avec les threads virtuels Java 25, de nombreuses conversations peuvent attendre des modèles et des outils en même temps, sans mobiliser chacune un thread du système d\'exploitation.' },
 				{ category: 'Intégration', question: 'Les agents peuvent-ils consommer des outils externes via des standards ouverts ?', eddiAnswer: '108 outils MCP, protocole A2A, OpenAPI 3.1, OAuth 2.0/OIDC, plus une API compatible OpenAI pour tout client OpenAI.' },
 				{ category: 'Protection des données', question: 'Comment les droits des personnes concernées sont-ils implémentés ?', eddiAnswer: 'API REST unifiée en cascade sur les 5 magasins de données. 15+ cadres réglementaires.' },
 				{ category: 'Sécurité', question: 'Quelle est la posture de sécurité architecturale de la plateforme ?', eddiAnswer: 'Aucune exécution dynamique de code. OIDC/Keycloak, coffre AES-256-GCM, pistes d\'audit HMAC-SHA256.' },
@@ -1074,7 +1074,7 @@ const fr: TranslationSchema = {
 			builderComparisonTitle: 'Comparaison des architectures',
 			builderComparisonHeaders: { dimension: 'Dimension', builders: 'Constructeurs de n\u0153uds visuels', eddi: 'EDDI' },
 			builderComparisonRows: [
-				{ dimension: 'Runtime', builders: 'Boucle d\'\u00e9v\u00e9nements Node.js mono-thread', eddi: 'JVM avec des millions de threads virtuels (Project Loom)' },
+				{ dimension: 'Runtime', builders: 'Boucle d\'\u00e9v\u00e9nements Node.js mono-thread', eddi: 'JVM avec des threads virtuels (Project Loom)' },
 				{ dimension: 'Mod\u00e8le de concurrence', builders: 'Callbacks asynchrones, bloquants sur les t\u00e2ches intensives en CPU', eddi: 'Vrai parall\u00e9lisme au niveau OS, les threads virtuels c\u00e8dent sans friction pendant les attentes E/S' },
 				{ dimension: 'Ex\u00e9cution de code', builders: 'eval() dynamique / blocs de code pour la logique personnalis\u00e9e', eddi: 'Z\u00e9ro eval(), le comportement des agents est uniquement de la configuration JSON d\u00e9clarative' },
 				{ dimension: 'Posture de s\u00e9curit\u00e9', builders: 'CVE critiques document\u00e9es publiquement sur les principales plateformes', eddi: 'Aucune ex\u00e9cution dynamique de code, des classes enti\u00e8res de vuln\u00e9rabilit\u00e9s \u00e9limin\u00e9es par conception' },

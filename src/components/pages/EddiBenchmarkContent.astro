@@ -8,14 +8,16 @@
  * other platforms are one section further down.
  */
 import { RESULTS, EDDI_LEVELS, CPU_TIMELINE, CPU_STEP_SECONDS, TURN_TIMES, COMMIT, REPO, PUBLISHED_ON, UPDATED_ON, MEASURED_ON, repoDir } from '../../data/eddi-benchmark';
+import type { Locale } from '../../i18n';
 import type { BenchmarkCopy } from '../../i18n/benchmark/en';
+import { FORMAT_TAG } from '../../i18n/benchmark/format';
 
 interface Props {
 	c: BenchmarkCopy;
-	/** BCP 47 tag for numbers and dates. */
-	locale?: string;
+	lang: Locale;
 }
-const { c, locale = 'en-GB' } = Astro.props;
+const { c, lang } = Astro.props;
+const locale = FORMAT_TAG[lang];
 
 const max = Math.max(...RESULTS.map((r) => r.cpuMs));
 // Below this the users do not ask for enough to fill the machine: table only, not the chart.
@@ -35,6 +37,7 @@ const toc = [
 ];
 const one = new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const whole = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 });
+const percent = new Intl.NumberFormat(locale, { style: 'percent', maximumFractionDigits: 0 });
 const date = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const iso = (d: Date) => d.toISOString().slice(0, 10);
 
@@ -90,7 +93,7 @@ const platformNames = { rasa: 'Rasa Open Source 3.6.21', n8n: 'n8n 3.6.4', dify:
 const platformIds = Object.keys(platformNames) as (keyof typeof platformNames)[];
 ---
 
-<article class="pb">
+<article class="pb" data-benchmark>
 	<header class="pb-head">
 		<h1>{c.title}</h1>
 		<p class="pb-meta">
@@ -127,7 +130,7 @@ const platformIds = Object.keys(platformNames) as (keyof typeof platformNames)[]
 			<ul class="pb-bars pb-bars-load">
 				{busyLevels.map((l) => (
 					<li class="own">
-						<span class="pb-name"><strong>{l.users}</strong> {c.loadUsers}<span>{l.machinePercent}% {c.loadBusy}</span></span>
+						<span class="pb-name"><strong>{l.users}</strong> {c.loadUsers}<span>{percent.format(l.machinePercent / 100)} {c.loadBusy}</span></span>
 						<span class="pb-track"><span class="pb-bar" style={`width:${((l.turnsPerSecond / maxTurns) * 100).toFixed(2)}%`}></span></span>
 						<span class="pb-value">{whole.format(l.turnsPerSecond)}</span>
 					</li>
@@ -154,7 +157,7 @@ const platformIds = Object.keys(platformNames) as (keyof typeof platformNames)[]
 							<th scope="row" class="num">{l.users}</th>
 							<td class="num">{whole.format(l.turnsPerSecond)}</td>
 							<td class="num">{one.format(l.cpuMs)} ms</td>
-							<td class="num">{l.machinePercent}%</td>
+							<td class="num">{percent.format(l.machinePercent / 100)}</td>
 							<td class="num">{whole.format(l.p50)} ms</td>
 							<td class="num">{whole.format(l.p95)} ms</td>
 							<td class="num">{whole.format(l.max)} ms</td>
@@ -171,7 +174,7 @@ const platformIds = Object.keys(platformNames) as (keyof typeof platformNames)[]
 		<p>{c.cpuText}</p>
 		<figure class="pb-chart">
 			<div class="pb-line-chart">
-				<div class="pb-y" aria-hidden="true"><span>100%</span><span>50%</span><span>0%</span></div>
+				<div class="pb-y" aria-hidden="true">{[1, 0.5, 0].map((v) => <span>{percent.format(v)}</span>)}</div>
 				<div class="pb-plot">
 					<svg viewBox={`0 0 ${cpuEnd} 100`} preserveAspectRatio="none" role="img" aria-label={c.cpuAria}>
 						{[0, 50, 100].map((y) => <line class="grid" x1="0" x2={cpuEnd} y1={y} y2={y} />)}
@@ -230,7 +233,7 @@ const platformIds = Object.keys(platformNames) as (keyof typeof platformNames)[]
 		<div class="pb-scroll" tabindex="0" role="region" aria-labelledby="test">
 			<table>
 				<thead><tr><th scope="col">{c.conversationHeaders.turn}</th><th scope="col">{c.conversationHeaders.customer}</th><th scope="col">{c.conversationHeaders.check}</th></tr></thead>
-				<tbody>{c.conversation.map((t, i) => <tr><th scope="row">{i + 1}</th><td>{t.customer}</td><td>{t.check}</td></tr>)}</tbody>
+				<tbody>{c.conversation.map((t, i) => <tr><th scope="row">{i + 1}</th><td><span lang="en" dir="ltr">{t.customer}</span></td><td>{t.check}</td></tr>)}</tbody>
 			</table>
 		</div>
 		<figure class="pb-chart">
@@ -278,7 +281,7 @@ const platformIds = Object.keys(platformNames) as (keyof typeof platformNames)[]
 							<td class="num">{one.format(r.cpuMs)} ms</td>
 							<td class="num">{one.format(r.cpuRange[0])}–{one.format(r.cpuRange[1])} ms</td>
 							<td class="num">{whole.format(r.turnsPerSecond)}</td>
-							<td class="num">{r.machinePercent}%</td>
+							<td class="num">{percent.format(r.machinePercent / 100)}</td>
 							<td><a href={repoDir(`results/${r.label}`)} target="_blank" rel="noopener" aria-label={`${c.tableHeaders.raw}: ${r.name}, ${c.setupNames[r.id]}`}>{c.rawLabel}</a></td>
 						</tr>
 					))}
@@ -329,7 +332,7 @@ const platformIds = Object.keys(platformNames) as (keyof typeof platformNames)[]
 			{quick.map((step) => (
 				<li>
 					<p class="pb-step">{step.title}</p>
-					<pre tabindex="0"><code>{step.cmd}</code></pre>
+					<pre tabindex="0" dir="ltr"><code>{step.cmd}</code></pre>
 					{step.note && <p set:html={step.note} />}
 				</li>
 			))}
@@ -340,7 +343,7 @@ const platformIds = Object.keys(platformNames) as (keyof typeof platformNames)[]
 		<p>{c.cloudIntro}</p>
 		<p>{c.cloudNeedsTitle}</p>
 		<ul>{c.cloudNeeds.map((item) => <li set:html={item} />)}</ul>
-		<pre tabindex="0"><code>{cloudCmd}</code></pre>
+		<pre tabindex="0" dir="ltr"><code>{cloudCmd}</code></pre>
 		<p set:html={c.cloudNote} />
 		<p set:html={c.cloudExpected} />
 
@@ -490,6 +493,13 @@ const platformIds = Object.keys(platformNames) as (keyof typeof platformNames)[]
 	.pb pre code { font-family: var(--font-mono); }
 	.pb .pb-step { color: var(--color-text); font-weight: 600; margin-bottom: 0.5rem; }
 	.pb-small { font-size: 0.875rem; color: var(--color-text-subtle); }
+
+	/* Arabic: keep "10.4 ms" in one piece and in reading order, aligned to the row end. */
+	:global([dir='rtl']) .pb .num, :global([dir='rtl']) .pb .pb-value { direction: ltr; text-align: left; }
+	:global([dir='rtl']) .pb-tiles dd { direction: ltr; text-align: right; }
+	:global([dir='rtl']) .pb-x span { direction: rtl; }
+	:global([dir='rtl']) .pb thead .num { direction: rtl; text-align: end; }
+	:global([dir='rtl']) .pb-plot, :global([dir='rtl']) .pb .pb-dots .pb-scale { direction: ltr; }
 
 	@media (max-width: 45rem) {
 		.pb-tiles { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }

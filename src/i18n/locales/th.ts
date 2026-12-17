@@ -28,7 +28,7 @@ const th: TranslationSchema = {
 		securityFirst: 'ความปลอดภัยก่อน',
 		securityFirstDesc: 'Vault, Audit Trails, ไม่มี eval()',
 		performance: 'ประสิทธิภาพ',
-		performanceDesc: 'ล้านเธรดพร้อมกัน',
+		performanceDesc: 'Java 25 Virtual Threads',
 		multiAgent: 'มัลติเอเจนต์',
 		multiAgentDesc: 'การทำงานร่วมกันแบบกลุ่มและ Intent Routing',
 		observability: 'Observability',
@@ -199,7 +199,7 @@ const th: TranslationSchema = {
 		sol4Title: 'Observability',
 		sol4Desc: 'ทุกขั้นตอน pipeline ถูกบันทึกใน <strong>immutable audit trail</strong> tokens, costs, timing, tool calls',
 		sol5Title: 'Enterprise Concurrency',
-		sol5Desc: 'Java 25 Virtual Threads บน Quarkus <strong>ล้านๆ lightweight threads</strong> สำหรับ I/O-bound LLM workloads',
+		sol5Desc: 'Java 25 บน Quarkus ใช้ <strong>virtual threads ที่มีน้ำหนักเบา</strong> สำหรับ I/O-bound LLM workloads',
 		sol6Title: 'Multi-Agent Orchestration',
 		sol6Desc:
 			'Intent-based agent discovery, managed conversations และ<strong>การทำงานร่วมกันแบบกลุ่ม</strong>: เอเจนต์ปรึกษาหารือใน 7 รูปแบบ ลงคะแนน ร่วมกันแก้ไขผลงานที่ใช้ร่วมกัน และเปิดที่นั่งให้มนุษย์ร่วมวง',
@@ -412,7 +412,7 @@ const th: TranslationSchema = {
 		securityCardTitle: '🔐 ความปลอดภัยก่อน',
 		securityCardDesc: 'ไม่มี <code>eval()</code>, การผสานรวม Vault, การป้องกัน path traversal, OIDC/Keycloak, พื้นที่ทำงานรายผู้ใช้, <strong>cryptographic audit trails</strong>',
 		perfCardTitle: '🚀 ประสิทธิภาพ',
-		perfCardDesc: 'Java 25 Virtual Threads บน Quarkus <strong>ล้านๆ lightweight threads</strong> สำหรับ I/O-bound LLM workloads',
+		perfCardDesc: 'Java 25 บน Quarkus ใช้ <strong>virtual threads ที่มีน้ำหนักเบา</strong> สำหรับ I/O-bound LLM workloads',
 		multiCardTitle: '🤖 มัลติเอเจนต์',
 		multiCardDesc: 'Intent-based discovery, managed conversations และ<strong>การทำงานร่วมกันแบบกลุ่ม</strong> พร้อมการลงคะแนน, artifacts ที่ใช้ร่วมกัน และมนุษย์ในฐานะสมาชิก',
 
@@ -749,7 +749,7 @@ const th: TranslationSchema = {
 			vtPara2: 'Java Virtual Threads แก้ปัญหานี้ได้อย่างงดงาม',
 			heading2: 'จุดเด่นด้านประสิทธิภาพ',
 			items: [
-				'<strong>Virtual Threads</strong> ล้านๆ lightweight threads',
+				'<strong>Virtual Threads</strong> เธรดน้ำหนักเบาสำหรับการเรียก LLM พร้อมกัน แต่ละเธรดคืนทรัพยากรให้งานอื่นระหว่างรอ I/O',
 				'<strong>Quarkus Runtime</strong> Java แบบ cloud-native พร้อม hot reload ในโหมด dev ปรับแต่งสำหรับคอนเทนเนอร์ ให้ throughput สูงกว่าและเริ่มต้นเร็วกว่าสแต็ก JVM รุ่นเก่าอย่างชัดเจน พร้อมใช้หน่วยความจำน้อยกว่า',
 				'<strong>Connection Pool ที่รองรับ Loom</strong> Agroal connection pooling หลีกเลี่ยงปัญหา ThreadLocal bottleneck ที่อาจส่งผลต่อ pool แบบดั้งเดิมภายใต้โหลด virtual thread',
 				'<strong>NATS JetStream</strong> horizontal scaling',
@@ -760,7 +760,7 @@ const th: TranslationSchema = {
 			],
 			benchTitle: 'ประสิทธิภาพในบริบท',
 			benchPara: 'ไม่มี runtime ใดชนะในทุกสถานการณ์ Node.js อาจทำได้ดีกว่า Java ในสถานการณ์ routing แบบ pure-I/O ที่เฉพาะเจาะจงมาก ขณะที่ Java นำหน้าอย่างสม่ำเสมอในเวิร์กโหลดที่มีงานใช้ CPU หนัก ซึ่งเป็นสิ่งที่ AI agents ต้องการอย่างแท้จริง เอเจนต์สมัยใหม่ทำงานแบบผสมผสานระหว่าง <strong>I/O ปริมาณมหาศาล</strong> (การเรียก LLM API, การคิวรีเวกเตอร์) กับ<strong>การประมวลผลเข้มข้น</strong> (การแปลงข้อมูล, ลอจิกการเราท์, การประมวลผล embedding, การประเมินความเชื่อมั่น) โปรไฟล์เวิร์กโหลดแบบผสมนี้คือจุดที่ virtual threads บน Quarkus ให้ข้อได้เปรียบสูงสุด',
-			benchPara2: 'สถาปัตยกรรมของ EDDI ได้รับการปรับแต่งโดยเจตนาสำหรับความเป็นจริงนี้: Quarkus กับ virtual threads สำหรับเลเยอร์การจัดการเอเจนต์ที่หนัก I/O รวมกับ connection pools ที่เข้ากันกับ Loom (Agroal) ซึ่งหลีกเลี่ยงปัญหาการแย่งชิง ThreadLocal ที่พบในไลบรารี pooling แบบดั้งเดิมภายใต้ virtual thread concurrency สูง',
+			benchPara2: 'สถาปัตยกรรมของ EDDI ได้รับการปรับแต่งโดยเจตนาสำหรับความเป็นจริงนี้: Quarkus กับ virtual threads สำหรับเลเยอร์การจัดการเอเจนต์ที่หนัก I/O รวมกับ connection pools ที่เข้ากันกับ Loom (Agroal) ซึ่งหลีกเลี่ยงปัญหาการแย่งชิง ThreadLocal ที่พบในไลบรารี pooling แบบดั้งเดิมภายใต้ virtual thread concurrency สูง ดูตัวเลขที่วัดได้จริงใน<a href="/th/benchmarks/">เบนช์มาร์กประสิทธิภาพ EDDI</a>',
 		},
 		multiAgent: {
 			title: 'Multi-Agent Orchestration',
@@ -1078,7 +1078,7 @@ const th: TranslationSchema = {
 			builderComparisonTitle: 'Architecture Comparison',
 			builderComparisonHeaders: { dimension: 'Dimension', builders: 'Visual Node Builders', eddi: 'EDDI' },
 			builderComparisonRows: [
-			{ dimension: 'Runtime', builders: 'Node.js single-threaded event loop', eddi: 'JVM with millions of virtual threads' },
+			{ dimension: 'Runtime', builders: 'Node.js single-threaded event loop', eddi: 'JVM with virtual threads' },
 			{ dimension: 'Concurrency Model', builders: 'Async callbacks, blocks on CPU-intensive tasks', eddi: 'True OS-level parallelism, virtual threads yield during I/O waits' },
 			{ dimension: 'Code Execution', builders: 'Dynamic eval() / code blocks', eddi: 'Zero eval() declarative JSON only' },
 			{ dimension: 'Security Posture', builders: 'Publicly documented critical CVEs across major platforms', eddi: 'No dynamic code execution by design' },

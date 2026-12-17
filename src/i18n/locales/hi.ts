@@ -28,7 +28,7 @@ const hi: TranslationSchema = {
 		securityFirst: 'सुरक्षा पहले',
 		securityFirstDesc: 'Vault, ऑडिट ट्रेल्स, कोई eval() नहीं',
 		performance: 'प्रदर्शन',
-		performanceDesc: 'लाखों समवर्ती थ्रेड्स',
+		performanceDesc: 'Java 25 वर्चुअल थ्रेड्स',
 		multiAgent: 'मल्टी-एजेंट',
 		multiAgentDesc: 'ग्रुप सहयोग और इंटेंट रूटिंग',
 		observability: 'ऑब्ज़र्वेबिलिटी',
@@ -201,7 +201,7 @@ const hi: TranslationSchema = {
 		sol4Title: 'ऑब्ज़र्वेबिलिटी',
 		sol4Desc: 'हर पाइपलाइन स्टेप को <strong>अपरिवर्तनीय ऑडिट ट्रेल</strong> के साथ लॉग किया जाता है।',
 		sol5Title: 'एंटरप्राइज़ कंकरेंसी',
-		sol5Desc: 'Quarkus पर Java 25 वर्चुअल थ्रेड्स। I/O-बाउंड LLM वर्कलोड के लिए <strong>लाखों लाइटवेट थ्रेड्स</strong>।',
+		sol5Desc: 'Quarkus पर Java 25 वर्चुअल थ्रेड्स। I/O-बाउंड LLM वर्कलोड के लिए <strong>लाइटवेट थ्रेड्स</strong>।',
 		sol6Title: 'मल्टी-एजेंट ऑर्केस्ट्रेशन',
 		sol6Desc:
 			'इंटेंट-आधारित एजेंट डिस्कवरी, प्रबंधित वार्तालाप और <strong>ग्रुप सहयोग</strong>: एजेंट्स सात शैलियों में विचार-विमर्श करते हैं, वोट करते हैं, साझा कार्य-उत्पादों को मिलकर संपादित करते हैं और मनुष्यों को भी चर्चा में जगह देते हैं।',
@@ -414,7 +414,7 @@ const hi: TranslationSchema = {
 		securityCardTitle: '🔐 सुरक्षा पहले',
 		securityCardDesc: 'कोई <code>eval()</code> नहीं, Vault इंटीग्रेशन, पाथ ट्रैवर्सल सुरक्षा, OIDC/Keycloak, प्रति-उपयोगकर्ता वर्कस्पेस, <strong>क्रिप्टोग्राफ़िक ऑडिट ट्रेल्स</strong>।',
 		perfCardTitle: '🚀 प्रदर्शन',
-		perfCardDesc: 'Quarkus पर Java 25 वर्चुअल थ्रेड्स, I/O-बाउंड LLM वर्कलोड के लिए <strong>लाखों लाइटवेट थ्रेड्स</strong>।',
+		perfCardDesc: 'Quarkus पर Java 25 वर्चुअल थ्रेड्स, I/O-बाउंड LLM वर्कलोड के लिए <strong>लाइटवेट थ्रेड्स</strong>।',
 		multiCardTitle: '🤖 मल्टी-एजेंट',
 		multiCardDesc: 'इंटेंट-आधारित डिस्कवरी, प्रबंधित वार्तालाप और <strong>ग्रुप सहयोग</strong>: वोटिंग, साझा आर्टिफ़ैक्ट्स और सदस्य के रूप में शामिल मनुष्य।',
 
@@ -754,7 +754,7 @@ const hi: TranslationSchema = {
 			vtPara2: 'Java वर्चुअल थ्रेड्स इसे सुरुचिपूर्ण ढंग से हल करते हैं।',
 			heading2: 'प्रदर्शन हाइलाइट्स',
 			items: [
-				'<strong>वर्चुअल थ्रेड्स</strong>, लाखों लाइटवेट थ्रेड्स',
+				'<strong>वर्चुअल थ्रेड्स</strong>, समवर्ती LLM कॉल के लिए लाइटवेट थ्रेड्स, ताकि कई बातचीत एक साथ मॉडल का इंतज़ार कर सकें',
 				'<strong>Quarkus रनटाइम</strong>, कंटेनरों के लिए अनुकूलित, देव-मोड हॉट रीलोड वाला क्लाउड-नेटिव Java। Quarkus पुराने JVM स्टैक की तुलना में उल्लेखनीय रूप से अधिक थ्रूपुट और तेज़ स्टार्टअप देता है, वह भी छोटे मेमोरी फुटप्रिंट के साथ',
 				'<strong>Loom-अनुकूल कनेक्शन पूल</strong>, Agroal कनेक्शन पूलिंग वर्चुअल थ्रेड वर्कलोड के तहत पारंपरिक पूल को प्रभावित करने वाले ThreadLocal बाधाओं से बचता है',
 				'<strong>NATS JetStream</strong>, हॉरिज़ॉन्टल स्केलिंग',
@@ -765,7 +765,7 @@ const hi: TranslationSchema = {
 			],
 			benchTitle: 'संदर्भ में प्रदर्शन',
 			benchPara: 'कोई भी रनटाइम हर परिदृश्य में नहीं जीतता। अत्यंत विशिष्ट, शुद्ध-I/O रूटिंग परिदृश्यों में Node.js Java से आगे निकल सकता है, जबकि CPU-गहन कार्यों वाले वर्कलोड में Java लगातार आगे रहता है, और AI एजेंट्स को ठीक यही चाहिए। आधुनिक एजेंट <strong>विशाल I/O</strong> (LLM API कॉल, वेक्टर क्वेरी) और <strong>गहन गणना</strong> (डेटा ट्रांसफ़ॉर्मेशन, रूटिंग लॉजिक, एम्बेडिंग प्रोसेसिंग, कॉन्फ़िडेंस मूल्यांकन) का जटिल मिश्रण निष्पादित करते हैं। यही मिश्रित-वर्कलोड प्रोफ़ाइल वह जगह है जहाँ Quarkus पर वर्चुअल थ्रेड्स अपना सबसे मज़बूत लाभ देते हैं।',
-			benchPara2: 'EDDI की वास्तुकला जानबूझकर इसी वास्तविकता के लिए अनुकूलित है: I/O-भारी एजेंट ऑर्केस्ट्रेशन लेयर के लिए वर्चुअल थ्रेड्स वाला Quarkus, साथ में Loom-अनुकूल कनेक्शन पूल (Agroal) जो उच्च वर्चुअल थ्रेड समवर्तिता में पारंपरिक पूलिंग लाइब्रेरी में देखी गई ThreadLocal समस्याओं से बचते हैं।',
+			benchPara2: 'EDDI की वास्तुकला जानबूझकर इसी वास्तविकता के लिए अनुकूलित है: I/O-भारी एजेंट ऑर्केस्ट्रेशन लेयर के लिए वर्चुअल थ्रेड्स वाला Quarkus, साथ में Loom-अनुकूल कनेक्शन पूल (Agroal) जो उच्च वर्चुअल थ्रेड समवर्तिता में पारंपरिक पूलिंग लाइब्रेरी में देखी गई ThreadLocal समस्याओं से बचते हैं। मापे गए आँकड़ों के लिए <a href="/hi/benchmarks/">EDDI प्रदर्शन बेंचमार्क</a> देखें।',
 		},
 		multiAgent: {
 			title: 'मल्टी-एजेंट ऑर्केस्ट्रेशन',
@@ -1083,7 +1083,7 @@ const hi: TranslationSchema = {
 			builderComparisonTitle: 'Architecture Comparison',
 			builderComparisonHeaders: { dimension: 'Dimension', builders: 'Visual Node Builders', eddi: 'EDDI' },
 			builderComparisonRows: [
-			{ dimension: 'Runtime', builders: 'Node.js single-threaded event loop', eddi: 'JVM with millions of virtual threads' },
+			{ dimension: 'Runtime', builders: 'Node.js single-threaded event loop', eddi: 'JVM with virtual threads' },
 			{ dimension: 'Concurrency Model', builders: 'Async callbacks, blocks on CPU-intensive tasks', eddi: 'True OS-level parallelism, seamless during I/O waits' },
 			{ dimension: 'Code Execution', builders: 'Dynamic eval() / code blocks', eddi: 'Zero eval(), declarative JSON only' },
 			{ dimension: 'Security', builders: 'Publicly documented critical CVEs across major platforms', eddi: 'No dynamic code execution by design' },

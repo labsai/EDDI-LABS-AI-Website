@@ -7,21 +7,16 @@
  * the title, the comparison table, the setup headings, the search description and the first
  * FAQ answer.
  */
-import { RESULT, EDDI_LEVELS, EDDI_CONVERSATIONS_PER_SECOND, TURN_TIMES, TOTAL_TURNS, STORE_FIX_PR, PLAN_COMMIT, repoFile, repoDir, REPO, type SetupId } from '../../data/eddi-benchmark';
+import { STORE_FIX_PR, PLAN_COMMIT, REPO, repoFile, type SetupId } from '../../data/eddi-benchmark';
+import { figures, ext } from './format';
 
-const ms = (id: SetupId) => Math.round(RESULT[id].cpuMs);
-const tps = (id: SetupId) => Math.round(RESULT[id].turnsPerSecond).toLocaleString('en-US');
-const ext = (href: string, text: string) => `<a href="${href}" target="_blank" rel="noopener">${text}</a>`;
-const total = TOTAL_TURNS.toLocaleString('en-US');
-const eddiTurns = RESULT.eddi.turns.toLocaleString('en-US');
-const last = EDDI_LEVELS[EDDI_LEVELS.length - 1];
-const lastTps = Math.round(last.turnsPerSecond).toLocaleString('en-US');
+const f = figures('en');
 
 export const en = {
 	title: 'EDDI Performance Benchmark',
-	metaTitle: `EDDI Performance Benchmark: ${tps('eddi')} Turns per Second`,
-	description: `EDDI 6.7.1 answered ${tps('eddi')} turns per second on a 16 vCPU machine with an instant, simulated model, at ${ms('eddi')} ms of CPU each. Raw data and limits.`,
-	ogAlt: `EDDI performance benchmark: ${tps('eddi')} conversation turns per second on one 16 vCPU machine, ${ms('eddi')} ms of CPU per turn. In the same test, Rasa used ${ms('rasa')} ms without a language model, n8n ${ms('n8n2')} ms and Dify ${ms('dify')} ms. Simulated model, one run each, December 2026, tested by the EDDI team.`,
+	metaTitle: `EDDI Performance Benchmark: ${f.tps('eddi')} Turns per Second`,
+	description: `EDDI 6.7.1 answered ${f.tps('eddi')} turns per second on a 16 vCPU machine with an instant, simulated model, at ${f.ms('eddi')} ms of CPU each. Raw data and limits.`,
+	ogAlt: `EDDI performance benchmark: ${f.tps('eddi')} conversation turns per second on one 16 vCPU machine, ${f.ms('eddi')} ms of CPU per turn. In the same test, Rasa used ${f.ms('rasa')} ms without a language model, n8n ${f.ms('n8n2')} ms and Dify ${f.ms('dify')} ms. Simulated model, one run each, December 2026, tested by the EDDI team.`,
 	badge: 'EDDI 6.7.1',
 	publishedLabel: 'Published',
 	updatedLabel: 'Updated',
@@ -29,12 +24,12 @@ export const en = {
 	rawDataLink: 'Raw data and code',
 	reproduceLink: 'Reproduce it',
 
-	answer: `EDDI answered ${tps('eddi')} conversation turns per second on a single 16 vCPU machine and used ${ms('eddi')} ms of CPU per turn, with a simulated language model.`,
-	answerDetail: `EDDI ran with its default settings, with its database on the same machine. That is ${Math.round(EDDI_CONVERSATIONS_PER_SECOND)} complete conversations per second, each with five turns and one tool call. The model answered instantly, so these figures show what EDDI itself can do. The model and the load generator ran on separate machines.`,
+	answer: `EDDI answered ${f.tps('eddi')} conversation turns per second on a single 16 vCPU machine and used ${f.ms('eddi')} ms of CPU per turn, with a simulated language model. A turn is one user message and the reply to it.`,
+	answerDetail: `EDDI ran with its default settings, with its database on the same machine. That is ${f.conversations} complete conversations per second, each with five turns and one tool call. The model answered instantly, so these figures show what EDDI itself can do. The model and the load generator ran on separate machines.`,
 	tiles: [
-		{ value: tps('eddi'), label: 'turns per second at peak' },
-		{ value: `${RESULT.eddi.cpuMs} ms`, label: 'of CPU per turn' },
-		{ value: eddiTurns, label: 'turns answered, none failed a check' },
+		{ value: f.tps('eddi'), label: 'turns per second at peak' },
+		{ value: `${f.cpuExact} ms`, label: 'of CPU per turn' },
+		{ value: f.eddiTurns, label: 'turns answered, none failed a check' },
 	],
 	disclosureLabel: 'Read this first',
 	disclosure: [
@@ -45,8 +40,8 @@ export const en = {
 	],
 
 	loadTitle: 'How many conversation turns can EDDI handle per second?',
-	loadIntro: `EDDI reached its peak of ${tps('eddi')} turns per second with 100 simulated users. With ${last.users} users it still answered ${lastTps} turns per second, and no turn failed. These users never pause between messages, so each one creates far more load than a person would.`,
-	loadLowNote: `With 10 users the machine was only ${EDDI_LEVELS[0].machinePercent}% busy, because each user waits for a reply before sending the next message. That row shows the demand, not EDDI's limit.`,
+	loadIntro: `EDDI reached its peak of ${f.tps('eddi')} turns per second with 100 simulated users. With ${f.lastUsers} users it still answered ${f.lastTps} turns per second, and no turn failed. These users never pause between messages, so each one creates far more load than a person would.`,
+	loadLowNote: `With 10 users the machine was only ${f.lowBusy}% busy, because each user waits for a reply before sending the next message. That row shows the demand, not EDDI's limit.`,
 	loadBusy: 'busy',
 	loadCaption: 'Conversation turns answered per second once the machine is busy, from 50 to 800 simulated users. The table below also has the run with 10 users.',
 	loadUsers: 'users',
@@ -66,7 +61,7 @@ export const en = {
 	replyCaption: 'Reply times by number of simulated users. Each step on the scale is ten times the one before. The simulated model adds almost no time; a real one adds seconds.',
 	replyCaveat: `<strong>An important caveat:</strong> the tested version of EDDI sends its reply first and saves the turn right after. ${ext(STORE_FIX_PR, 'A merged change')}, due in the next release, waits until the turn is saved, so replies will take slightly longer. The saving work is already part of the CPU figures here. No large backlog built up either: CPU use fell from 96% to under 5% within seconds of the load stopping.`,
 	turnsTitle: 'What does a tool call cost, and do longer conversations slow EDDI down?',
-	turnsText: `Turn 3 took about twice as long as the others: ${TURN_TIMES[2]} ms instead of about 8 ms. It needs two model calls and the order lookup. Turn 5 was as fast as turn 1, although EDDI sent the model ten messages by then instead of two. Conversations longer than five turns were not tested.`,
+	turnsText: `Turn 3 took about twice as long as the others: ${f.toolTurn} ms instead of about 8 ms. It needs two model calls and the order lookup. Turn 5 was as fast as turn 1, although EDDI sent the model ten messages by then instead of two. Conversations longer than five turns were not tested.`,
 	turnsCaption: 'Typical (median) reply time for each turn with 10 simulated users.',
 	turnsLabels: ['Greeting', 'Order number', 'Order lookup (tool call)', 'Complaint', 'Voucher'],
 	turnWord: 'Turn',
@@ -74,11 +69,11 @@ export const en = {
 	loadRaw: `${ext(repoFile('results/eddi-1/eddi-1.md'), 'Raw results of the EDDI run')}`,
 
 	resultsTitle: 'How does EDDI compare with Rasa, n8n, Dify and OpenClaw?',
-	resultsIntro: `We ran the same conversation on four other platforms, each on the same type of machine. EDDI used ${ms('eddi')} ms of CPU per turn. The others used between ${ms('rasa')} and ${ms('openclaw')} ms.`,
+	resultsIntro: `We ran the same conversation on four other platforms, each on the same type of machine. EDDI used ${f.ms('eddi')} ms of CPU per turn. The others used between ${f.ms('rasa')} and ${f.ms('openclaw')} ms.`,
 	chartCaption: 'CPU time per conversation turn in milliseconds, lower is better. It counts the whole machine, databases included, at the load where each setup answered the most turns. One run per setup.',
 	tableHeaders: { platform: 'Platform', setup: 'Setup', cpu: 'CPU per turn', range: 'At all load levels', turns: 'Most turns per second', machine: 'Machine in use', raw: 'Raw data' },
 	rawLabel: 'files',
-	resultsNote: `The platforms gave ${total} answers in total, and every one passed the checks described above. Rasa Open Source has no language model, so it did less work per turn than the others.`,
+	resultsNote: `The platforms gave ${f.totalTurns} answers in total, and every one passed the checks described above. Rasa Open Source has no language model, so it did less work per turn than the others.`,
 	rangeNote: "The chart uses the load level where each setup answered the most turns. The table also shows the range over all load levels. EDDI's highest value is below the lowest value of every other setup. Dify and n8n with six workers overlap, so their order depends on the load.",
 	whyCpuTitle: 'Why CPU per turn comes first',
 	whyCpu: `Turns per second favours whichever setup fills the machine. Here EDDI and Dify used nearly all of it, but OpenClaw left about a fifth idle, Rasa about a third, and n8n more than a third in both setups. Their turns per second could rise with a better configuration. CPU per turn depends less on that, so it is the fairer comparison. It is not perfect either: n8n used more CPU per turn with six workers than with two.`,
@@ -93,7 +88,7 @@ export const en = {
 	} as Record<SetupId, string>,
 
 	testTitle: 'What EDDI had to do',
-	testIntro: 'In every conversation, a customer asks about a late order. Each one has its own order number, which the customer gives once, in turn 2.',
+	testIntro: 'The test conversation is in English. A customer asks about a late order. Each conversation has its own order number, which the customer gives once, in turn 2.',
 	conversationHeaders: { turn: 'Turn', customer: 'The customer writes', check: 'The answer must contain' },
 	conversation: [
 		{ customer: 'Hello, I need help with one of my orders.', check: 'The tag for step 1' },
@@ -158,7 +153,7 @@ export const en = {
 	],
 
 	planTitle: 'What we plan to measure next',
-	planIntro: `We ${ext(PLAN_COMMIT, 'published this plan')} before the results above, so the method cannot be adjusted to fit them. None of these six measurements is finished. The results above were not part of the plan and answer only a small part of it.`,
+	planIntro: `We ${ext(PLAN_COMMIT, 'published this plan')} before the results above, so anyone can see if we change the method later. None of these six measurements is finished. The results above were not part of the plan and answer only a small part of it.`,
 	planHeaders: { topic: 'Topic', metric: 'What we will measure', why: 'Why' },
 	plan: [
 		{
@@ -238,7 +233,7 @@ export const en = {
 	faq: [
 		{
 			question: 'How many conversation turns per second can EDDI handle?',
-			answer: `EDDI 6.7.1 answered up to ${tps('eddi')} conversation turns per second on one 16 vCPU machine in a December 2026 test by its makers. The language model was simulated and answered instantly, and every conversation included one tool call.`,
+			answer: `EDDI 6.7.1 answered up to ${f.tps('eddi')} conversation turns per second on one 16 vCPU machine in a December 2026 test by its makers. The language model was simulated and answered instantly, and every conversation included one tool call.`,
 		},
 		{
 			question: 'How many users can one EDDI server support?',
@@ -246,11 +241,11 @@ export const en = {
 		},
 		{
 			question: 'How much CPU does EDDI use per conversation turn?',
-			answer: `EDDI used ${ms('eddi')} ms of CPU per conversation turn at peak load, including its MongoDB database. The figure covers model calls to a simulated model, a tool call, conversation history and audit records.`,
+			answer: `EDDI used ${f.ms('eddi')} ms of CPU per conversation turn at peak load, including its MongoDB database. The figure covers model calls to a simulated model, a tool call, conversation history and audit records.`,
 		},
 		{
 			question: 'How does EDDI compare with Rasa, n8n and Dify?',
-			answer: `In the same test, EDDI used ${ms('eddi')} ms of CPU per turn, Rasa ${ms('rasa')} ms without a language model, n8n ${ms('n8n2')} to ${ms('n8n6')} ms and Dify ${ms('dify')} ms. This was one run per setup in December 2026, carried out by the makers of EDDI.`,
+			answer: `In the same test, EDDI used ${f.ms('eddi')} ms of CPU per turn, Rasa ${f.ms('rasa')} ms without a language model, n8n ${f.ms('n8n2')} to ${f.ms('n8n6')} ms and Dify ${f.ms('dify')} ms. This was one run per setup in December 2026, carried out by the makers of EDDI.`,
 		},
 		{
 			question: 'Will EDDI answer my users faster than Dify or n8n?',
@@ -265,7 +260,6 @@ export const en = {
 	research: 'Independent studies on model cascading, prompt injection, human oversight and more are collected in <a href="/benchmarks/research/">The Research Behind EDDI</a>.',
 	datasetName: 'EDDI 6.7.1 performance benchmark, December 2026',
 	datasetDescription: 'Conversation turns per second, CPU time per turn and reply times for EDDI 6.7.1 at 10 to 800 simulated users, with CPU per turn for Rasa Open Source 3.6.21, n8n 3.6.4, Dify 1.21.0 and OpenClaw 2026.12.12 in the same test. Each ran the same five-turn support conversation with one tool call and a simulated model on a 16 vCPU machine. One run per setup.',
-	resultsDir: repoDir('results'),
 };
 
 export type BenchmarkCopy = typeof en;
