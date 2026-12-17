@@ -25,6 +25,7 @@ const dataset = {
 	datePublished: PUBLISHED_ON.toISOString().slice(0, 10),
 	dateModified: UPDATED_ON.toISOString().slice(0, 10),
 	temporalCoverage: MEASURED_ON,
+	measurementTechnique: 'Closed-loop load test with k6 1.0.0 and a simulated OpenAI-compatible model that answers instantly',
 	variableMeasured: ['Conversation turns per second', 'CPU time per conversation turn (ms)', 'Share of machine CPU in use (%)', 'Reply time (ms)'],
 	distribution: [{ '@type': 'DataDownload', encodingFormat: 'application/zip', contentUrl: `${REPO}/archive/${COMMIT}.zip` }],
 };

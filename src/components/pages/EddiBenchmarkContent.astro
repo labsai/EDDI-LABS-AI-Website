@@ -19,7 +19,9 @@ const { c, locale = 'en-GB' } = Astro.props;
 
 const max = Math.max(...RESULTS.map((r) => r.cpuMs));
 const maxTurns = Math.max(...EDDI_LEVELS.map((l) => l.turnsPerSecond));
-const maxReply = Math.max(...EDDI_LEVELS.map((l) => l.p95));
+// Reply times: log scale from 1 ms to 10 s, so 8 ms and 6 s fit in one chart.
+const logPos = (v: number) => ((Math.log10(v) / 4) * 100).toFixed(2);
+const logTicks = [[1, '1 ms'], [10, '10 ms'], [100, '100 ms'], [1000, '1 s'], [1e4, '10 s']] as const;
 const maxTurnTime = Math.max(...TURN_TIMES);
 // CPU timeline: x in seconds, y in percent from the top. A level is 15 s ramp + 60 s hold.
 const cpuPoints = CPU_TIMELINE.map((v, i) => `${(i + 0.5) * CPU_STEP_SECONDS},${100 - v}`);
@@ -27,7 +29,7 @@ const cpuEnd = CPU_TIMELINE.length * CPU_STEP_SECONDS;
 const cpuLevels = EDDI_LEVELS.map((l, i) => ({ users: l.users, from: i * 75 }));
 const toc = [
 	['load', c.loadTitle], ['test', c.testTitle], ['results', c.resultsTitle], ['setups', c.platformsTitle],
-	['fairness', c.fairnessTitle], ['limits', c.limitsTitle], ['plan', c.planTitle], ['reproduce', c.reproduceTitle], ['faq', c.faqTitle],
+	['fairness', c.fairnessTitle], ['limits', c.limitsTitle], ['reproduce', c.reproduceTitle], ['faq', c.faqTitle], ['plan', c.planTitle],
 ];
 const one = new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const whole = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 });
@@ -141,6 +143,7 @@ const platformIds = Object.keys(platformNames) as (keyof typeof platformNames)[]
 						<th scope="col" class="num">{c.loadHeaders.machine}</th>
 						<th scope="col" class="num">{c.loadHeaders.p50}</th>
 						<th scope="col" class="num">{c.loadHeaders.p95}</th>
+						<th scope="col" class="num">{c.loadHeaders.max}</th>
 					</tr>
 				</thead>
 				<tbody>
@@ -152,6 +155,7 @@ const platformIds = Object.keys(platformNames) as (keyof typeof platformNames)[]
 							<td class="num">{l.machinePercent}%</td>
 							<td class="num">{whole.format(l.p50)} ms</td>
 							<td class="num">{whole.format(l.p95)} ms</td>
+							<td class="num">{whole.format(l.max)} ms</td>
 						</tr>
 					))}
 				</tbody>
@@ -181,18 +185,21 @@ const platformIds = Object.keys(platformNames) as (keyof typeof platformNames)[]
 		<h3 id="reply-times">{c.replyTitle}</h3>
 		<p>{c.replyText}</p>
 		<figure class="pb-chart">
-			<p class="pb-legend"><span><i class="k50"></i>{c.replyLegend.p50}</span><span><i class="k95"></i>{c.replyLegend.p95}</span></p>
-			<ul class="pb-bars pb-bars-load pb-bars-pair">
+			<p class="pb-legend"><span><i class="k50"></i>{c.replyLegend.p50}</span><span><i class="k95"></i>{c.replyLegend.p95}</span><span><i class="kmax"></i>{c.replyLegend.max}</span></p>
+			<ul class="pb-dots">
 				{EDDI_LEVELS.map((l) => (
 					<li>
 						<span class="pb-name"><strong>{l.users}</strong> {c.loadUsers}</span>
-						<span class="pb-track">
-							<span class="pb-bar k50" style={`width:${((l.p50 / maxReply) * 100).toFixed(2)}%`}></span>
-							<span class="pb-bar k95" style={`width:${((l.p95 / maxReply) * 100).toFixed(2)}%`}></span>
+						<span class="pb-scale">
+							{logTicks.map(([v]) => <span class="tick" style={`left:${logPos(v)}%`}></span>)}
+							<span class="span" style={`left:${logPos(l.p50)}%;right:${(100 - Number(logPos(l.max))).toFixed(2)}%`}></span>
+							<i class="k50" style={`left:${logPos(l.p50)}%`} title={`${c.replyLegend.p50}: ${whole.format(l.p50)} ms`}></i>
+							<i class="k95" style={`left:${logPos(l.p95)}%`} title={`${c.replyLegend.p95}: ${whole.format(l.p95)} ms`}></i>
+							<i class="kmax" style={`left:${logPos(l.max)}%`} title={`${c.replyLegend.max}: ${whole.format(l.max)} ms`}></i>
 						</span>
-						<span class="pb-value"><span>{whole.format(l.p50)} ms</span><span>{whole.format(l.p95)} ms</span></span>
 					</li>
 				))}
+				<li class="axis" aria-hidden="true"><span></span><span class="pb-scale">{logTicks.map(([v, text]) => <span style={`left:${logPos(v)}%`}>{text}</span>)}</span></li>
 			</ul>
 			<figcaption>{c.replyCaption}</figcaption>
 		</figure>
@@ -254,6 +261,7 @@ const platformIds = Object.keys(platformNames) as (keyof typeof platformNames)[]
 						<th scope="col">{c.tableHeaders.platform}</th>
 						<th scope="col">{c.tableHeaders.setup}</th>
 						<th scope="col" class="num">{c.tableHeaders.cpu}</th>
+						<th scope="col" class="num">{c.tableHeaders.range}</th>
 						<th scope="col" class="num">{c.tableHeaders.turns}</th>
 						<th scope="col" class="num">{c.tableHeaders.machine}</th>
 						<th scope="col">{c.tableHeaders.raw}</th>
@@ -265,6 +273,7 @@ const platformIds = Object.keys(platformNames) as (keyof typeof platformNames)[]
 							<th scope="row">{r.name} {r.version}</th>
 							<td>{c.setupNames[r.id]}</td>
 							<td class="num">{one.format(r.cpuMs)} ms</td>
+							<td class="num">{one.format(r.cpuRange[0])}–{one.format(r.cpuRange[1])} ms</td>
 							<td class="num">{whole.format(r.turnsPerSecond)}</td>
 							<td class="num">{r.machinePercent}%</td>
 							<td><a href={repoDir(`results/${r.label}`)} target="_blank" rel="noopener" aria-label={`${c.tableHeaders.raw}: ${r.name}, ${c.setupNames[r.id]}`}>{c.rawLabel}</a></td>
@@ -273,6 +282,7 @@ const platformIds = Object.keys(platformNames) as (keyof typeof platformNames)[]
 				</tbody>
 			</table>
 		</div>
+		<p>{c.rangeNote}</p>
 		<p>{c.resultsNote}</p>
 		<h3>{c.whyCpuTitle}</h3>
 		<p>{c.whyCpu}</p>
@@ -306,18 +316,6 @@ const platformIds = Object.keys(platformNames) as (keyof typeof platformNames)[]
 		<ul>{c.limits.map((item) => <li set:html={item} />)}</ul>
 	</section>
 
-	<section aria-labelledby="plan">
-		<h2 id="plan">{c.planTitle}</h2>
-		<p>{c.planIntro}</p>
-		<div class="pb-scroll" tabindex="0" role="region" aria-labelledby="plan">
-			<table>
-				<thead><tr><th scope="col">{c.planHeaders.topic}</th><th scope="col">{c.planHeaders.metric}</th><th scope="col">{c.planHeaders.why}</th></tr></thead>
-				<tbody>{c.plan.map((item) => <tr><th scope="row">{item.topic}</th><td>{item.metric}</td><td>{item.why}</td></tr>)}</tbody>
-			</table>
-		</div>
-		<p>{c.planPromise}</p>
-	</section>
-
 	<section aria-labelledby="reproduce">
 		<h2 id="reproduce">{c.reproduceTitle}</h2>
 		<p set:html={c.reproduceIntro} />
@@ -337,6 +335,8 @@ const platformIds = Object.keys(platformNames) as (keyof typeof platformNames)[]
 
 		<h3 id="full-test">{c.cloudTitle}</h3>
 		<p>{c.cloudIntro}</p>
+		<p>{c.cloudNeedsTitle}</p>
+		<ul>{c.cloudNeeds.map((item) => <li set:html={item} />)}</ul>
 		<pre tabindex="0"><code>{cloudCmd}</code></pre>
 		<p set:html={c.cloudNote} />
 		<p set:html={c.cloudExpected} />
@@ -368,6 +368,18 @@ const platformIds = Object.keys(platformNames) as (keyof typeof platformNames)[]
 	<section aria-labelledby="faq">
 		<h2 id="faq">{c.faqTitle}</h2>
 		{c.faq.map((item) => <div class="pb-faq"><h3>{item.question}</h3><p>{item.answer}</p></div>)}
+	</section>
+
+	<section aria-labelledby="plan">
+		<h2 id="plan">{c.planTitle}</h2>
+		<p set:html={c.planIntro} />
+		<div class="pb-scroll" tabindex="0" role="region" aria-labelledby="plan">
+			<table>
+				<thead><tr><th scope="col">{c.planHeaders.topic}</th><th scope="col">{c.planHeaders.metric}</th><th scope="col">{c.planHeaders.why}</th></tr></thead>
+				<tbody>{c.plan.map((item) => <tr><th scope="row">{item.topic}</th><td>{item.metric}</td><td>{item.why}</td></tr>)}</tbody>
+			</table>
+		</div>
+		<p>{c.planPromise}</p>
 	</section>
 
 	<section aria-labelledby="log">
@@ -439,11 +451,16 @@ const platformIds = Object.keys(platformNames) as (keyof typeof platformNames)[]
 	.pb-legend i { display: inline-block; width: 0.75rem; height: 0.75rem; margin-inline-end: 0.5rem; border-radius: 2px; }
 	.pb i.k50, .pb .pb-bar.k50 { background: var(--color-accent-text); opacity: 1; }
 	.pb i.k95, .pb .pb-bar.k95 { background: var(--color-text-subtle); opacity: 0.55; }
-	.pb .pb-bars-pair li { grid-template-columns: 6rem minmax(0, 1fr) 5.5rem; margin-bottom: 0.875rem; }
-	.pb-bars-pair .pb-bar { height: 0.75rem; }
-	.pb-bars-pair .pb-bar + .pb-bar { margin-top: 2px; }
-	.pb-bars-pair .pb-value { display: flex; flex-direction: column; font-size: 0.875rem; line-height: 1.25; }
-	.pb-bars-pair .pb-value span + span { color: var(--color-text-muted); font-weight: 400; }
+	.pb i.kmax { background: var(--color-bg); border: 2px solid var(--color-text-muted); }
+	.pb .pb-dots { list-style: none; margin: 0; padding: 0; }
+	.pb .pb-dots li { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 1rem; align-items: center; margin: 0; padding-inline-end: 1.5rem; }
+	.pb-scale { position: relative; display: block; height: 2.25rem; direction: ltr; }
+	.pb-scale .tick { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--color-text-subtle); opacity: 0.35; }
+	.pb-scale .span { position: absolute; top: calc(50% - 1px); height: 2px; background: var(--color-text-subtle); opacity: 0.6; }
+	.pb-scale i { position: absolute; top: 50%; width: 0.875rem; height: 0.875rem; border-radius: 50%; transform: translate(-50%, -50%); box-shadow: 0 0 0 2px var(--color-bg); }
+	.pb .pb-scale i.k95 { opacity: 1; }
+	.pb-dots .axis .pb-scale { height: 1.5rem; font-size: 0.8125rem; color: var(--color-text-subtle); }
+	.pb-dots .axis .pb-scale span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
 
 	.pb .pb-rig { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; padding: 0; margin: 0; }
 	.pb .pb-rig li { position: relative; display: flex; flex-direction: column; margin: 0; padding: 0.875rem 1rem; border-radius: 0.5rem; border: 1px solid var(--color-border); background: var(--color-surface); line-height: 1.45; }
@@ -478,7 +495,7 @@ const platformIds = Object.keys(platformNames) as (keyof typeof platformNames)[]
 		.pb .pb-bars-load li { grid-template-columns: 5rem minmax(0, 1fr) 3.5rem; gap: 0.75rem; margin-bottom: 0.625rem; }
 		.pb-two { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
 		.pb .pb-toc ul { columns: 1; }
-		.pb .pb-bars-pair li { grid-template-columns: 5rem minmax(0, 1fr) 4.75rem; }
+		.pb .pb-dots li { grid-template-columns: 4.5rem minmax(0, 1fr); gap: 0.75rem; }
 		.pb-x i { display: none; }
 		.pb .pb-rig { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
 		.pb-rig li + li::before { content: '\2195'; inset-inline-start: 0; top: -1rem; width: 100%; }
