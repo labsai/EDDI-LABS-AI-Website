@@ -212,6 +212,7 @@ const ko: TranslationSchema = {
 		// UNIDO Recognition Callout
 		heroTrustLabel: '신뢰와 인정',
 		heroTrustUnido: 'UNIDO가 인정한 솔루션',
+		heroTrustRedHat: 'Red Hat UBI 10 기반',
 		unidoSolution: '선정된 솔루션: "Enterprise AI Agent Orchestration for Industrial Digitalization using EDDI".',
 		unidoBadge: 'UNIDO 인정',
 		unidoCalloutTitle: 'UNIDO 산업 AI 신뢰 파트너',

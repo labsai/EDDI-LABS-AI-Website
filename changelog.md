@@ -6,9 +6,9 @@ All notable changes to the EDDI website will be documented in this file.
 
 ### 🏅 Recognition Row in the Homepage Hero (11 locales)
 
-- New row under the hero buttons: "UNIDO-recognized solution" (links to the UNIDO page) and OpenSSF Best Practices: Gold (links to the badge). The UNIDO wording follows the certificate, which gives the Trusted Partner title to LABS.AI and names EDDI in the solution title.
+- New short list under the hero image, so the text column stays uncluttered: "UNIDO-recognized solution" (links to the UNIDO page), "Built on Red Hat UBI 10" (links to the Dockerfile) and OpenSSF Best Practices: Gold (links to the badge). The UNIDO wording follows the certificate, which gives the Trusted Partner title to LABS.AI and names EDDI in the solution title.
 - The UNIDO card on the homepage now names the selected solution as printed on the certificate (in English in every locale, because it is a title).
-- Red Hat is left out of the row on purpose: on 2026-12-17 the public catalog listed only the old EDDI Operator, and the certification step of the 6.4.0 to 6.7.1 releases had failed (quay.io login). The existing Red Hat claims elsewhere on the site were not changed and need a decision.
+- The Red Hat item names the base image and does not claim certification: on 2026-12-17 the public catalog listed only the old EDDI Operator (`labsai/eddi` returns 404), and the certification step of the 6.4.0 to 6.7.1 releases had failed (quay.io login). The existing Red Hat claims elsewhere on the site were not changed and need a decision.
 - **Needs a native check:** the new non-English strings.
 
 ### 🩹 EDDI 6.7.1 (11 locales), Model Catalog Refresh, Astro 7.4.13

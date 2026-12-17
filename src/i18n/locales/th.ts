@@ -219,6 +219,7 @@ const th: TranslationSchema = {
 		// UNIDO Recognition Callout
 		heroTrustLabel: 'ความน่าเชื่อถือและการยอมรับ',
 		heroTrustUnido: 'โซลูชันที่ได้รับการยอมรับจาก UNIDO',
+		heroTrustRedHat: 'สร้างบน Red Hat UBI 10',
 		unidoSolution: 'โซลูชันที่ได้รับเลือก: "Enterprise AI Agent Orchestration for Industrial Digitalization using EDDI"',
 		unidoBadge: 'การยอมรับจาก UNIDO',
 		unidoCalloutTitle: 'พันธมิตรที่ไว้วางใจ UNIDO สำหรับ AI อุตสาหกรรม',

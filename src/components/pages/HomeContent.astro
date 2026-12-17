@@ -65,16 +65,19 @@ const shots = [
 					{t.home.demoBtn}
 				</button>
 			</div>
-			{/* Recognition of EDDI, each item linked to its proof. Red Hat certification is left out until
-			    the current image is listed in the public Red Hat catalog (t.home.trustRedHat exists). */}
-			<ul class="hero-trust" aria-label={t.home.heroTrustLabel}>
-				<li><a href={localePath(lang, '/enterprise/unido-trusted-partner/')}>{t.home.heroTrustUnido}</a></li>
-				<li><a href="https://www.bestpractices.dev/projects/12355" target="_blank" rel="noopener">{t.home.trustOpenSSF}</a></li>
-			</ul>
 			<HeroQuickstart lang={lang} />
 		</div>
-		<div class="premium-image-wrapper">
-			<Image src={heroImage} alt={`EDDI: ${t.home.title}`} width={1024} height={1024} loading="eager" decoding="async" />
+		<div class="hero-visual">
+			<div class="premium-image-wrapper">
+				<Image src={heroImage} alt={`EDDI: ${t.home.title}`} width={1024} height={1024} loading="eager" decoding="async" />
+			</div>
+			{/* Each item links to its proof. The Red Hat item names the base image, not a certification:
+			    labsai/eddi is not in the public Red Hat catalog (checked 2026-12-17). */}
+			<ul class="hero-trust" aria-label={t.home.heroTrustLabel}>
+				<li><a href={localePath(lang, '/enterprise/unido-trusted-partner/')}>{t.home.heroTrustUnido}</a></li>
+				<li><a href="https://github.com/labsai/EDDI/blob/main/src/main/docker/Dockerfile" target="_blank" rel="noopener">{t.home.heroTrustRedHat}</a></li>
+				<li><a href="https://www.bestpractices.dev/projects/12355" target="_blank" rel="noopener">{t.home.trustOpenSSF}</a></li>
+			</ul>
 		</div>
 	</div>
 </section>
@@ -383,11 +386,12 @@ const shots = [
 	.hero-tagline { font-size: 1.125rem; line-height: 1.65; max-width: 36rem; margin: 0 0 2rem; }
 	html[data-theme='dark'] .hero-tagline { color: rgba(255, 255, 255, 0.6); }
 	html[data-theme='light'] .hero-tagline { color: rgba(0, 0, 0, 0.6); }
-	.hero-trust { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 1.5rem 0 0; padding: 0; font-size: 0.9375rem; font-weight: 600; }
-	.hero-trust li { display: flex; align-items: center; gap: 0.5rem; }
-	.hero-trust li::before { content: ''; flex: none; width: 0.5rem; height: 0.5rem; rotate: 45deg; background: var(--color-accent); }
-	.hero-trust a { color: var(--color-text); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--color-text) 35%, transparent); text-underline-offset: 4px; }
-	.hero-trust a:hover { color: var(--color-accent-text); text-decoration-color: currentColor; }
+	.hero-visual { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; min-width: 0; }
+	.hero-trust { list-style: none; display: grid; gap: 0.5rem; margin: 0; padding: 0; font-size: 0.875rem; font-weight: 500; }
+	.hero-trust li { display: flex; align-items: center; gap: 0.625rem; }
+	.hero-trust li::before { content: ''; flex: none; width: 0.375rem; height: 0.375rem; rotate: 45deg; background: var(--color-accent); }
+	.hero-trust a { color: var(--color-text-muted); text-decoration: none; }
+	.hero-trust a:hover, .hero-trust a:focus-visible { color: var(--color-accent-text); text-decoration: underline; text-underline-offset: 4px; }
 	.hero-actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
 	@media (max-width: 64rem) {
 		.hero-inner { gap: 2.5rem; }
@@ -396,7 +400,7 @@ const shots = [
 		.hero-inner { flex-direction: column; text-align: center; gap: 2.5rem; }
 		.hero-tagline { max-width: none; }
 		.hero-actions { justify-content: center; gap: 0.75rem; }
-		.hero-trust { justify-content: center; }
+		.hero-trust { order: -1; }
 	}
 	@media (max-width: 30rem) {
 		.hero-inner { gap: 1.5rem; }

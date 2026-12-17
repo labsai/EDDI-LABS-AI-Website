@@ -223,6 +223,7 @@ const ar: TranslationSchema = {
 		// UNIDO Recognition Callout
 		heroTrustLabel: 'الثقة والاعتراف',
 		heroTrustUnido: 'حل معترف به من UNIDO',
+		heroTrustRedHat: 'مبني على Red Hat UBI 10',
 		unidoSolution: 'الحل المختار: <bdi>"Enterprise AI Agent Orchestration for Industrial Digitalization using EDDI"</bdi>.',
 		unidoBadge: 'اعتراف UNIDO',
 		unidoCalloutTitle: 'شريك موثوق لدى UNIDO للذكاء الاصطناعي الصناعي',

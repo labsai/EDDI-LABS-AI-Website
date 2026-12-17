@@ -252,6 +252,7 @@ const en = {
 		// UNIDO Recognition Callout
 		heroTrustLabel: 'Trust and recognition',
 		heroTrustUnido: 'UNIDO-recognized solution',
+		heroTrustRedHat: 'Built on Red Hat UBI 10',
 		unidoSolution: 'The selected solution: "Enterprise AI Agent Orchestration for Industrial Digitalization using EDDI".',
 		unidoBadge: 'UNIDO Recognition',
 		unidoCalloutTitle: 'UNIDO Trusted Partner for Industrial AI',
