@@ -1,0 +1,49 @@
+---
+/** /benchmarks/ in every language: metadata and structured data around EddiBenchmarkContent. */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EddiBenchmarkContent from './EddiBenchmarkContent.astro';
+import { LOCALES, type Locale } from '../../i18n';
+import { BENCHMARK_COPY } from '../../i18n/benchmark';
+import { REPO, COMMIT, PUBLISHED_ON, UPDATED_ON, MEASURED_ON } from '../../data/eddi-benchmark';
+
+interface Props {
+	lang: Locale;
+}
+const { lang } = Astro.props;
+const c = BENCHMARK_COPY[lang];
+if (!c) throw new Error(`No benchmark copy for ${LOCALES[lang].label}: add src/i18n/benchmark/${lang}.ts`);
+
+const pageUrl = new URL(Astro.url.pathname, Astro.site).toString();
+const origin = new URL(pageUrl).origin;
+const dataset = {
+	'@type': 'Dataset',
+	'@id': `${pageUrl}#dataset`,
+	name: c.datasetName,
+	description: c.datasetDescription,
+	url: pageUrl,
+	sameAs: REPO,
+	version: COMMIT,
+	license: 'https://www.apache.org/licenses/LICENSE-2.0',
+	isAccessibleForFree: true,
+	creator: { '@id': `${origin}/#organization` },
+	datePublished: PUBLISHED_ON.toISOString().slice(0, 10),
+	dateModified: UPDATED_ON.toISOString().slice(0, 10),
+	temporalCoverage: MEASURED_ON,
+	measurementTechnique: 'Closed-loop load test with k6 1.0.0 and a simulated OpenAI-compatible model that answers instantly',
+	variableMeasured: ['Conversation turns per second', 'CPU time per conversation turn (ms)', 'Share of machine CPU in use (%)', 'Reply time (ms)'],
+	distribution: [{ '@type': 'DataDownload', encodingFormat: 'application/zip', contentUrl: `${REPO}/archive/${COMMIT}.zip` }],
+};
+---
+<BaseLayout
+	title={c.title}
+	metaTitle={c.metaTitle}
+	description={c.description}
+	lang={lang}
+	fullWidth={true}
+	faqItems={c.faq}
+	article={{ datePublished: PUBLISHED_ON, dateModified: UPDATED_ON, section: 'Benchmarks', keywords: ['EDDI benchmark', 'EDDI performance', 'AI agent platform benchmark', 'load test', 'Rasa', 'n8n', 'Dify', 'OpenClaw'] }}
+	ogImage={{ path: '/og-benchmark.png', alt: c.ogAlt }}
+	extraJsonLd={[dataset]}
+>
+	<EddiBenchmarkContent c={c} lang={lang} />
+</BaseLayout>

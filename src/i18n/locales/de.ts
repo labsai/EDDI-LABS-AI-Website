@@ -28,7 +28,7 @@ const de: TranslationSchema = {
 		securityFirst: 'Security-First',
 		securityFirstDesc: 'Vault, Audit-Trails, kein eval()',
 		performance: 'Performance',
-		performanceDesc: 'Millionen gleichzeitiger Threads',
+		performanceDesc: 'Virtuelle Threads mit Java 25',
 		multiAgent: 'Multi-Agent',
 		multiAgentDesc: 'Gruppenzusammenarbeit & Intent-Routing',
 		observability: 'Observability',
@@ -204,7 +204,7 @@ const de: TranslationSchema = {
 			'Jeder Pipeline-Schritt wird mit einem <strong>unveränderlichen Audit-Trail</strong> protokolliert, Tokens, Kosten, Timing, Tool-Aufrufe. Vollständiges CQRS-Telemetrie-Ledger.',
 		sol5Title: 'Enterprise-Nebenläufigkeit',
 		sol5Desc:
-			'Gebaut auf einer Enterprise-Runtime mit <strong>Millionen leichtgewichtiger Threads</strong> für I/O-gebundene LLM-Workloads. Kein Event-Loop-Blocking, keine Single-Thread-Engpässe.',
+			'Gebaut auf einer Enterprise-Runtime mit <strong>leichtgewichtigen virtuellen Threads</strong> für I/O-gebundene LLM-Workloads. Kein Event-Loop-Blocking, keine Single-Thread-Engpässe.',
 		sol6Title: 'Multi-Agent-Orchestrierung',
 		sol6Desc:
 			'Intent-basierte Agent-Discovery, verwaltete Konversationen und <strong>Gruppenzusammenarbeit</strong>: Agents beraten sich in sieben Stilen, stimmen ab, bearbeiten gemeinsam geteilte Arbeitsergebnisse und geben Menschen einen Platz am Tisch.',
@@ -270,7 +270,7 @@ const de: TranslationSchema = {
 			'Das Model Context Protocol (MCP) ist ein offener Standard, der KI-Assistenten wie Claude Desktop, IDE-Plugins und benutzerdefinierte Clients ermöglicht, programmgesteuert mit externen Tools zu interagieren. EDDI bietet 108 MCP-Tools für Konversationsverwaltung, Agent-Administration, Gruppendiskussionen, menschliche Freigaben, Setup-Automatisierung, Zeitplanverwaltung und Diagnose.',
 		faq5Q: 'Kann EDDI Flowise oder n8n für Produktions-Workloads ersetzen?',
 		faq5A:
-			'EDDI erfüllt einen ähnlichen visuellen Zweck, aber mit Enterprise-Architektur. Im Gegensatz zu Flowise und n8n verwendet EDDI kein <code>eval()</code> oder Code-Blöcke, nutzt Millionen leichtgewichtiger virtueller Threads für Enterprise-Nebenläufigkeit, unterstützt OIDC/Keycloak-Authentifizierung und speichert Daten in MongoDB oder PostgreSQL. Es ist für regulierte Branchen konzipiert.',
+			'EDDI erfüllt einen ähnlichen visuellen Zweck, aber mit Enterprise-Architektur. Im Gegensatz zu Flowise und n8n verwendet EDDI kein <code>eval()</code> oder Code-Blöcke, nutzt leichtgewichtige virtuelle Threads für Nebenläufigkeit, unterstützt OIDC/Keycloak-Authentifizierung und speichert Daten in MongoDB oder PostgreSQL. Es ist für regulierte Branchen konzipiert.',
 		faq6Q: 'Steht EDDI in Zusammenhang mit "Eddie AI" oder anderen Produkten namens "Eddy"?',
 		faq6A: 'Nein. EDDI (von <a href="https://eddi.technology" target="_blank" rel="noopener">LABS.AI</a>) ist ein selbst gehostetes <strong>Management-System für KI-Agenten</strong>, das auf Java/Quarkus aufbaut. Es steht in keinem Zusammenhang mit Video-Editing-Tools, HR-Software, Chatbot-Buildern oder anderen Produkten mit ähnlichen Namen.',
 		faq7Q: 'Wie schneidet EDDI im Vergleich zu Cloud-KI-Plattformen wie AWS Bedrock oder Azure AI Studio ab?',
@@ -417,7 +417,7 @@ const de: TranslationSchema = {
 		securityCardDesc:
 			'Kein <code>eval()</code>, Vault-Integration, Path-Traversal-Schutz, OIDC/Keycloak, Workspaces pro Benutzer, <strong>kryptografische Audit-Trails</strong>.',
 		perfCardTitle: '🚀 Performance',
-		perfCardDesc: 'Enterprise-Runtime mit <strong>Millionen leichtgewichtiger Threads</strong> für I/O-gebundene LLM-Workloads.',
+		perfCardDesc: 'Enterprise-Runtime mit <strong>leichtgewichtigen virtuellen Threads</strong> für I/O-gebundene LLM-Workloads.',
 		multiCardTitle: '🤖 Multi-Agent',
 		multiCardDesc:
 			'Intent-basierte Discovery, verwaltete Konversationen und <strong>Gruppenzusammenarbeit</strong> mit Abstimmungen, gemeinsamen Artefakten und Menschen als Mitgliedern.',
@@ -431,7 +431,7 @@ const de: TranslationSchema = {
 		ragCardTitle: '📚 Wissen & RAG',
 		ragCardDesc: `Crawlen Sie eine Website oder laden Sie PDF-, Word-, Excel- und PowerPoint-Dateien in eine Wissensdatenbank, die nach Zeitplan aktualisiert wird. ${EMBEDDING_PROVIDERS} Embedding-Provider, ${VECTOR_STORES} Vektorspeicher. <strong>Enterprise-Wissensabruf</strong> sofort einsatzbereit.`,
 		cascadingCardTitle: '📈 Modell-Kaskadierung',
-		cascadingCardDesc: 'Kostenoptimiertes Multi-Modell-Routing mit Konfidenzstrategien. Veröffentlichte Einsätze dieses Musters berichten <strong>31 bis 58% niedrigere Inferenzkosten</strong> bei gleichbleibender Qualität (<a href="/benchmarks/">Belege</a>).',
+		cascadingCardDesc: 'Kostenoptimiertes Multi-Modell-Routing mit Konfidenzstrategien. Veröffentlichte Einsätze dieses Musters berichten <strong>31 bis 58% niedrigere Inferenzkosten</strong> bei gleichbleibender Qualität (<a href="/benchmarks/research/">Belege</a>).',
 		modelsCardTitle: `🧭 ${LLM_PROVIDERS} LLM-Anbieter`,
 		modelsCardDesc: 'Claude, GPT, Gemini, Grok, DeepSeek, Kimi, Qwen, GLM, Mistral, Llama und mehr, gehostet oder lokal. Der <strong>Modellkatalog</strong> zeigt, wofür sich jedes Modell eignet und wie Sie es betreiben.',
 		schedulingCardTitle: '⏰ Zeitplanung & Heartbeats',
@@ -715,7 +715,7 @@ const de: TranslationSchema = {
 				'<strong>OpenSSF Scorecard</strong>: Laufende Bewertung der Supply-Chain-Sicherheitspraktiken des Repositorys',
 			],
 			evidenceTitle: 'Warum Regeln außerhalb des Modells gehören',
-			evidencePara: 'Prompt Injection ist der Angriff, auf den es bei Agenten mit Tools ankommt. In einem Benchmark mit Tool-nutzenden Agenten brachten in Tickets und Logs versteckte Anweisungen die Agenten ohne Abwehr in 82,5% der Fälle zu unsicheren Aktionen. Abwehr auf Prompt-Ebene ließ 10 bis 26% unsicher; nur ein beim Tool-Aufruf durchgesetztes Policy-Gate erreichte null und ließ genehmigte Änderungen trotzdem durch. Deshalb setzt EDDI seine Regeln in der Engine durch, an der Tool-Grenze, wo eingeschleuster Text sich nicht an ihnen vorbeiargumentieren kann. Die <a href="/benchmarks/">Belegseite</a> listet die Studien auf.',
+			evidencePara: 'Prompt Injection ist der Angriff, auf den es bei Agenten mit Tools ankommt. In einem Benchmark mit Tool-nutzenden Agenten brachten in Tickets und Logs versteckte Anweisungen die Agenten ohne Abwehr in 82,5% der Fälle zu unsicheren Aktionen. Abwehr auf Prompt-Ebene ließ 10 bis 26% unsicher; nur ein beim Tool-Aufruf durchgesetztes Policy-Gate erreichte null und ließ genehmigte Änderungen trotzdem durch. Deshalb setzt EDDI seine Regeln in der Engine durch, an der Tool-Grenze, wo eingeschleuster Text sich nicht an ihnen vorbeiargumentieren kann. Die <a href="/benchmarks/research/">Belegseite</a> listet die Studien auf.',
 			hardeningTitle: 'Härtungsprotokoll',
 			hardeningPara: 'Sicherheitsarbeit ist ein fortlaufender Prozess, und wir veröffentlichen, was sie findet. Die letzten Runden:',
 			hardeningItems: [
@@ -733,7 +733,7 @@ const de: TranslationSchema = {
 		performance: {
 			title: 'Enterprise-Performance',
 			description:
-				'Java 25 Virtual Threads auf Quarkus, Millionen leichtgewichtiger Threads für I/O-gebundene LLM-Workloads mit Sub-Sekunden-Startzeiten.',
+				'Java 25 Virtual Threads auf Quarkus, gebaut für KI-Agenten, die die meiste Zeit auf Sprachmodelle, Tools und Datenbanken warten.',
 			heading1: 'Für Skalierung gebaut',
 			para1:
 				'EDDI läuft auf <strong>Java 25 mit Quarkus</strong> und nutzt Virtual Threads (Project Loom) für massive I/O-gebundene Nebenläufigkeit. Anders als Node.js Event-Loops bieten Virtual Threads echte Multi-Thread-Parallelität mit minimalem Overhead.',
@@ -742,7 +742,7 @@ const de: TranslationSchema = {
 			vtPara2: 'Java Virtual Threads lösen dies elegant.',
 			heading2: 'Performance-Highlights',
 			items: [
-				'<strong>Virtual Threads</strong>: Millionen leichtgewichtiger Threads für gleichzeitige LLM-Aufrufe',
+				'<strong>Virtual Threads</strong>: Leichtgewichtige Threads für gleichzeitige LLM-Aufrufe',
 				'<strong>Quarkus-Runtime</strong>: Cloud-natives Java mit Dev-Mode-Hot-Reload, optimiert für Container. Quarkus liefert deutlich höheren Durchsatz und schnelleren Start als klassische JVM-Stacks, bei geringerem Speicherbedarf',
 				'<strong>Loom-freundliche Verbindungspools</strong>: Agroal Connection Pooling vermeidet ThreadLocal-Engpässe, die traditionelle Pools unter Virtual-Thread-Lasten beeinträchtigen können',
 				'<strong>NATS JetStream</strong>: Horizontale Skalierung mit eventgesteuerter Architektur',
@@ -753,7 +753,7 @@ const de: TranslationSchema = {
 			],
 			benchTitle: 'Leistung im Kontext',
 			benchPara: 'Keine Laufzeitumgebung gewinnt in jedem Szenario. Node.js kann Java in hochspezifischen, reinen I/O-Routing-Szenarien übertreffen, während Java bei Workloads mit CPU-intensiven Aufgaben konsistent vorne liegt, und genau das benötigen KI-Agenten. Moderne Agenten kombinieren <strong>massives I/O</strong> (LLM-API-Aufrufe, Vektorabfragen) mit <strong>intensiver Berechnung</strong> (Datentransformation, Routing-Logik, Embedding-Verarbeitung, Konfidenzbewertung). Genau bei diesem gemischten Workload-Profil spielen virtuelle Threads auf Quarkus ihre größte Stärke aus.',
-			benchPara2: 'EDDIs Architektur ist bewusst für diese Realität optimiert: Quarkus mit virtuellen Threads für die I/O-lastige Agent-Orchestrierungsschicht, kombiniert mit Loom-freundlichen Verbindungspools (Agroal), die die ThreadLocal-Konfliktprobleme vermeiden, die bei traditionellen Pooling-Bibliotheken unter hoher Virtual-Thread-Nebenläufigkeit auftreten.',
+			benchPara2: 'EDDIs Architektur ist bewusst für diese Realität optimiert: Quarkus mit virtuellen Threads für die I/O-lastige Agent-Orchestrierungsschicht, kombiniert mit Loom-freundlichen Verbindungspools (Agroal), die die ThreadLocal-Konfliktprobleme vermeiden, die bei traditionellen Pooling-Bibliotheken unter hoher Virtual-Thread-Nebenläufigkeit auftreten. Gemessene Zahlen finden Sie im <a href="/de/benchmarks/">EDDI-Performance-Benchmark</a>.',
 
 		},
 		multiAgent: {
@@ -772,7 +772,7 @@ const de: TranslationSchema = {
 				'<strong>Coordinator-Pattern</strong>: Agents delegieren an spezialisierte Sub-Agents',
 			],
 			heading3: 'Gruppenkonversationen & Erweiterte Orchestrierung',
-			evidencePara: 'Warum abstimmen statt nur debattieren? Forschung zu Multi-Agenten-Debatten zeigt, dass Mehrheitsabstimmungen den Großteil der gemessenen Gewinne ausmachen und dass ein selbstsicherer, überzeugender Agent eine Gruppe zu einer falschen Antwort ziehen kann. In EDDI werden Stimmen unabhängig voneinander abgegeben, der Dissens der unterlegenen Seite wird festgehalten, und jedes Mitglied kann auf einem anderen Modell laufen. Die <a href="/benchmarks/">Belegseite</a> enthält die Studien.',
+			evidencePara: 'Warum abstimmen statt nur debattieren? Forschung zu Multi-Agenten-Debatten zeigt, dass Mehrheitsabstimmungen den Großteil der gemessenen Gewinne ausmachen und dass ein selbstsicherer, überzeugender Agent eine Gruppe zu einer falschen Antwort ziehen kann. In EDDI werden Stimmen unabhängig voneinander abgegeben, der Dissens der unterlegenen Seite wird festgehalten, und jedes Mitglied kann auf einem anderen Modell laufen. Die <a href="/benchmarks/research/">Belegseite</a> enthält die Studien.',
 			para2: 'EDDI unterstützt <strong>Multi-Agenten-Gruppenkonversationen</strong> mit 7 integrierten Diskussionsstilen, expliziten Abstimmungen, gemeinsamen Arbeitsergebnissen, festen Teams, verschachtelten Gruppenstrukturen, dynamischer Agent-Erstellung und einem Meta-Agenten, der die Plattform selbst bedient:',
 			items2: [
 				'<strong>7 Diskussionsstile</strong>: Runder Tisch, Peer Review, Advocatus Diaboli, Delphi, Debatte, <strong>Task Force</strong> (PLANEN → AUSFÜHREN → VERIFIZIEREN → SYNTHESE) und <strong>Verhandlung</strong> (Angebote, Zugeständnisse und ein Schlichter)',
@@ -907,7 +907,7 @@ const de: TranslationSchema = {
 				`<strong>${LLM_PROVIDERS} LLM-Anbieter</strong>: Kombinieren Sie beliebige davon in einer Kaskade, zum Beispiel eine Gemini-Flash- oder DeepSeek-Stufe vor Claude oder GPT. Siehe den <a href="/de/models/">Modellkatalog</a>`,
 			],
 			heading3: 'So funktioniert es',
-			para2: 'Konfigurieren Sie eine Kaskadenkette von Modellen, sortiert nach Kosten. Für jede Benutzernachricht probiert EDDI zunächst das günstigste Modell aus und bewertet die Konfidenz. Fällt die Konfidenz unter den Schwellenwert, wird automatisch zum nächsten Modell in der Kette eskaliert. Veröffentlichte Einsätze dieses Musters berichten <strong>31% (ein Produktions-Workload mit 75.000 Anfragen) bis 58% (ein 8-wöchiger Enterprise-Pilot) niedrigere Inferenzkosten</strong> bei gleichbleibender Qualität. Wie viel Sie sparen, hängt davon ab, wie viele Ihrer Anfragen einfach sind und wie weit die Preise Ihrer Stufen auseinanderliegen: siehe die <a href="/benchmarks/">Belege und ihre Einschränkungen</a>.',
+			para2: 'Konfigurieren Sie eine Kaskadenkette von Modellen, sortiert nach Kosten. Für jede Benutzernachricht probiert EDDI zunächst das günstigste Modell aus und bewertet die Konfidenz. Fällt die Konfidenz unter den Schwellenwert, wird automatisch zum nächsten Modell in der Kette eskaliert. Veröffentlichte Einsätze dieses Musters berichten <strong>31% (ein Produktions-Workload mit 75.000 Anfragen) bis 58% (ein 8-wöchiger Enterprise-Pilot) niedrigere Inferenzkosten</strong> bei gleichbleibender Qualität. Wie viel Sie sparen, hängt davon ab, wie viele Ihrer Anfragen einfach sind und wie weit die Preise Ihrer Stufen auseinanderliegen: siehe die <a href="/benchmarks/research/">Belege und ihre Einschränkungen</a>.',
 		},
 		humanInTheLoop: {
 			title: `Human-in-the-Loop-Governance`,
@@ -944,7 +944,7 @@ const de: TranslationSchema = {
 				`<strong>Ein abgesicherter Platform Operator</strong>: Der Platform Operator kann Agenten über EDDIs eigene API erstellen und ändern, und jeder Schreibversuch wartet an demselben Freigabe-Gate.`,
 			],
 			evidenceTitle: `Wenige Gates, gut platziert`,
-			evidencePara: `Menschliche Gates wirken: In einer kontrollierten Studie senkten drei verbindliche menschliche Entscheidungs-Gates die kritischen Fehler in KI-gestützten Forschungsläufen von 72% auf 16%. Doch die Aufmerksamkeit von Prüfern ist begrenzt, und ab einem gewissen Punkt macht mehr Eskalation ein System unsicherer, nicht sicherer. Deshalb legt EDDI die Freigabehürden pro Endpunkt und pro Tool fest, mit Glob-Listen für Erlaubtes und Ausnahmen, damit Menschen die Entscheidungen sehen, die wirklich einen Menschen brauchen. Die <a href="/benchmarks/">Belegseite</a> enthält die Studien.`,
+			evidencePara: `Menschliche Gates wirken: In einer kontrollierten Studie senkten drei verbindliche menschliche Entscheidungs-Gates die kritischen Fehler in KI-gestützten Forschungsläufen von 72% auf 16%. Doch die Aufmerksamkeit von Prüfern ist begrenzt, und ab einem gewissen Punkt macht mehr Eskalation ein System unsicherer, nicht sicherer. Deshalb legt EDDI die Freigabehürden pro Endpunkt und pro Tool fest, mit Glob-Listen für Erlaubtes und Ausnahmen, damit Menschen die Entscheidungen sehen, die wirklich einen Menschen brauchen. Die <a href="/benchmarks/research/">Belegseite</a> enthält die Studien.`,
 			govTitle: `Governance und Compliance`,
 			govPara: `Menschliche Aufsicht ist nicht nur eine betriebliche Präferenz, sondern eine regulatorische Anforderung. Freigabe-Gates geben der menschlichen Aufsicht nach Art. 14 EU AI Act eine konkrete Umsetzung: Eine namentlich bekannte Person genehmigt eine konkrete Aktion, und die Entscheidung wird protokolliert. Zusammen mit EDDIs <a href="/de/enterprise/compliance/">Compliance-Framework</a> und dem HMAC-SHA256-Audit-Trail lässt sich einer Prüfstelle nicht nur zeigen, was ein Agent getan hat, sondern auch, wer es wann erlaubt hat.`,
 		},
@@ -1018,7 +1018,7 @@ const de: TranslationSchema = {
 			rfpDesc: 'Bei der Bewertung von Plattformen für KI-Agenten-Orchestrierung sind dies die Fragen, die produktionsreife Infrastruktur von fragilen Prototypen trennen:',
 			rfpItems: [
 				{ category: 'Architektur', question: 'Führt die Plattform zur Laufzeit benutzereigenen Code aus?', eddiAnswer: 'Nein. EDDI nutzt ausschließlich deklarative JSON-Konfiguration: kein eval(), keine Code-Ausführungsblöcke.' },
-				{ category: 'Performance', question: 'Wie bewältigt die Plattform Tausende gleichzeitiger Agent-Konversationen?', eddiAnswer: 'Java 25 Virtual Threads bieten echte Parallelität auf OS-Ebene für Millionen gleichzeitiger I/O-gebundener Operationen.' },
+				{ category: 'Performance', question: 'Wie bewältigt die Plattform Tausende gleichzeitiger Agent-Konversationen?', eddiAnswer: 'Mit Java 25 Virtual Threads können viele Konversationen gleichzeitig auf Modelle und Tools warten, ohne jeweils einen Betriebssystem-Thread zu belegen.' },
 				{ category: 'Integration', question: 'Können Agents externe Tools und Services über offene Standards nutzen?', eddiAnswer: '108 MCP-Tools, A2A-Protokoll, OpenAPI-3.1-Generierung/-Nutzung und OAuth 2.0/OIDC, alles offene Standards, plus eine OpenAI-kompatible API für jeden OpenAI-Client.' },
 				{ category: 'Datenschutz', question: 'Wie sind Betroffenenrechte (Löschung, Export, Einschränkung) implementiert?', eddiAnswer: 'Eine einheitliche REST-API kaskadiert über alle 5 Datenspeicher. Ein Endpunkt für DSGVO, CCPA, LGPD, PIPEDA und 15+ weitere Rahmenwerke.' },
 				{ category: 'Sicherheit', question: 'Wie sehen CVE-Historie und architektonische Sicherheitslage der Plattform aus?', eddiAnswer: 'Keine dynamische Code-Ausführung, das eliminiert ganze Schwachstellenklassen. OIDC/Keycloak, AES-256-GCM-Vault, HMAC-SHA256-Audit-Trails.' },
@@ -1047,7 +1047,7 @@ const de: TranslationSchema = {
 				'Kontinuierlich gepflegt seit 2006, Open Source seit 2018',
 			],
 			roiTitle: 'Der Business Case',
-			roiPara: 'Der Wert von EDDI bemisst sich an dem, <strong>was Teams nicht selbst bauen müssen</strong>: REST-APIs, Authentifizierungssysteme, Audit-Infrastruktur, Management-UIs und Compliance-Tooling, die sonst Monate an Engineering-Zeit verschlingen würden. Modell-Kaskadierung kann die LLM-Ausgaben weiter senken, indem einfache Anfragen an günstigere Modelle geleitet werden und nur bei niedriger Konfidenz eskaliert wird: Veröffentlichte Einsätze dieses Musters berichten 31 bis 58% niedrigere Inferenzkosten bei gleichbleibender Qualität (<a href="/benchmarks/">Belege</a>).',
+			roiPara: 'Der Wert von EDDI bemisst sich an dem, <strong>was Teams nicht selbst bauen müssen</strong>: REST-APIs, Authentifizierungssysteme, Audit-Infrastruktur, Management-UIs und Compliance-Tooling, die sonst Monate an Engineering-Zeit verschlingen würden. Modell-Kaskadierung kann die LLM-Ausgaben weiter senken, indem einfache Anfragen an günstigere Modelle geleitet werden und nur bei niedriger Konfidenz eskaliert wird: Veröffentlichte Einsätze dieses Musters berichten 31 bis 58% niedrigere Inferenzkosten bei gleichbleibender Qualität (<a href="/benchmarks/research/">Belege</a>).',
 			roiPara2: 'Für regulierte Branchen ist die Kostenrechnung noch eindeutiger: Die Alternative zu EDDIs integrierter Compliance-Infrastruktur ist eine Eigenentwicklung für DSGVO, EU AI Act, HIPAA und potenziell 15+ weitere regulatorische Rahmenwerke, jeweils mit eigener Implementierung der Betroffenenrechte, eigenem Audit-Trail und eigenem Governance-Tooling.',
 
 		},
@@ -1074,7 +1074,7 @@ const de: TranslationSchema = {
 			builderComparisonTitle: 'Architekturvergleich',
 			builderComparisonHeaders: { dimension: 'Dimension', builders: 'Visuelle Node-Builder', eddi: 'EDDI' },
 			builderComparisonRows: [
-				{ dimension: 'Runtime', builders: 'Single-Threaded-Event-Loop in Node.js', eddi: 'JVM mit Millionen virtueller Threads (Project Loom)' },
+				{ dimension: 'Runtime', builders: 'Single-Threaded-Event-Loop in Node.js', eddi: 'JVM mit virtuellen Threads (Project Loom)' },
 				{ dimension: 'Nebenl\u00e4ufigkeitsmodell', builders: 'Async-Callbacks, blockiert bei CPU-intensiven Aufgaben', eddi: 'Echte Parallelit\u00e4t auf OS-Ebene, virtuelle Threads geben bei I/O-Wartezeiten nahtlos ab' },
 				{ dimension: 'Code-Ausf\u00fchrung', builders: 'Dynamisches eval() / Code-Bl\u00f6cke f\u00fcr eigene Logik', eddi: 'Kein eval(), Agentenverhalten ist ausschlie\u00dflich deklarative JSON-Konfiguration' },
 				{ dimension: 'Sicherheitslage', builders: '\u00d6ffentlich dokumentierte kritische CVEs bei gro\u00dfen Plattformen', eddi: 'Keine dynamische Code-Ausf\u00fchrung, eliminiert ganze Schwachstellenklassen by Design' },

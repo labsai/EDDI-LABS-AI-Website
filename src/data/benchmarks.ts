@@ -2,9 +2,9 @@
  * Evidence behind EDDI's performance and cost claims (English only).
  *
  * Editorial rule for this file: every row is a published, citable result.
- * Nothing here is an EDDI measurement, because EDDI's own harness has not
- * been run yet. When it is, its numbers go in a separate, clearly labelled
- * section rather than being mixed in with the literature.
+ * Nothing here is an EDDI measurement. Those live in src/data/eddi-benchmark.ts and
+ * on /benchmarks/, so they are never mixed in with the literature
+ * (/benchmarks/research/).
  *
  * Citations use doi.org rather than any aggregator deep link, so they stay
  * resolvable and carry no tracking parameters.
@@ -367,46 +367,5 @@ export const MEMORY_EVIDENCE: EvidenceRow[] = [
 		venue: 'arXiv',
 		reviewed: false,
 		doi: '10.48550/arxiv.2504.19413',
-	},
-];
-
-// ─── The harness we have not run yet ────────────────────────────────
-
-export interface HarnessItem {
-	dimension: string;
-	metric: string;
-	why: string;
-}
-
-export const HARNESS: HarnessItem[] = [
-	{
-		dimension: 'Concurrent conversation throughput',
-		metric: 'Sustained conversations per second at fixed p95 latency, virtual threads versus a platform-thread pool, same build',
-		why: 'The claim is about I/O-bound concurrency, so the measurement has to hold the LLM provider constant and vary only the threading model.',
-	},
-	{
-		dimension: 'Memory at concurrency',
-		metric: 'Resident memory and heap pressure as concurrent conversations rise, to the point of failure',
-		why: 'The literature says memory, not CPU, becomes the binding constraint. A throughput number without the memory curve hides where the wall is.',
-	},
-	{
-		dimension: 'Model cascading cost',
-		metric: 'Measured spend per 1,000 conversations, cascade versus single frontier model, at matched answer-acceptance rate',
-		why: 'Cost claims are only meaningful at a fixed quality bar. Measuring spend without holding acceptance constant measures nothing.',
-	},
-	{
-		dimension: 'Cascade escalation rate',
-		metric: 'Share of turns escalated, and calibration error of the escalation signal',
-		why: 'This is the number that predicts whether the saving transfers to another workload. It travels; a headline percentage does not.',
-	},
-	{
-		dimension: 'Tool-call and RAG latency',
-		metric: 'p50/p95/p99 added latency for httpCall tools and for retrieval, separated from model latency',
-		why: 'Orchestration overhead is what EDDI is responsible for. Model latency is not, and mixing them flatters the platform.',
-	},
-	{
-		dimension: 'Audit ledger overhead',
-		metric: 'Throughput and latency delta with the HMAC-SHA256 audit ledger enabled versus disabled',
-		why: 'Governance features have a cost. Publishing it is more useful than implying there is none.',
 	},
 ];

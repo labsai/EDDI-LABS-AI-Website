@@ -193,7 +193,7 @@ const ko: TranslationSchema = {
 		sol4Title: '관측성',
 		sol4Desc: '모든 파이프라인 단계가 <strong>불변 감사 추적</strong>에 기록됩니다, 토큰, 비용, 타이밍, 도구 호출. 완전한 CQRS 텔레메트리 원장.',
 		sol5Title: '엔터프라이즈 동시성',
-		sol5Desc: 'Quarkus에서의 Java 25 가상 스레드. I/O 바운드 LLM 워크로드를 위한 <strong>수백만 개의 경량 스레드</strong>. 이벤트 루프 블로킹 없음, 단일 스레드 병목 없음.',
+		sol5Desc: 'Quarkus에서의 Java 25. I/O 바운드 LLM 워크로드를 위한 <strong>경량 가상 스레드</strong>. 이벤트 루프 블로킹 없음, 단일 스레드 병목 없음.',
 		sol6Title: '멀티 에이전트 오케스트레이션',
 		sol6Desc: '의도 기반 에이전트 디스커버리, 관리 대화, 그리고 <strong>그룹 협업</strong>: 에이전트가 7가지 스타일로 심의하고, 투표하고, 공유 작업물을 함께 편집하며, 사람에게도 논의 테이블의 자리를 내어줍니다.',
 		trustedTitle: '신뢰와 인증',
@@ -258,7 +258,7 @@ const ko: TranslationSchema = {
 			'Model Context Protocol(MCP)은 Claude Desktop, IDE 플러그인, 커스텀 클라이언트 같은 AI 어시스턴트가 외부 도구와 프로그래밍 방식으로 상호작용할 수 있게 하는 개방형 표준입니다. EDDI는 대화 관리, 에이전트 관리, 그룹 토론, 사람의 승인, 설정 자동화, 스케줄 관리, 진단에 걸친 108개 MCP 도구를 공개합니다.',
 		faq5Q: 'EDDI가 프로덕션 워크로드에서 Flowise나 n8n을 대체할 수 있나요?',
 		faq5A:
-			'EDDI는 엔터프라이즈급 아키텍처로 유사한 비주얼 빌딩 목적을 수행합니다. Flowise, n8n과 달리 EDDI는 <code>eval()</code>이나 코드 블록을 사용하지 않고, 엔터프라이즈 급 동시성을 위해 Java 25 가상 스레드를 실행하며, OIDC/Keycloak 인증을 지원하고, MongoDB 또는 PostgreSQL에 데이터를 저장합니다. 규제 산업을 위해 설계되었습니다.',
+			'EDDI는 엔터프라이즈급 아키텍처로 유사한 비주얼 빌딩 목적을 수행합니다. Flowise, n8n과 달리 EDDI는 <code>eval()</code>이나 코드 블록을 사용하지 않고, 동시성을 위해 경량 가상 스레드를 사용하며, OIDC/Keycloak 인증을 지원하고, MongoDB 또는 PostgreSQL에 데이터를 저장합니다. 규제 산업을 위해 설계되었습니다.',
 		faq6Q: 'EDDI는 "Eddie AI" 또는 "Eddy"라는 이름의 다른 제품과 관련이 있나요?',
 		faq6A: '아니요. EDDI(<a href="https://eddi.technology" target="_blank" rel="noopener">LABS.AI</a> 개발)는 Java/Quarkus 기반으로 구축된 자체 호스팅 <strong>AI 에이전트 관리 시스템</strong>입니다. 소비자용 비디오 편집 도구, HR 소프트웨어, 챗봇 빌더 등 유사한 이름을 가진 제품들과 무관합니다.',
 		faq7Q: 'EDDI는 AWS Bedrock이나 Azure AI Studio 같은 클라우드 AI 플랫폼과 어떻게 다른가요?',
@@ -398,7 +398,7 @@ const ko: TranslationSchema = {
 		securityCardTitle: '🔐 보안 우선',
 		securityCardDesc: '<code>eval()</code> 없음, Vault 통합, 경로 순회 보호, OIDC/Keycloak, 사용자별 워크스페이스, <strong>암호화 감사 추적</strong>.',
 		perfCardTitle: '🚀 성능',
-		perfCardDesc: 'Quarkus에서의 Java 25 가상 스레드, I/O 바운드 LLM 워크로드를 위한 <strong>수백만 개의 경량 스레드</strong>.',
+		perfCardDesc: 'Quarkus에서의 Java 25, I/O 바운드 LLM 워크로드를 위한 <strong>경량 가상 스레드</strong>.',
 		multiCardTitle: '🤖 멀티 에이전트',
 		multiCardDesc: '의도 기반 디스커버리, 관리 대화, 그리고 투표, 공유 아티팩트, 사람 멤버를 갖춘 <strong>그룹 협업</strong>.',
 
@@ -411,7 +411,7 @@ const ko: TranslationSchema = {
 		ragCardTitle: '📚 지식 & RAG',
 		ragCardDesc: `웹사이트를 크롤링하거나 PDF, Word, Excel, PowerPoint 파일을 지식 베이스에 업로드하면 일정에 따라 새로 고쳐집니다. ${EMBEDDING_PROVIDERS}개 임베딩 제공자, ${VECTOR_STORES}개 벡터 스토어. <strong>엔터프라이즈 지식 검색</strong> 즉시 사용 가능.`,
 		cascadingCardTitle: '📈 모델 캐스케이딩',
-		cascadingCardDesc: '신뢰도 전략을 포함한 비용 최적화 멀티모델 라우팅. 이 패턴의 공개된 배포 사례는 품질을 유지하면서 <strong>추론 비용이 31~58% 감소</strong>했다고 보고합니다(<a href="/benchmarks/">근거</a>).',
+		cascadingCardDesc: '신뢰도 전략을 포함한 비용 최적화 멀티모델 라우팅. 이 패턴의 공개된 배포 사례는 품질을 유지하면서 <strong>추론 비용이 31~58% 감소</strong>했다고 보고합니다(<a href="/benchmarks/research/">근거</a>).',
 		modelsCardTitle: `🧭 ${LLM_PROVIDERS}개 LLM 프로바이더`,
 		modelsCardDesc: 'Claude, GPT, Gemini, Grok, DeepSeek, Kimi, Qwen, GLM, Mistral, Llama 등, 호스팅 또는 로컬. <strong>모델 카탈로그</strong>에서 각 모델의 강점과 실행 방법을 확인하세요.',
 		schedulingCardTitle: '⏰ 스케줄링 & 하트비트',
@@ -683,7 +683,7 @@ const ko: TranslationSchema = {
 				'<strong>OpenSSF Scorecard</strong>, 저장소의 공급망 보안 관행을 지속적으로 점수화',
 			],
 			evidenceTitle: '규칙을 모델 밖에 두어야 하는 이유',
-			evidencePara: '도구를 가진 에이전트에게 중요한 공격은 프롬프트 인젝션입니다. 도구를 사용하는 에이전트를 대상으로 한 한 벤치마크에서, 방어가 없을 때 티켓과 로그에 숨겨진 지시로 인해 에이전트가 82.5%의 확률로 안전하지 않은 행동을 했습니다. 프롬프트 수준의 방어로는 10~26%가 여전히 안전하지 않았고, 도구 호출 지점에서 강제되는 정책 게이트만이 승인된 변경은 통과시키면서 이를 0으로 만들었습니다. 그래서 EDDI는 주입된 텍스트가 말로 우회할 수 없는 엔진 내부, 도구 경계에서 규칙을 강제합니다. 연구 목록은 <a href="/benchmarks/">근거 페이지</a>에 있습니다.',
+			evidencePara: '도구를 가진 에이전트에게 중요한 공격은 프롬프트 인젝션입니다. 도구를 사용하는 에이전트를 대상으로 한 한 벤치마크에서, 방어가 없을 때 티켓과 로그에 숨겨진 지시로 인해 에이전트가 82.5%의 확률로 안전하지 않은 행동을 했습니다. 프롬프트 수준의 방어로는 10~26%가 여전히 안전하지 않았고, 도구 호출 지점에서 강제되는 정책 게이트만이 승인된 변경은 통과시키면서 이를 0으로 만들었습니다. 그래서 EDDI는 주입된 텍스트가 말로 우회할 수 없는 엔진 내부, 도구 경계에서 규칙을 강제합니다. 연구 목록은 <a href="/benchmarks/research/">근거 페이지</a>에 있습니다.',
 			hardeningTitle: '보안 강화 기록',
 			hardeningPara: '보안 작업은 지속적으로 이루어지며, 발견한 내용을 공개합니다. 최근 라운드:',
 			hardeningItems: [
@@ -699,7 +699,7 @@ const ko: TranslationSchema = {
 		},
 		performance: {
 			title: '엔터프라이즈 성능',
-			description: 'Quarkus에서의 Java 25 가상 스레드, I/O 바운드 LLM 워크로드를 위한 수백만 개의 경량 스레드.',
+			description: 'Quarkus에서의 Java 25 가상 스레드, 대부분의 시간을 언어 모델, 도구, 데이터베이스를 기다리는 데 쓰는 AI 에이전트를 위해 설계되었습니다.',
 			heading1: '확장을 위한 설계',
 			para1: 'EDDI는 <strong>Java 25와 Quarkus</strong>에서 실행되며, 대규모 I/O 바운드 동시성을 위해 가상 스레드(Project Loom)를 활용합니다.',
 			vtTitle: 'AI 에이전트에 가상 스레드가 중요한 이유',
@@ -707,7 +707,7 @@ const ko: TranslationSchema = {
 			vtPara2: 'Java 가상 스레드는 이를 우아하게 해결합니다.',
 			heading2: '성능 하이라이트',
 			items: [
-				'<strong>가상 스레드</strong>, 동시 LLM 호출을 위한 수백만 개의 경량 스레드',
+				'<strong>가상 스레드</strong>, 동시 LLM 호출을 위한 경량 스레드, I/O 대기 중에는 각 스레드가 양보',
 				'<strong>Quarkus 런타임</strong>, 개발 모드 핫 리로드를 갖춘 클라우드 네이티브 Java, 컨테이너 최적화. 기존 JVM 스택 대비 훨씬 높은 처리량과 더 빠른 시작 속도, 더 작은 메모리 풋프린트 제공',
 				'<strong>Loom 호환 커넥션 풀</strong>, Agroal 커넥션 풀링은 가상 스레드 워크로드에서 기존 풀에 영향을 줄 수 있는 ThreadLocal 병목 현상을 방지',
 				'<strong>NATS JetStream</strong>, 이벤트 기반 아키텍처로 수평 확장',
@@ -718,7 +718,7 @@ const ko: TranslationSchema = {
 			],
 			benchTitle: '맥락에서의 성능',
 			benchPara: '모든 시나리오에서 이기는 런타임은 없습니다. 순수 I/O 라우팅에 한정된 매우 특수한 시나리오에서는 Node.js가 Java를 앞설 수 있지만, CPU 집약적 작업이 포함된 워크로드에서는 Java가 일관되게 우위를 보입니다. 그리고 이것이 바로 AI 에이전트가 요구하는 워크로드입니다. 최신 에이전트는 <strong>대규모 I/O</strong>(LLM API 호출, 벡터 쿼리)와 <strong>집약적 연산</strong>(데이터 변환, 라우팅 로직, 임베딩 처리, 신뢰도 평가)이 뒤섞인 복합 작업을 수행합니다. 이러한 혼합 워크로드 프로파일이야말로 Quarkus의 가상 스레드가 가장 큰 강점을 발휘하는 지점입니다.',
-			benchPara2: 'EDDI의 아키텍처는 혼합 I/O + CPU 워크로드를 위해 의도적으로 최적화되어 있습니다: 가상 스레드를 가진 Quarkus와 Loom 호환 커넥션 풀(Agroal)을 결합합니다.',
+			benchPara2: 'EDDI의 아키텍처는 혼합 I/O + CPU 워크로드를 위해 의도적으로 최적화되어 있습니다: 가상 스레드를 가진 Quarkus와 Loom 호환 커넥션 풀(Agroal)을 결합합니다. 측정된 수치는 <a href="/ko/benchmarks/">EDDI 성능 벤치마크</a>를 참조하세요.',
 		},
 		multiAgent: {
 			title: '멀티 에이전트 오케스트레이션',
@@ -735,7 +735,7 @@ const ko: TranslationSchema = {
 				'<strong>코디네이터 패턴</strong>, 에이전트가 전문 서브 에이전트에 위임',
 			],
 			heading3: '그룹 대화 & 고급 오케스트레이션',
-			evidencePara: '왜 토론만이 아니라 투표일까요? 멀티 에이전트 토론에 관한 연구에 따르면 측정된 이득의 대부분은 다수결 투표에서 나오며, 자신감 있고 설득력 있는 에이전트 하나가 그룹을 틀린 답으로 이끌 수 있습니다. EDDI의 투표는 서로 독립적으로 이루어지고, 소수 측의 반대 의견을 기록하며, 멤버마다 다른 모델에서 실행할 수 있습니다. 연구 목록은 <a href="/benchmarks/">근거 페이지</a>에 있습니다.',
+			evidencePara: '왜 토론만이 아니라 투표일까요? 멀티 에이전트 토론에 관한 연구에 따르면 측정된 이득의 대부분은 다수결 투표에서 나오며, 자신감 있고 설득력 있는 에이전트 하나가 그룹을 틀린 답으로 이끌 수 있습니다. EDDI의 투표는 서로 독립적으로 이루어지고, 소수 측의 반대 의견을 기록하며, 멤버마다 다른 모델에서 실행할 수 있습니다. 연구 목록은 <a href="/benchmarks/research/">근거 페이지</a>에 있습니다.',
 			para2: 'EDDI는 7개의 내장 토론 스타일, 명시적 투표, 공유 작업물, 상설 팀, 동적 에이전트 생성, 중첩 그룹 구조, 플랫폼 자체를 운영하는 메타 에이전트를 갖춘 <strong>멀티 에이전트 그룹 대화</strong>를 지원:',
 			items2: [
 				'<strong>7개 토론 스타일</strong>, 라운드 테이블, 피어 리뷰, 악마의 옹호, 델파이, 디베이트, <strong>Task Force</strong> (PLAN → EXECUTE → VERIFY → SYNTHESIS), 그리고 <strong>협상</strong> (제안, 양보, 중재자)',
@@ -866,7 +866,7 @@ const ko: TranslationSchema = {
 				`<strong>${LLM_PROVIDERS}개 LLM 프로바이더</strong>, 하나의 캐스케이드에서 자유롭게 조합할 수 있습니다. 예를 들어 Claude나 GPT 앞에 Gemini Flash 또는 DeepSeek 계층을 둘 수 있습니다. <a href="/ko/models/">모델 카탈로그</a>를 참조하세요`,
 			],
 			heading3: '작동 방식',
-			para2: '비용 순서로 모델의 캐스케이드 체인을 구성합니다. 각 사용자 메시지에 대해 EDDI는 먼저 가장 저렴한 모델을 시도하고 신뢰도를 평가합니다. 신뢰도가 임계값 아래로 떨어지면 체인의 다음 모델로 자동 에스컬레이션합니다. 이 패턴의 공개된 배포 사례는 품질을 유지하면서 <strong>추론 비용이 31%(75,000건 쿼리의 프로덕션 워크로드)에서 58%(8주간의 엔터프라이즈 파일럿)까지 감소</strong>했다고 보고합니다. 얼마나 절감되는지는 쿼리 중 쉬운 쿼리의 비율과 계층 간 가격 차이에 따라 달라집니다: <a href="/benchmarks/">근거와 주의 사항</a>을 참조하세요.',
+			para2: '비용 순서로 모델의 캐스케이드 체인을 구성합니다. 각 사용자 메시지에 대해 EDDI는 먼저 가장 저렴한 모델을 시도하고 신뢰도를 평가합니다. 신뢰도가 임계값 아래로 떨어지면 체인의 다음 모델로 자동 에스컬레이션합니다. 이 패턴의 공개된 배포 사례는 품질을 유지하면서 <strong>추론 비용이 31%(75,000건 쿼리의 프로덕션 워크로드)에서 58%(8주간의 엔터프라이즈 파일럿)까지 감소</strong>했다고 보고합니다. 얼마나 절감되는지는 쿼리 중 쉬운 쿼리의 비율과 계층 간 가격 차이에 따라 달라집니다: <a href="/benchmarks/research/">근거와 주의 사항</a>을 참조하세요.',
 		},
 		humanInTheLoop: {
 			title: `휴먼 인 더 루프 거버넌스`,
@@ -903,7 +903,7 @@ const ko: TranslationSchema = {
 				`<strong>게이트가 적용된 Platform Operator</strong>: Platform Operator는 EDDI 자체 API를 통해 에이전트를 생성하고 변경할 수 있으며, 시도하는 모든 쓰기 작업은 동일한 승인 게이트 뒤에서 대기합니다.`,
 			],
 			evidenceTitle: '적은 게이트, 올바른 위치',
-			evidencePara: '사람의 게이트는 효과가 있습니다: 한 통제 연구에서 구속력 있는 세 개의 사람 결정 게이트가 AI 지원 연구 실행의 치명적 실패를 72%에서 16%로 줄였습니다. 그러나 검토자의 주의력은 한정되어 있어, 어느 지점을 넘으면 에스컬레이션을 늘릴수록 시스템이 오히려 덜 안전해집니다. 그래서 EDDI는 glob 허용 목록과 예외 목록으로 엔드포인트별, 도구별 승인 부담을 설정해, 사람이 판단해야 하는 결정만 사람에게 가도록 합니다. 연구 목록은 <a href="/benchmarks/">근거 페이지</a>에 있습니다.',
+			evidencePara: '사람의 게이트는 효과가 있습니다: 한 통제 연구에서 구속력 있는 세 개의 사람 결정 게이트가 AI 지원 연구 실행의 치명적 실패를 72%에서 16%로 줄였습니다. 그러나 검토자의 주의력은 한정되어 있어, 어느 지점을 넘으면 에스컬레이션을 늘릴수록 시스템이 오히려 덜 안전해집니다. 그래서 EDDI는 glob 허용 목록과 예외 목록으로 엔드포인트별, 도구별 승인 부담을 설정해, 사람이 판단해야 하는 결정만 사람에게 가도록 합니다. 연구 목록은 <a href="/benchmarks/research/">근거 페이지</a>에 있습니다.',
 			govTitle: `거버넌스와 규정 준수`,
 			govPara: `사람의 감독은 운영상의 선호가 아니라 규제 요건입니다. 승인 게이트는 EU AI법 제14조의 인적 감독에 구체적인 구현을 제공합니다. 지정된 담당자가 특정 작업을 승인하고 그 결정이 기록됩니다. EDDI의 <a href="/ko/enterprise/compliance/">규정 준수 프레임워크</a>와 HMAC-SHA256 감사 추적을 결합하면, 에이전트가 무엇을 했는지뿐 아니라 누가 언제 허용했는지까지 감사인에게 제시할 수 있습니다.`,
 		},
@@ -974,7 +974,7 @@ const ko: TranslationSchema = {
 			rfpDesc: 'AI 에이전트 오케스트레이션 플랫폼을 평가할 때, 프로덕션급 인프라와 취약한 프로토타입을 가르는 질문은 다음과 같습니다:',
 			rfpItems: [
 				{ category: '아키텍처', question: '플랫폼이 런타임에 사용자 제공 코드를 실행하나요?', eddiAnswer: '아니요. EDDI는 선언적 JSON 구성만 사용합니다, eval() 제로, 코드 실행 블록 제로.' },
-				{ category: '성능', question: '수천 건의 동시 에이전트 대화를 어떻게 처리하나요?', eddiAnswer: 'Java 25 가상 스레드가 수백만 건의 동시 I/O 바운드 작업에 진정한 OS 수준 병렬 처리를 제공합니다.' },
+				{ category: '성능', question: '수천 건의 동시 에이전트 대화를 어떻게 처리하나요?', eddiAnswer: 'Java 25 가상 스레드 덕분에 대화마다 운영 체제 스레드를 하나씩 쓰지 않고도 많은 대화가 동시에 모델과 도구를 기다릴 수 있습니다.' },
 				{ category: '통합', question: '에이전트가 오픈 표준을 통해 외부 도구와 서비스를 사용할 수 있나요?', eddiAnswer: '108개 MCP 도구, A2A 프로토콜, OpenAPI 3.1 생성/소비, OAuth 2.0/OIDC, 모두 오픈 표준이며, 모든 OpenAI 클라이언트를 위한 OpenAI 호환 API도 제공합니다.' },
 				{ category: '데이터 프라이버시', question: '데이터 주체 권리(삭제, 내보내기, 제한)는 어떻게 구현되나요?', eddiAnswer: '통합 REST API가 5개 데이터 저장소 전체에 캐스케이드됩니다. GDPR, CCPA, LGPD, PIPEDA 및 15개 이상의 프레임워크를 위한 단일 엔드포인트.' },
 				{ category: '보안', question: '플랫폼의 CVE 이력과 아키텍처 보안 태세는 어떤가요?', eddiAnswer: '동적 코드 실행이 없어 취약점 클래스 전체가 제거됩니다. OIDC/Keycloak, AES-256-GCM Vault, HMAC-SHA256 감사 추적.' },
@@ -1003,7 +1003,7 @@ const ko: TranslationSchema = {
 				'2006년부터 지속적으로 관리, 2018년부터 오픈소스',
 			],
 			roiTitle: '비즈니스 케이스',
-			roiPara: 'EDDI의 가치는 <strong>팀이 구축하지 않아도 되는 것</strong>으로 측정됩니다: REST API, 인증 시스템, 감사 인프라, 관리 UI, 컴플라이언스 도구 등 수개월의 엔지니어링 시간을 소모할 요소들입니다. 모델 캐스케이딩은 간단한 쿼리를 저렴한 모델로 라우팅하고 신뢰도가 낮을 때만 에스컬레이션하여 LLM 지출을 더 줄일 수 있습니다: 이 패턴의 공개된 배포 사례는 품질을 유지하면서 추론 비용이 31~58% 감소했다고 보고합니다(<a href="/benchmarks/">근거</a>).',
+			roiPara: 'EDDI의 가치는 <strong>팀이 구축하지 않아도 되는 것</strong>으로 측정됩니다: REST API, 인증 시스템, 감사 인프라, 관리 UI, 컴플라이언스 도구 등 수개월의 엔지니어링 시간을 소모할 요소들입니다. 모델 캐스케이딩은 간단한 쿼리를 저렴한 모델로 라우팅하고 신뢰도가 낮을 때만 에스컬레이션하여 LLM 지출을 더 줄일 수 있습니다: 이 패턴의 공개된 배포 사례는 품질을 유지하면서 추론 비용이 31~58% 감소했다고 보고합니다(<a href="/benchmarks/research/">근거</a>).',
 			roiPara2: '규제가 심한 산업의 경우 비용 방정식은 더욱 명확해집니다: EDDI의 내장 컴플라이언스 인프라에 대한 대안은 GDPR, EU AI법, HIPAA를 비롯해 잠재적으로 15개 이상의 추가 규제 프레임워크를 포괄하는 맞춤형 구현이며, 각각 자체적인 데이터 주체 권리 구현, 감사 추적, 거버넌스 도구를 필요로 합니다.',
 		},
 		vsAlternatives: {
@@ -1029,7 +1029,7 @@ const ko: TranslationSchema = {
 			builderComparisonTitle: '아키텍처 비교',
 			builderComparisonHeaders: { dimension: '차원', builders: '비주얼 노드 빌더', eddi: 'EDDI' },
 			builderComparisonRows: [
-				{ dimension: '런타임', builders: 'Node.js 단일 스레드 이벤트 루프', eddi: '수백만 개의 가상 스레드를 갖춘 JVM (Project Loom)' },
+				{ dimension: '런타임', builders: 'Node.js 단일 스레드 이벤트 루프', eddi: '가상 스레드를 갖춘 JVM (Project Loom)' },
 				{ dimension: '동시성 모델', builders: '비동기 콜백, CPU 집약적 작업에서 블로킹', eddi: '진정한 OS 수준 병렬 처리, 가상 스레드가 I/O 대기 중 매끄럽게 양보' },
 				{ dimension: '코드 실행', builders: '커스텀 로직을 위한 동적 eval() / 코드 블록', eddi: 'eval() 제로, 에이전트 동작은 선언적 JSON 구성만으로 정의' },
 				{ dimension: '보안 태세', builders: '주요 플랫폼 전반에 공개적으로 문서화된 치명적 CVE', eddi: '동적 코드 실행 없음, 설계상 취약점 클래스 전체 제거' },

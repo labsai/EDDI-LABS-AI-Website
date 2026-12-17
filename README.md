@@ -43,11 +43,11 @@ Agent logic is **JSON configuration**, not compiled code. Prompt engineers itera
 | 🧠 | **Memory & Context** | Persistent user memory, dream consolidation, rolling summaries, and token-aware context windowing |
 | 📚 | **Knowledge & RAG** | Knowledge bases that crawl websites and ingest PDF, Word, Excel and PowerPoint files on a schedule; 8 embedding providers, 6 vector stores, and zero-infrastructure httpCall RAG |
 | 🧭 | **19 LLM Providers** | From Claude, GPT and Gemini to DeepSeek, Qwen, Kimi and local models; the site's model catalog shows how to run each one |
-| 📈 | **Model Cascading** | Cost-optimized multi-model routing; published production deployments of the pattern report 31 to 58% lower inference cost (see /benchmarks/) |
+| 📈 | **Model Cascading** | Cost-optimized multi-model routing; published production deployments of the pattern report 31 to 58% lower inference cost (see /benchmarks/research/) |
 | ⏰ | **Scheduling** | Cron triggers, heartbeat wake-ups, and dream cycles for proactive agent behavior |
 | 🔐 | **Security-First** | No `eval()`, vault integration, OIDC/Keycloak, cryptographic audit trails |
 | 📊 | **Observability** | Write-once audit ledger with HMAC-SHA256 tamper detection, Prometheus metrics, and Grafana dashboards |
-| 🚀 | **Performance** | Java 25 Virtual Threads, millions of lightweight threads for I/O-bound LLM workloads |
+| 🚀 | **Performance** | Java 25 virtual threads for I/O-bound LLM workloads |
 | 🧪 | **Code Quality** | 50,000+ tests, green on every merge, with coverage and style gates in CI |
 
 ---

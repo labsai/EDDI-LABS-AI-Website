@@ -4,6 +4,24 @@ All notable changes to the EDDI website will be documented in this file.
 
 ## [Unreleased]
 
+### 📊 EDDI Performance Benchmark (11 locales)
+
+- `feat(website)`: `/benchmarks/` is now the EDDI performance benchmark, with the results of EDDI 6.7.1 from the public `labsai/eddi-benchmarks` run of 2026-12-15 (commit `2da49113`): turns per second, CPU per turn and reply times at 10 to 800 simulated users. The comparison with Rasa Open Source, n8n, Dify and OpenClaw is one section further down. It states that we build EDDI and that each setup ran once, and covers what favours EDDI, what was not tried, known gaps in the instructions, and how to reproduce the test.
+- Graphics: throughput by load, CPU use over the whole run, reply times by load (including where they get slow), reply time per turn (what a tool call costs), the test setup, and the CPU comparison. The raised Linux network limits of the benchmark machines are disclosed. After an independent review the page also says that audit records were on but not signed (no vault key), that the processor type was not recorded, and which Java setup the 6.7.1 image uses; reply times include the slowest reply, and the comparison table shows CPU per turn over all load levels.
+- Figures live only in `src/data/eddi-benchmark.ts`, copy in `src/i18n/benchmark/en.ts` (also scanned by `check-stats`). Every figure in the results table was compared with `report.json` in the benchmark repository, and the quick-check commands were run as printed on the page.
+- Reply times are shown for EDDI only, with a note that 6.7.1 replies before the turn is stored (EDDI #1478). Left out on purpose: reply times of the other platforms, "N times" ratios (one run per setup), and the capacity, audit and scaling figures whose raw data is not public.
+- SEO: own title and description, TechArticle dates, and a `Dataset` node through the new `extraJsonLd` prop of `BaseLayout`. The page has its own link preview, `public/og-benchmark.png`, drawn by `scripts/render-benchmark-og.mjs` from the same data file (new `ogImage` prop of `BaseLayout`). It shows EDDI's result, CPU per turn next to Rasa, n8n (its better setup) and Dify, and the test conditions. OpenClaw is left out.
+- The independent research that was at `/benchmarks/` moved to `/benchmarks/research/`, and every evidence link in all 11 locales follows it (link target only, no text changed). The measurement plan moved to the numbers page unchanged; its six measurements are still open and marked so. `llms.txt` and `llms-full.txt` no longer say that EDDI has no benchmark numbers. `llms.txt` also no longer quotes the withdrawn 60 to 80% cascade saving.
+- Removed from the English copy, README and `llms-full.txt` as unsupported: "millions" of threads and conversations, "sub-millisecond internal pipeline overhead", "half the memory footprint" and "sub-second boot times".
+
+**Languages**
+- `/{locale}/benchmarks/` for all 10 other languages: copy in `src/i18n/benchmark/{locale}.ts`, shared figures and number formats in `format.ts`, page in `EddiBenchmarkPage.astro`. Western digits and the Gregorian calendar everywhere. The English test messages stay in English, because they are what was sent. Each translation was checked against the English string by string (keys, figures, links, tags) and then reviewed by a second, independent pass.
+- The unsupported "millions" and "sub-second" claims are removed from the other 10 locales too.
+- `/benchmarks/research/` and the link preview image stay English.
+- Final review by five independent reviewers (evidence, code, three language groups). Corrected: how to recognise a failed cloud run, when audit records are signed, the claim about overload (tested up to 800 users), the note on tuning, unmeasured wording about the next release. Old section links such as `/benchmarks/#cascade` go to the research page.
+
+**Next steps:** check competitor licences and comparative-advertising rules; align `RESULTS.md` in `labsai/eddi-benchmarks` with this page, then update `COMMIT` in `src/data/eddi-benchmark.ts`. Seen on the way and not changed: "true OS-level parallelism" in two comparison tables (all locales), and comparison tables that are still English in zh, hi and th.
+
 ### 🩹 EDDI 6.7.1 (11 locales), Model Catalog Refresh, Astro 7.4.13
 
 EDDI 6.7.1 (2026-11-22 in EDDI's release notes; GitHub release published 2026-11-24) is a patch on 6.7.0. It fixes Java4Shell in the shipped images, makes Platform Operator activation work, includes security fixes, and refreshes the model catalog. The MCP tool count is unchanged at 108 (no `@Tool` added or removed between the tags).
