@@ -1,19 +1,18 @@
 ---
 /**
- * /benchmarks/ — the evidence behind EDDI's performance and cost claims.
+ * /benchmarks/research/: the published research behind EDDI's design claims.
  *
  * English only (localized={false}).
  *
- * Deliberate editorial position: this page publishes the literature and the
- * measurement plan, and states plainly which of EDDI's own numbers are not yet
- * measured. First-party results live at /benchmarks/eddi-performance/. It cites results that cut against EDDI's claims as well as for
- * them. A benchmarks page that only flatters the vendor is the kind a
- * technical buyer discounts on sight.
+ * This was /benchmarks/ until EDDI had results of its own (December 2026). Those, and the
+ * plan for what to measure next, are now at /benchmarks/. This page holds only work by
+ * others. It cites results that cut against EDDI's claims as well as for them: a page
+ * that only flatters the vendor is the kind a technical buyer discounts on sight.
  */
-import FeaturePage from '../layouts/FeaturePage.astro';
-import heroImage from '../assets/hero_performance.webp';
-import { enTranslations as t, localePath } from '../i18n';
-import { solutionsUrl, SOLUTIONS_LIVE } from '../config';
+import FeaturePage from '../../layouts/FeaturePage.astro';
+import heroImage from '../../assets/hero_performance.webp';
+import { enTranslations as t, localePath } from '../../i18n';
+import { solutionsUrl, SOLUTIONS_LIVE } from '../../config';
 import {
 	CASCADE_EVIDENCE,
 	CASCADE_DRIVERS,
@@ -24,21 +23,15 @@ import {
 	OVERSIGHT_EVIDENCE,
 	DELIBERATION_EVIDENCE,
 	MEMORY_EVIDENCE,
-	HARNESS,
-} from '../data/benchmarks';
+} from '../../data/benchmarks';
 
-const title = 'Benchmarks & Evidence';
+const title = 'The Research Behind EDDI';
 const description =
-	'What the published research supports about LLM cascading cost, prompt-injection defences, human oversight, multi-agent deliberation, memory, JVM virtual threads and retrieval quality, EDDI\'s first benchmark results, and which numbers we have not measured yet.';
+	'What the published research supports about LLM cascading cost, prompt-injection defences, human oversight, multi-agent deliberation, memory, JVM virtual threads and retrieval quality, including results that speak against EDDI.';
 
 const enterpriseCtaHref = SOLUTIONS_LIVE ? solutionsUrl('en') : localePath('en', '/contact/');
 
 const faqItems = [
-	{
-		question: 'Has EDDI published its own benchmark numbers?',
-		answer:
-			'Yes, first results. In December 2026, EDDI 6.7.1 answered 1,475 conversation turns per second on one 16 vCPU machine, using 10 ms of CPU per turn, with a simulated model and one run. The EDDI performance benchmark page has the raw data, a comparison with other platforms and steps to reproduce it. The six measurements planned on this page are separate, and none of them is finished yet.',
-	},
 	{
 		question: 'How should EDDI\'s cascade cost figure be read?',
 		answer:
@@ -48,11 +41,6 @@ const faqItems = [
 		question: 'Are virtual threads always faster?',
 		answer:
 			'No. The literature is consistent that virtual threads improve throughput on blocking, I/O-bound workloads and impose overhead on CPU-bound ones. One study found them slightly slower than platform threads on a CPU-bound parallel task, and a Quarkus-specific study found virtual threads did not match Quarkus-reactive in a resource-constrained container. EDDI\'s workload is I/O-bound, which is the case the mechanism suits, but that is an argument about workload fit rather than a universal claim.',
-	},
-	{
-		question: 'Can we run these benchmarks ourselves?',
-		answer:
-			'That is the intent. EDDI is Apache 2.0 and self-hosted, so nothing prevents you measuring it on your own hardware with your own workload. Given that cost savings depend heavily on workload composition, your own measurement is worth more than ours.',
 	},
 ];
 
@@ -74,18 +62,15 @@ const doiUrl = (doi: string) => `https://doi.org/${doi}`;
 		The mechanisms EDDI relies on are well supported in the published literature.
 		The <em>magnitude</em> of the benefit is workload-dependent in every case, and
 		anyone quoting you a single number without asking about your workload is
-		guessing. This page says what the evidence supports, what it does not, and
-		exactly what we will measure.
+		guessing. This page says what the evidence supports and what it does not.
 	</p>
 </aside>
 
 <aside class="callout callout-warn">
-	<p class="callout-label">EDDI's first results</p>
+	<p class="callout-label">Looking for EDDI's own numbers?</p>
 	<p>
-		In December 2026, EDDI 6.7.1 answered 1,475 conversation turns per second on one
-		16 vCPU machine, using 10 ms of CPU per turn. The model was simulated.
-		<a href="/benchmarks/eddi-performance/">See the EDDI performance benchmark</a>, with raw data, limits, a
-		comparison with other platforms and steps to reproduce it.
+		They are in the <a href="/benchmarks/">EDDI performance benchmark</a>. This page covers
+		research by others.
 	</p>
 </aside>
 
@@ -98,11 +83,11 @@ const doiUrl = (doi: string) => `https://doi.org/${doi}`;
 </p>
 
 <p>
-	So this page separates three things that usually get blended together:
+	So this page separates two things that usually get blended together:
 	<strong>what independent published research establishes</strong> about the
-	mechanisms EDDI uses, <strong>what EDDI claims</strong> and how those claims
-	should be read against that evidence, and <strong>what has not been measured</strong>,
-	stated plainly rather than omitted.
+	mechanisms EDDI uses, and <strong>what EDDI claims</strong> and how those claims
+	should be read against that evidence. Our own measurements, and what we have not
+	measured yet, are on the <a href="/benchmarks/">benchmark page</a>.
 </p>
 
 <p>
@@ -449,59 +434,6 @@ const doiUrl = (doi: string) => `https://doi.org/${doi}`;
 	properties that outlive the context window, token-aware windowing, rolling summaries with
 	a recall tool to drill back in, and Dream consolidation of persistent memory in the
 	background. We have not benchmarked this against LongMemEval or LOCOMO.
-</p>
-
-<h2>What we have not measured</h2>
-
-<div class="callout callout-gap">
-	<p class="callout-label">Not yet published</p>
-	<p>
-		None of the six measurements below is finished. We fixed this plan in advance so the
-		methodology cannot be tuned to the result. Our
-		<a href="/benchmarks/eddi-performance/">performance benchmark</a> was not part of the plan: it measures turns
-		per second and CPU per turn, and answers none of these questions in full.
-	</p>
-</div>
-
-<div class="overflow-x-auto mb-8">
-<table>
-	<thead><tr><th>Dimension</th><th>Metric</th><th>Why this metric</th></tr></thead>
-	<tbody>
-		{HARNESS.map((item) => (
-			<tr>
-				<td><strong>{item.dimension}</strong></td>
-				<td>{item.metric}</td>
-				<td class="setting">{item.why}</td>
-			</tr>
-		))}
-	</tbody>
-</table>
-</div>
-
-<p>Alongside the numbers, every run will publish the things that make a benchmark checkable:</p>
-
-<ul>
-	<li>Exact EDDI version, JVM version, and JVM flags.</li>
-	<li>Hardware, including instance type, core count, and memory.</li>
-	<li>Database engine and version, and whether it ran in or out of the cluster.</li>
-	<li>The workload generator and the query distribution, published so it can be replayed.</li>
-	<li>The baseline configuration, and why it is a fair comparison rather than a strawman.</li>
-	<li>Raw results, not only summary statistics.</li>
-</ul>
-
-<h2>Measure it yourself</h2>
-
-<p>
-	The strongest argument for self-hosted, Apache 2.0 software in a benchmarks context
-	is that you do not have to take our word for it. EDDI runs wherever Docker runs, so
-	you can measure it on your hardware, with your workload, at your quality bar.
-</p>
-
-<p>
-	Given how strongly cascade savings depend on workload composition, a measurement you
-	run is worth considerably more than one we publish. The
-	<a href={'/guides/self-host-eddi-with-docker-compose/'}>Docker Compose guide</a> gets
-	you to a working deployment in about fifteen minutes.
 </p>
 
 <h2>Frequently asked</h2>

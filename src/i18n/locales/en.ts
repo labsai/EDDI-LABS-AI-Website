@@ -473,7 +473,7 @@ const en = {
 			`Crawl a website or upload PDF, Word, Excel and PowerPoint files into a knowledge base, refreshed on a schedule. ${EMBEDDING_PROVIDERS} embedding providers, ${VECTOR_STORES} vector stores. <strong>Enterprise knowledge retrieval</strong> out of the box.`,
 		cascadingCardTitle: '📈 Model Cascading',
 		cascadingCardDesc:
-			`Cost-optimized multi-model routing with confidence strategies. Published deployments of the pattern report <strong>31 to 58% lower inference cost</strong> at held quality (<a href="/benchmarks/">evidence</a>).`,
+			`Cost-optimized multi-model routing with confidence strategies. Published deployments of the pattern report <strong>31 to 58% lower inference cost</strong> at held quality (<a href="/benchmarks/research/">evidence</a>).`,
 		modelsCardTitle: `🧭 ${LLM_PROVIDERS} LLM Providers`,
 		modelsCardDesc:
 			'Claude, GPT, Gemini, Grok, DeepSeek, Kimi, Qwen, GLM, Mistral, Llama and more, hosted or local. The <strong>model catalog</strong> shows what each is good at and how to run it.',
@@ -767,7 +767,7 @@ const en = {
 
 			// Evidence
 			evidenceTitle: 'Why Rules Belong Outside the Model',
-			evidencePara: `Prompt injection is the attack that matters for agents with tools. In one benchmark of tool-using agents, instructions hidden in tickets and logs made agents take unsafe actions 82.5% of the time with no defence. Prompt-level defences left 10 to 26% unsafe; only a policy gate enforced at the tool call reached zero while still letting approved changes through. That is why EDDI enforces its rules in the engine, at the tool boundary, where injected text cannot argue its way past them. The <a href="/benchmarks/">evidence page</a> lists the studies.`,
+			evidencePara: `Prompt injection is the attack that matters for agents with tools. In one benchmark of tool-using agents, instructions hidden in tickets and logs made agents take unsafe actions 82.5% of the time with no defence. Prompt-level defences left 10 to 26% unsafe; only a policy gate enforced at the tool call reached zero while still letting approved changes through. That is why EDDI enforces its rules in the engine, at the tool boundary, where injected text cannot argue its way past them. The <a href="/benchmarks/research/">evidence page</a> lists the studies.`,
 
 			// Hardening log
 			hardeningTitle: 'Hardening Log',
@@ -812,7 +812,7 @@ const en = {
 			// Honest benchmark context
 			benchTitle: 'Performance in Context',
 			benchPara: 'No runtime wins in every scenario. Node.js can outperform Java in highly specific, pure-I/O routing scenarios, while Java consistently leads in workloads that involve CPU-intensive tasks, which is exactly what AI agents require. Modern agents perform a complex mix of <strong>massive I/O</strong> (LLM API calls, vector queries) and <strong>intensive computation</strong> (data transformation, routing logic, embedding processing, confidence evaluation). This mixed-workload profile is where virtual threads on Quarkus deliver their strongest advantage.',
-			benchPara2: 'EDDI\'s architecture is intentionally optimized for this reality: Quarkus with virtual threads for the I/O-heavy agent orchestration layer, combined with Loom-friendly connection pools (Agroal) that avoid the ThreadLocal contention issues seen with traditional pooling libraries under high virtual thread concurrency. For measured numbers, see the <a href="/benchmarks/eddi-performance/">EDDI performance benchmark</a>.',
+			benchPara2: 'EDDI\'s architecture is intentionally optimized for this reality: Quarkus with virtual threads for the I/O-heavy agent orchestration layer, combined with Loom-friendly connection pools (Agroal) that avoid the ThreadLocal contention issues seen with traditional pooling libraries under high virtual thread concurrency. For measured numbers, see the <a href="/benchmarks/">EDDI performance benchmark</a>.',
 		},
 		multiAgent: {
 			title: 'Multi-Agent Orchestration',
@@ -829,7 +829,7 @@ const en = {
 				'<strong>Coordinator Pattern</strong>: Agents delegate to specialized sub-agents',
 			],
 			heading3: 'Group Conversations & Advanced Orchestration',
-			evidencePara: `Why vote rather than just debate? Research on multi-agent debate finds that majority voting accounts for most of its measured gains, and that one confident, persuasive agent can pull a group toward a wrong answer. EDDI's votes are cast independently of each other, record the losing side's dissent, and let each member run on a different model. The <a href="/benchmarks/">evidence page</a> has the studies.`,
+			evidencePara: `Why vote rather than just debate? Research on multi-agent debate finds that majority voting accounts for most of its measured gains, and that one confident, persuasive agent can pull a group toward a wrong answer. EDDI's votes are cast independently of each other, record the losing side's dissent, and let each member run on a different model. The <a href="/benchmarks/research/">evidence page</a> has the studies.`,
 			para2: 'EDDI supports <strong>multi-agent group conversations</strong> with 7 built-in discussion styles, explicit voting, shared work products, standing teams, nested group structures, dynamic agent creation, and a meta-agent that operates the platform itself:',
 			items2: [
 				'<strong>7 Discussion Styles</strong>: Round Table, Peer Review, Devil\'s Advocate, Delphi, Debate, <strong>Task Force</strong> (PLAN → EXECUTE → VERIFY → SYNTHESIS), and <strong>Negotiation</strong> (offers, concessions, and an arbiter)',
@@ -965,7 +965,7 @@ const en = {
 				`<strong>${LLM_PROVIDERS} LLM Providers</strong>: Mix any of them in one cascade, for example a Gemini Flash or DeepSeek tier in front of Claude or GPT. See the <a href="/models/">model catalog</a>`,
 			],
 			heading3: 'How It Works',
-			para2: `Configure a cascade chain of models ordered by cost. For each user message, EDDI tries the cheapest model first and evaluates confidence. If confidence falls below the threshold, it automatically escalates to the next model in the chain. Published deployments of this pattern report <strong>31% (a 75,000-query production workload) to 58% (an 8-week enterprise pilot) lower inference cost</strong> at held quality. How much you save depends on how many of your queries are easy and how far apart your tiers are priced: see the <a href="/benchmarks/">evidence and its caveats</a>.`,
+			para2: `Configure a cascade chain of models ordered by cost. For each user message, EDDI tries the cheapest model first and evaluates confidence. If confidence falls below the threshold, it automatically escalates to the next model in the chain. Published deployments of this pattern report <strong>31% (a 75,000-query production workload) to 58% (an 8-week enterprise pilot) lower inference cost</strong> at held quality. How much you save depends on how many of your queries are easy and how far apart your tiers are priced: see the <a href="/benchmarks/research/">evidence and its caveats</a>.`,
 		},
 		humanInTheLoop: {
 			title: `Human-in-the-Loop Governance`,
@@ -1002,7 +1002,7 @@ const en = {
 				`<strong>A Gated Platform Operator</strong>: The Platform Operator can create and change agents through EDDI's own API, and every write it attempts waits behind the same approval gate.`,
 			],
 			evidenceTitle: `Few Gates, Well Placed`,
-			evidencePara: `Human gates work: in one controlled study, three binding human decision gates cut critical failures in AI-assisted research runs from 72% to 16%. But reviewer attention runs out, and past a point more escalation makes a system less safe, not more. That is why EDDI sets approval friction per endpoint and per tool, with glob allow and exempt lists, so people see the decisions that need a person. The <a href="/benchmarks/">evidence page</a> has the studies.`,
+			evidencePara: `Human gates work: in one controlled study, three binding human decision gates cut critical failures in AI-assisted research runs from 72% to 16%. But reviewer attention runs out, and past a point more escalation makes a system less safe, not more. That is why EDDI sets approval friction per endpoint and per tool, with glob allow and exempt lists, so people see the decisions that need a person. The <a href="/benchmarks/research/">evidence page</a> has the studies.`,
 			govTitle: `Governance and Compliance Fit`,
 			govPara: `Human oversight is not only an operational preference, it is a regulatory requirement. Approval gates give EU AI Act Article 14 human oversight a concrete implementation: a named person authorizes a specific action, and the decision is recorded. Combined with EDDI's <a href="/enterprise/compliance/">compliance framework</a> and its HMAC-SHA256 audit trail, you can show an auditor not just what an agent did, but who allowed it and when.`,
 		},
@@ -1111,7 +1111,7 @@ const en = {
 
 			// ── ROI Framing ──────────────────────────────────────
 			roiTitle: 'The Business Case',
-			roiPara: `EDDI's value is measured in <strong>what teams don\'t have to build</strong>: the REST APIs, authentication systems, audit infrastructure, management UIs, and compliance tooling that would otherwise consume months of engineering time. Model cascading can cut LLM spend further by routing simple queries to cheaper models and escalating only when confidence is low: published deployments of the pattern report 31 to 58% lower inference cost at held quality (<a href="/benchmarks/">evidence</a>).`,
+			roiPara: `EDDI's value is measured in <strong>what teams don\'t have to build</strong>: the REST APIs, authentication systems, audit infrastructure, management UIs, and compliance tooling that would otherwise consume months of engineering time. Model cascading can cut LLM spend further by routing simple queries to cheaper models and escalating only when confidence is low: published deployments of the pattern report 31 to 58% lower inference cost at held quality (<a href="/benchmarks/research/">evidence</a>).`,
 			roiPara2: `For regulated industries, the cost equation is even clearer: the alternative to EDDI's built-in compliance infrastructure is a custom implementation covering GDPR, EU AI Act, HIPAA, and potentially ${FRAMEWORKS} additional regulatory frameworks, each requiring its own data subject rights implementation, audit trail, and governance tooling.`,
 		},
 		vsAlternatives: {

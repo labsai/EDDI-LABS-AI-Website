@@ -2,7 +2,7 @@
  * EDDI's first public benchmark results, and the same test on other platforms
  * (labsai/eddi-benchmarks).
  *
- * Single source for every figure on /benchmarks/eddi-performance/. The numbers come
+ * Single source for every figure on /benchmarks/. The numbers come
  * from results/{label}/report.json and {label}.md at COMMIT. Do not edit them by hand
  * without changing COMMIT: each table row links to the raw files of that commit.
  *

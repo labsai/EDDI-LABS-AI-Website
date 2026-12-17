@@ -431,7 +431,7 @@ const de: TranslationSchema = {
 		ragCardTitle: '📚 Wissen & RAG',
 		ragCardDesc: `Crawlen Sie eine Website oder laden Sie PDF-, Word-, Excel- und PowerPoint-Dateien in eine Wissensdatenbank, die nach Zeitplan aktualisiert wird. ${EMBEDDING_PROVIDERS} Embedding-Provider, ${VECTOR_STORES} Vektorspeicher. <strong>Enterprise-Wissensabruf</strong> sofort einsatzbereit.`,
 		cascadingCardTitle: '📈 Modell-Kaskadierung',
-		cascadingCardDesc: 'Kostenoptimiertes Multi-Modell-Routing mit Konfidenzstrategien. Veröffentlichte Einsätze dieses Musters berichten <strong>31 bis 58% niedrigere Inferenzkosten</strong> bei gleichbleibender Qualität (<a href="/benchmarks/">Belege</a>).',
+		cascadingCardDesc: 'Kostenoptimiertes Multi-Modell-Routing mit Konfidenzstrategien. Veröffentlichte Einsätze dieses Musters berichten <strong>31 bis 58% niedrigere Inferenzkosten</strong> bei gleichbleibender Qualität (<a href="/benchmarks/research/">Belege</a>).',
 		modelsCardTitle: `🧭 ${LLM_PROVIDERS} LLM-Anbieter`,
 		modelsCardDesc: 'Claude, GPT, Gemini, Grok, DeepSeek, Kimi, Qwen, GLM, Mistral, Llama und mehr, gehostet oder lokal. Der <strong>Modellkatalog</strong> zeigt, wofür sich jedes Modell eignet und wie Sie es betreiben.',
 		schedulingCardTitle: '⏰ Zeitplanung & Heartbeats',
@@ -715,7 +715,7 @@ const de: TranslationSchema = {
 				'<strong>OpenSSF Scorecard</strong>: Laufende Bewertung der Supply-Chain-Sicherheitspraktiken des Repositorys',
 			],
 			evidenceTitle: 'Warum Regeln außerhalb des Modells gehören',
-			evidencePara: 'Prompt Injection ist der Angriff, auf den es bei Agenten mit Tools ankommt. In einem Benchmark mit Tool-nutzenden Agenten brachten in Tickets und Logs versteckte Anweisungen die Agenten ohne Abwehr in 82,5% der Fälle zu unsicheren Aktionen. Abwehr auf Prompt-Ebene ließ 10 bis 26% unsicher; nur ein beim Tool-Aufruf durchgesetztes Policy-Gate erreichte null und ließ genehmigte Änderungen trotzdem durch. Deshalb setzt EDDI seine Regeln in der Engine durch, an der Tool-Grenze, wo eingeschleuster Text sich nicht an ihnen vorbeiargumentieren kann. Die <a href="/benchmarks/">Belegseite</a> listet die Studien auf.',
+			evidencePara: 'Prompt Injection ist der Angriff, auf den es bei Agenten mit Tools ankommt. In einem Benchmark mit Tool-nutzenden Agenten brachten in Tickets und Logs versteckte Anweisungen die Agenten ohne Abwehr in 82,5% der Fälle zu unsicheren Aktionen. Abwehr auf Prompt-Ebene ließ 10 bis 26% unsicher; nur ein beim Tool-Aufruf durchgesetztes Policy-Gate erreichte null und ließ genehmigte Änderungen trotzdem durch. Deshalb setzt EDDI seine Regeln in der Engine durch, an der Tool-Grenze, wo eingeschleuster Text sich nicht an ihnen vorbeiargumentieren kann. Die <a href="/benchmarks/research/">Belegseite</a> listet die Studien auf.',
 			hardeningTitle: 'Härtungsprotokoll',
 			hardeningPara: 'Sicherheitsarbeit ist ein fortlaufender Prozess, und wir veröffentlichen, was sie findet. Die letzten Runden:',
 			hardeningItems: [
@@ -772,7 +772,7 @@ const de: TranslationSchema = {
 				'<strong>Coordinator-Pattern</strong>: Agents delegieren an spezialisierte Sub-Agents',
 			],
 			heading3: 'Gruppenkonversationen & Erweiterte Orchestrierung',
-			evidencePara: 'Warum abstimmen statt nur debattieren? Forschung zu Multi-Agenten-Debatten zeigt, dass Mehrheitsabstimmungen den Großteil der gemessenen Gewinne ausmachen und dass ein selbstsicherer, überzeugender Agent eine Gruppe zu einer falschen Antwort ziehen kann. In EDDI werden Stimmen unabhängig voneinander abgegeben, der Dissens der unterlegenen Seite wird festgehalten, und jedes Mitglied kann auf einem anderen Modell laufen. Die <a href="/benchmarks/">Belegseite</a> enthält die Studien.',
+			evidencePara: 'Warum abstimmen statt nur debattieren? Forschung zu Multi-Agenten-Debatten zeigt, dass Mehrheitsabstimmungen den Großteil der gemessenen Gewinne ausmachen und dass ein selbstsicherer, überzeugender Agent eine Gruppe zu einer falschen Antwort ziehen kann. In EDDI werden Stimmen unabhängig voneinander abgegeben, der Dissens der unterlegenen Seite wird festgehalten, und jedes Mitglied kann auf einem anderen Modell laufen. Die <a href="/benchmarks/research/">Belegseite</a> enthält die Studien.',
 			para2: 'EDDI unterstützt <strong>Multi-Agenten-Gruppenkonversationen</strong> mit 7 integrierten Diskussionsstilen, expliziten Abstimmungen, gemeinsamen Arbeitsergebnissen, festen Teams, verschachtelten Gruppenstrukturen, dynamischer Agent-Erstellung und einem Meta-Agenten, der die Plattform selbst bedient:',
 			items2: [
 				'<strong>7 Diskussionsstile</strong>: Runder Tisch, Peer Review, Advocatus Diaboli, Delphi, Debatte, <strong>Task Force</strong> (PLANEN → AUSFÜHREN → VERIFIZIEREN → SYNTHESE) und <strong>Verhandlung</strong> (Angebote, Zugeständnisse und ein Schlichter)',
@@ -907,7 +907,7 @@ const de: TranslationSchema = {
 				`<strong>${LLM_PROVIDERS} LLM-Anbieter</strong>: Kombinieren Sie beliebige davon in einer Kaskade, zum Beispiel eine Gemini-Flash- oder DeepSeek-Stufe vor Claude oder GPT. Siehe den <a href="/de/models/">Modellkatalog</a>`,
 			],
 			heading3: 'So funktioniert es',
-			para2: 'Konfigurieren Sie eine Kaskadenkette von Modellen, sortiert nach Kosten. Für jede Benutzernachricht probiert EDDI zunächst das günstigste Modell aus und bewertet die Konfidenz. Fällt die Konfidenz unter den Schwellenwert, wird automatisch zum nächsten Modell in der Kette eskaliert. Veröffentlichte Einsätze dieses Musters berichten <strong>31% (ein Produktions-Workload mit 75.000 Anfragen) bis 58% (ein 8-wöchiger Enterprise-Pilot) niedrigere Inferenzkosten</strong> bei gleichbleibender Qualität. Wie viel Sie sparen, hängt davon ab, wie viele Ihrer Anfragen einfach sind und wie weit die Preise Ihrer Stufen auseinanderliegen: siehe die <a href="/benchmarks/">Belege und ihre Einschränkungen</a>.',
+			para2: 'Konfigurieren Sie eine Kaskadenkette von Modellen, sortiert nach Kosten. Für jede Benutzernachricht probiert EDDI zunächst das günstigste Modell aus und bewertet die Konfidenz. Fällt die Konfidenz unter den Schwellenwert, wird automatisch zum nächsten Modell in der Kette eskaliert. Veröffentlichte Einsätze dieses Musters berichten <strong>31% (ein Produktions-Workload mit 75.000 Anfragen) bis 58% (ein 8-wöchiger Enterprise-Pilot) niedrigere Inferenzkosten</strong> bei gleichbleibender Qualität. Wie viel Sie sparen, hängt davon ab, wie viele Ihrer Anfragen einfach sind und wie weit die Preise Ihrer Stufen auseinanderliegen: siehe die <a href="/benchmarks/research/">Belege und ihre Einschränkungen</a>.',
 		},
 		humanInTheLoop: {
 			title: `Human-in-the-Loop-Governance`,
@@ -944,7 +944,7 @@ const de: TranslationSchema = {
 				`<strong>Ein abgesicherter Platform Operator</strong>: Der Platform Operator kann Agenten über EDDIs eigene API erstellen und ändern, und jeder Schreibversuch wartet an demselben Freigabe-Gate.`,
 			],
 			evidenceTitle: `Wenige Gates, gut platziert`,
-			evidencePara: `Menschliche Gates wirken: In einer kontrollierten Studie senkten drei verbindliche menschliche Entscheidungs-Gates die kritischen Fehler in KI-gestützten Forschungsläufen von 72% auf 16%. Doch die Aufmerksamkeit von Prüfern ist begrenzt, und ab einem gewissen Punkt macht mehr Eskalation ein System unsicherer, nicht sicherer. Deshalb legt EDDI die Freigabehürden pro Endpunkt und pro Tool fest, mit Glob-Listen für Erlaubtes und Ausnahmen, damit Menschen die Entscheidungen sehen, die wirklich einen Menschen brauchen. Die <a href="/benchmarks/">Belegseite</a> enthält die Studien.`,
+			evidencePara: `Menschliche Gates wirken: In einer kontrollierten Studie senkten drei verbindliche menschliche Entscheidungs-Gates die kritischen Fehler in KI-gestützten Forschungsläufen von 72% auf 16%. Doch die Aufmerksamkeit von Prüfern ist begrenzt, und ab einem gewissen Punkt macht mehr Eskalation ein System unsicherer, nicht sicherer. Deshalb legt EDDI die Freigabehürden pro Endpunkt und pro Tool fest, mit Glob-Listen für Erlaubtes und Ausnahmen, damit Menschen die Entscheidungen sehen, die wirklich einen Menschen brauchen. Die <a href="/benchmarks/research/">Belegseite</a> enthält die Studien.`,
 			govTitle: `Governance und Compliance`,
 			govPara: `Menschliche Aufsicht ist nicht nur eine betriebliche Präferenz, sondern eine regulatorische Anforderung. Freigabe-Gates geben der menschlichen Aufsicht nach Art. 14 EU AI Act eine konkrete Umsetzung: Eine namentlich bekannte Person genehmigt eine konkrete Aktion, und die Entscheidung wird protokolliert. Zusammen mit EDDIs <a href="/de/enterprise/compliance/">Compliance-Framework</a> und dem HMAC-SHA256-Audit-Trail lässt sich einer Prüfstelle nicht nur zeigen, was ein Agent getan hat, sondern auch, wer es wann erlaubt hat.`,
 		},
@@ -1047,7 +1047,7 @@ const de: TranslationSchema = {
 				'Kontinuierlich gepflegt seit 2006, Open Source seit 2018',
 			],
 			roiTitle: 'Der Business Case',
-			roiPara: 'Der Wert von EDDI bemisst sich an dem, <strong>was Teams nicht selbst bauen müssen</strong>: REST-APIs, Authentifizierungssysteme, Audit-Infrastruktur, Management-UIs und Compliance-Tooling, die sonst Monate an Engineering-Zeit verschlingen würden. Modell-Kaskadierung kann die LLM-Ausgaben weiter senken, indem einfache Anfragen an günstigere Modelle geleitet werden und nur bei niedriger Konfidenz eskaliert wird: Veröffentlichte Einsätze dieses Musters berichten 31 bis 58% niedrigere Inferenzkosten bei gleichbleibender Qualität (<a href="/benchmarks/">Belege</a>).',
+			roiPara: 'Der Wert von EDDI bemisst sich an dem, <strong>was Teams nicht selbst bauen müssen</strong>: REST-APIs, Authentifizierungssysteme, Audit-Infrastruktur, Management-UIs und Compliance-Tooling, die sonst Monate an Engineering-Zeit verschlingen würden. Modell-Kaskadierung kann die LLM-Ausgaben weiter senken, indem einfache Anfragen an günstigere Modelle geleitet werden und nur bei niedriger Konfidenz eskaliert wird: Veröffentlichte Einsätze dieses Musters berichten 31 bis 58% niedrigere Inferenzkosten bei gleichbleibender Qualität (<a href="/benchmarks/research/">Belege</a>).',
 			roiPara2: 'Für regulierte Branchen ist die Kostenrechnung noch eindeutiger: Die Alternative zu EDDIs integrierter Compliance-Infrastruktur ist eine Eigenentwicklung für DSGVO, EU AI Act, HIPAA und potenziell 15+ weitere regulatorische Rahmenwerke, jeweils mit eigener Implementierung der Betroffenenrechte, eigenem Audit-Trail und eigenem Governance-Tooling.',
 
 		},

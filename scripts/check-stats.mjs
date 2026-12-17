@@ -53,8 +53,8 @@ const FORBIDDEN = [
 	{ pattern: /(?<![\d.])12\b.{0,30}LLM|LLM.{0,30}(?<![\d.])12(?![\d.])/, reason: 'stale LLM provider count (6.4.0), use LLM_PROVIDERS (19)' },
 	// Embedding providers were 7 until Gemini embeddings; now 8.
 	{ pattern: /(?<!\d)7 (embedding|Embedding)/, reason: 'stale embedding provider count, use EMBEDDING_PROVIDERS (8)' },
-	// The cascade saving had no source. Cite the /benchmarks/ range instead.
-	{ pattern: /60\s?[-–]\s?80\s?%/, reason: 'unsourced cascade saving, cite the /benchmarks/ range instead' },
+	// The cascade saving had no source. Cite the /benchmarks/research/ range instead.
+	{ pattern: /60\s?[-–]\s?80\s?%/, reason: 'unsourced cascade saving, cite the /benchmarks/research/ range instead' },
 	// Hybrid search is a RAG "future enhancement" in EDDI's docs, not a shipped feature.
 	{ pattern: /Hybrid Search/, reason: 'hybrid search is not shipped (EDDI docs/rag.md, Future Enhancements)' },
 	// ZAP was removed from EDDI's CI; there is deliberately no DAST job.

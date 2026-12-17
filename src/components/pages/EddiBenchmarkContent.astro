@@ -1,6 +1,6 @@
 ---
 /**
- * /benchmarks/eddi-performance/ body. Copy comes in as `c` (src/i18n/benchmark), every
+ * /benchmarks/ body. Copy comes in as `c` (src/i18n/benchmark), every
  * figure from src/data/eddi-benchmark.ts.
  *
  * No hero image and no "Get started" above the result: readers come to check a claim, so
@@ -78,7 +78,6 @@ const platformIds = Object.keys(platformNames) as (keyof typeof platformNames)[]
 
 <article class="pb">
 	<header class="pb-head">
-		<nav class="pb-crumb" aria-label="Breadcrumb"><a href="/benchmarks/">{c.breadcrumb}</a></nav>
 		<h1>{c.title}</h1>
 		<p class="pb-meta">
 			<span class="pb-badge">{c.badge}</span>
@@ -234,6 +233,18 @@ const platformIds = Object.keys(platformNames) as (keyof typeof platformNames)[]
 		<ul>{c.limits.map((item) => <li set:html={item} />)}</ul>
 	</section>
 
+	<section aria-labelledby="plan">
+		<h2 id="plan">{c.planTitle}</h2>
+		<p>{c.planIntro}</p>
+		<div class="pb-scroll" tabindex="0" role="region" aria-labelledby="plan">
+			<table>
+				<thead><tr><th scope="col">{c.planHeaders.topic}</th><th scope="col">{c.planHeaders.metric}</th><th scope="col">{c.planHeaders.why}</th></tr></thead>
+				<tbody>{c.plan.map((item) => <tr><th scope="row">{item.topic}</th><td>{item.metric}</td><td>{item.why}</td></tr>)}</tbody>
+			</table>
+		</div>
+		<p>{c.planPromise}</p>
+	</section>
+
 	<section aria-labelledby="reproduce">
 		<h2 id="reproduce">{c.reproduceTitle}</h2>
 		<p set:html={c.reproduceIntro} />
@@ -311,7 +322,6 @@ const platformIds = Object.keys(platformNames) as (keyof typeof platformNames)[]
 	.pb :global(:is(h2, h3)[id]) { scroll-margin-top: calc(var(--total-header-height, 6rem) + 1rem); }
 	.pb :global(:not(pre) > code) { font-family: var(--font-mono); font-size: 0.875em; padding: 0.1em 0.35em; border-radius: 0.25rem; background: var(--color-surface); overflow-wrap: anywhere; }
 
-	.pb-crumb { font-size: 0.9375rem; }
 	.pb-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; font-size: 0.9375rem; color: var(--color-text-subtle); }
 	.pb-badge { padding: 0.125rem 0.625rem; border-radius: 999px; border: 1px solid var(--color-accent-text); color: var(--color-accent-text); font-weight: 600; }
 	.pb .pb-answer { font-size: 1.25rem; line-height: 1.55; color: var(--color-text); margin: 1.5rem 0 0.75rem; }

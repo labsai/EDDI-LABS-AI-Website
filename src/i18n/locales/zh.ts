@@ -409,7 +409,7 @@ const zh: TranslationSchema = {
 		ragCardTitle: '📚 知识库与RAG',
 		ragCardDesc: `抓取网站，或将PDF、Word、Excel和PowerPoint文件上传到知识库，并按计划自动刷新。${EMBEDDING_PROVIDERS}个嵌入提供商、${VECTOR_STORES}个向量存储。<strong>企业知识检索</strong>开箱即用。`,
 		cascadingCardTitle: '📈 模型级联',
-		cascadingCardDesc: '基于置信策略的成本优化多模型路由。该模式的已发表部署报告显示，在质量保持不变的情况下<strong>推理成本降低31%至58%</strong>（<a href="/benchmarks/">证据</a>）。',
+		cascadingCardDesc: '基于置信策略的成本优化多模型路由。该模式的已发表部署报告显示，在质量保持不变的情况下<strong>推理成本降低31%至58%</strong>（<a href="/benchmarks/research/">证据</a>）。',
 		modelsCardTitle: `🧭 ${LLM_PROVIDERS}个LLM提供商`,
 		modelsCardDesc: 'Claude、GPT、Gemini、Grok、DeepSeek、Kimi、Qwen、GLM、Mistral、Llama等，云端托管或本地运行均可。<strong>模型目录</strong>介绍每个模型的擅长领域及运行方法。',
 		schedulingCardTitle: '⏰ 调度与心跳',
@@ -680,7 +680,7 @@ const zh: TranslationSchema = {
 				'<strong>OpenSSF Scorecard</strong>，持续评估仓库的供应链安全实践',
 			],
 			evidenceTitle: '为什么规则应置于模型之外',
-			evidencePara: '对于带工具的代理，提示注入是最关键的攻击。在一项针对使用工具的代理的基准测试中，在没有任何防御时，隐藏在工单和日志中的指令让代理在82.5%的情况下执行了不安全的操作。提示层面的防御仍有10%至26%的不安全率；只有在工具调用处强制执行的策略关卡将其降到零，同时仍允许经批准的变更通过。因此，EDDI在引擎中、在工具边界上执行规则，注入的文本无法靠说辞绕过它们。<a href="/benchmarks/">证据页面</a>列出了相关研究。',
+			evidencePara: '对于带工具的代理，提示注入是最关键的攻击。在一项针对使用工具的代理的基准测试中，在没有任何防御时，隐藏在工单和日志中的指令让代理在82.5%的情况下执行了不安全的操作。提示层面的防御仍有10%至26%的不安全率；只有在工具调用处强制执行的策略关卡将其降到零，同时仍允许经批准的变更通过。因此，EDDI在引擎中、在工具边界上执行规则，注入的文本无法靠说辞绕过它们。<a href="/benchmarks/research/">证据页面</a>列出了相关研究。',
 			hardeningTitle: '安全加固日志',
 			hardeningPara: '安全工作持续进行，我们会公开所发现的问题。最近几轮：',
 			hardeningItems: [
@@ -731,7 +731,7 @@ const zh: TranslationSchema = {
 				'<strong>协调器模式</strong>，代理委托给专业子代理',
 			],
 			heading3: '群组对话与高级编排',
-			evidencePara: '为什么要投票，而不只是辩论？关于多代理辩论的研究发现，所测得的收益大部分来自多数投票，而且一个自信且善于说服的代理可能把整个群组引向错误答案。EDDI的投票彼此独立进行，会记录落败一方的异议，并允许每位成员运行在不同的模型上。<a href="/benchmarks/">证据页面</a>列出了相关研究。',
+			evidencePara: '为什么要投票，而不只是辩论？关于多代理辩论的研究发现，所测得的收益大部分来自多数投票，而且一个自信且善于说服的代理可能把整个群组引向错误答案。EDDI的投票彼此独立进行，会记录落败一方的异议，并允许每位成员运行在不同的模型上。<a href="/benchmarks/research/">证据页面</a>列出了相关研究。',
 			para2: 'EDDI支持<strong>多代理群组对话</strong>，包含7种内置讨论样式、显式投票、共享工作成果、常设团队、嵌套群组结构、动态代理创建，以及操作平台自身的元代理：',
 			items2: [
 				'<strong>7种讨论样式</strong>，圆桌会议、同行评审、魔鬼代言、德尔菲、辩论、<strong>Task Force</strong>（PLAN → EXECUTE → VERIFY → SYNTHESIS），以及<strong>Negotiation</strong>（报价、让步和仲裁者）',
@@ -862,7 +862,7 @@ const zh: TranslationSchema = {
 				`<strong>${LLM_PROVIDERS}个LLM提供商</strong>，可在一个级联中任意组合，例如在Claude或GPT之前放置Gemini Flash或DeepSeek层级。请参阅<a href="/zh/models/">模型目录</a>`,
 			],
 			heading3: '工作原理',
-			para2: '按成本顺序配置模型的级联链。对于每条用户消息，EDDI先尝试最低廉的模型并评估置信度。如果置信度低于阈值，它会自动升级到链中的下一个模型。该模式的已发表部署报告显示，在质量保持不变的情况下，<strong>推理成本降低31%（75,000次查询的生产工作负载）至58%（为期8周的企业试点）</strong>。能节省多少取决于您的查询中有多少是简单查询，以及各层级之间的价格差距：请参阅<a href="/benchmarks/">证据及其注意事项</a>。',
+			para2: '按成本顺序配置模型的级联链。对于每条用户消息，EDDI先尝试最低廉的模型并评估置信度。如果置信度低于阈值，它会自动升级到链中的下一个模型。该模式的已发表部署报告显示，在质量保持不变的情况下，<strong>推理成本降低31%（75,000次查询的生产工作负载）至58%（为期8周的企业试点）</strong>。能节省多少取决于您的查询中有多少是简单查询，以及各层级之间的价格差距：请参阅<a href="/benchmarks/research/">证据及其注意事项</a>。',
 		},
 		humanInTheLoop: {
 			title: `人机协同治理`,
@@ -899,7 +899,7 @@ const zh: TranslationSchema = {
 				`<strong>受关卡约束的 Platform Operator</strong>：Platform Operator 可以通过 EDDI 自身的 API 创建和修改代理，它尝试的每一次写入都要经过同一个审批关卡。`,
 			],
 			evidenceTitle: '关卡要少，位置要准',
-			evidencePara: '人工关卡确实有效：在一项对照研究中，三个具有约束力的人工决策关卡将AI辅助研究运行中的严重失败率从72%降至16%。但审核者的注意力是有限的，超过某个点后，更多的升级反而会降低系统的安全性。因此，EDDI按端点和按工具设置审批摩擦，并支持glob允许列表和豁免列表，让人们看到的正是需要人来做的决定。<a href="/benchmarks/">证据页面</a>列出了相关研究。',
+			evidencePara: '人工关卡确实有效：在一项对照研究中，三个具有约束力的人工决策关卡将AI辅助研究运行中的严重失败率从72%降至16%。但审核者的注意力是有限的，超过某个点后，更多的升级反而会降低系统的安全性。因此，EDDI按端点和按工具设置审批摩擦，并支持glob允许列表和豁免列表，让人们看到的正是需要人来做的决定。<a href="/benchmarks/research/">证据页面</a>列出了相关研究。',
 			govTitle: `治理与合规契合`,
 			govPara: `人工监督不只是运营偏好，更是监管要求。审批关卡为《欧盟AI法案》第14条的人工监督提供了具体实现：由具名人员授权具体操作，并记录该决定。结合 EDDI 的<a href="/zh/enterprise/compliance/">合规框架</a>与 HMAC-SHA256 审计跟踪，你可以向审计方证明代理做了什么，以及是谁在何时批准的。`,
 		},
@@ -999,7 +999,7 @@ const zh: TranslationSchema = {
 				'自2006年持续开发，2018年起开源',
 			],
 			roiTitle: '商业案例',
-			roiPara: 'EDDI的价值体现在<strong>团队无需自行构建的部分</strong>：REST API、认证系统、审计基础设施、管理界面和合规工具，这些原本会消耗数月的工程时间。模型级联还能进一步降低LLM支出：将简单查询路由到更廉价的模型，仅在置信度低时才升级；该模式的已发表部署报告显示，在质量保持不变的情况下推理成本降低31%至58%（<a href="/benchmarks/">证据</a>）。',
+			roiPara: 'EDDI的价值体现在<strong>团队无需自行构建的部分</strong>：REST API、认证系统、审计基础设施、管理界面和合规工具，这些原本会消耗数月的工程时间。模型级联还能进一步降低LLM支出：将简单查询路由到更廉价的模型，仅在置信度低时才升级；该模式的已发表部署报告显示，在质量保持不变的情况下推理成本降低31%至58%（<a href="/benchmarks/research/">证据</a>）。',
 			roiPara2: '对于受监管的行业来说，成本等式更加清晰：替代方案是一个覆盖15+个监管框架的自定义合规实施。',
 		},
 		vsAlternatives: {

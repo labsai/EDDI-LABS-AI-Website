@@ -1,5 +1,5 @@
 /**
- * Copy for /benchmarks/eddi-performance/. English is the source; other locales get a
+ * Copy for /benchmarks/. English is the source; other locales get a
  * file next to this one with the same shape (BenchmarkCopy). Figures come from
  * src/data/eddi-benchmark.ts, never typed into the prose.
  *
@@ -20,7 +20,6 @@ export const en = {
 	title: 'EDDI Performance Benchmark',
 	metaTitle: `EDDI Performance Benchmark: ${tps('eddi')} Turns per Second`,
 	description: `EDDI 6.7.1 answered ${tps('eddi')} conversation turns per second on one 16 vCPU machine, with ${ms('eddi')} ms of CPU each. Raw data, limits and how it compares.`,
-	breadcrumb: 'Benchmarks',
 	badge: 'First results',
 	publishedLabel: 'Published',
 	updatedLabel: 'Updated',
@@ -129,6 +128,43 @@ export const en = {
 		"<strong>Load on the test equipment.</strong> We did not record CPU use on the load generator or the simulated model's machine.",
 	],
 
+	planTitle: 'What we plan to measure next',
+	planIntro: 'We published this plan before the results above, so the method cannot be adjusted to fit them. None of these six measurements is finished. The results above were not part of the plan and answer only a small part of it.',
+	planHeaders: { topic: 'Topic', metric: 'What we will measure', why: 'Why' },
+	plan: [
+		{
+			topic: 'Concurrent conversation throughput',
+			metric: 'Sustained conversations per second at fixed p95 latency, virtual threads versus a platform-thread pool, same build',
+			why: 'The claim is about I/O-bound concurrency, so the measurement has to hold the LLM provider constant and vary only the threading model.',
+		},
+		{
+			topic: 'Memory at concurrency',
+			metric: 'Resident memory and heap pressure as concurrent conversations rise, to the point of failure',
+			why: 'The literature says memory, not CPU, becomes the binding constraint. A throughput number without the memory curve hides where the wall is.',
+		},
+		{
+			topic: 'Model cascading cost',
+			metric: 'Measured spend per 1,000 conversations, cascade versus single frontier model, at matched answer-acceptance rate',
+			why: 'Cost claims are only meaningful at a fixed quality bar. Measuring spend without holding acceptance constant measures nothing.',
+		},
+		{
+			topic: 'Cascade escalation rate',
+			metric: 'Share of turns escalated, and calibration error of the escalation signal',
+			why: 'This is the number that predicts whether the saving transfers to another workload. It travels; a headline percentage does not.',
+		},
+		{
+			topic: 'Tool-call and RAG latency',
+			metric: 'p50/p95/p99 added latency for httpCall tools and for retrieval, separated from model latency',
+			why: 'Orchestration overhead is what EDDI is responsible for. Model latency is not, and mixing them flatters the platform.',
+		},
+		{
+			topic: 'Audit ledger overhead',
+			metric: 'Throughput and latency delta with the HMAC-SHA256 audit ledger enabled versus disabled',
+			why: 'Governance features have a cost. Publishing it is more useful than implying there is none.',
+		},
+	],
+	planPromise: 'For each of these we will publish the exact EDDI and Java versions and settings, the hardware, the database, the load generator, the baseline setup and the raw results.',
+
 	reproduceTitle: 'How to reproduce the EDDI benchmark',
 	reproduceIntro: `Everything is in ${ext(REPO, 'labsai/eddi-benchmarks')} under the Apache 2.0 licence. The commands below use the exact version that produced these results.`,
 	quickTitle: 'Quick check on your own computer',
@@ -160,7 +196,7 @@ export const en = {
 	different: `${ext(`${REPO}/issues`, 'Open an issue')} with your results folder, or send a pull request with a better configuration. If you work on one of these platforms, we would especially like to hear from you. We will answer in public.`,
 
 	logTitle: 'Change log',
-	log: [{ date: '17 December 2026', text: 'First results published.' }],
+	log: [{ date: '17 December 2026', text: 'First results published. The research that was on this page moved to its own page, and the measurement plan stayed here unchanged.' }],
 
 	faqTitle: 'Frequently asked',
 	faq: [
@@ -185,8 +221,8 @@ export const en = {
 			answer: 'You should check it. The code, setup files and raw results are public, and this page lists what favours EDDI and what was not tested. Nobody outside our team has reproduced the results yet.',
 		},
 	],
-	researchTitle: 'More evidence',
-	research: 'For published research on model cascading, prompt injection, human oversight and more, see <a href="/benchmarks/">Benchmarks &amp; Evidence</a>.',
+	researchTitle: 'The research behind EDDI',
+	research: 'This page used to collect independent research on model cascading, prompt injection, human oversight and more. It now has <a href="/benchmarks/research/">its own page</a>.',
 	datasetName: 'EDDI performance benchmark: first results, December 2026',
 	datasetDescription: 'Conversation turns per second, CPU time per turn and reply times for EDDI 6.7.1 at 10 to 800 simulated users, with CPU per turn for Rasa Open Source 3.6.21, n8n 3.6.4, Dify 1.21.0 and OpenClaw 2026.12.12 in the same test. Each ran the same five-turn support conversation with one tool call and a simulated model on a 16 vCPU machine. One run per setup.',
 	resultsDir: repoDir('results'),

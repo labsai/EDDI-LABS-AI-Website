@@ -431,7 +431,7 @@ const pt: TranslationSchema = {
 		ragCardTitle: '📚 Conhecimento e RAG',
 		ragCardDesc: `Rastreie um site ou envie arquivos PDF, Word, Excel e PowerPoint para uma base de conhecimento, atualizada de forma agendada. ${EMBEDDING_PROVIDERS} provedores de embedding, ${VECTOR_STORES} armazéns vetoriais. <strong>Recuperação de conhecimento empresarial</strong> pronta para uso.`,
 		cascadingCardTitle: '📈 Cascata de Modelos',
-		cascadingCardDesc: 'Roteamento multi-modelo otimizado com estratégias de confiança. Implantações publicadas desse padrão relatam <strong>custo de inferência de 31 a 58% menor</strong> com a mesma qualidade (<a href="/benchmarks/">evidências</a>).',
+		cascadingCardDesc: 'Roteamento multi-modelo otimizado com estratégias de confiança. Implantações publicadas desse padrão relatam <strong>custo de inferência de 31 a 58% menor</strong> com a mesma qualidade (<a href="/benchmarks/research/">evidências</a>).',
 		modelsCardTitle: `🧭 ${LLM_PROVIDERS} Provedores LLM`,
 		modelsCardDesc: 'Claude, GPT, Gemini, Grok, DeepSeek, Kimi, Qwen, GLM, Mistral, Llama e outros, na nuvem ou locais. O <strong>catálogo de modelos</strong> mostra em que cada um se destaca e como executá-lo.',
 		schedulingCardTitle: '⏰ Agendamento e Heartbeats',
@@ -717,7 +717,7 @@ const pt: TranslationSchema = {
 				'<strong>OpenSSF Scorecard</strong>, Pontuação contínua das práticas de segurança da cadeia de suprimentos do repositório',
 			],
 			evidenceTitle: 'Por que as Regras Ficam Fora do Modelo',
-			evidencePara: 'Prompt injection é o ataque que importa para agentes com ferramentas. Em um benchmark de agentes que usam ferramentas, instruções escondidas em tickets e logs levaram os agentes a executar ações inseguras em 82,5% das vezes sem nenhuma defesa. Defesas no nível do prompt deixaram de 10 a 26% de casos inseguros; apenas um ponto de controle de políticas aplicado na chamada da ferramenta chegou a zero sem deixar de permitir as mudanças aprovadas. É por isso que o EDDI aplica as suas regras no motor, na fronteira das ferramentas, onde o texto injetado não consegue argumentar para contorná-las. A <a href="/benchmarks/">página de evidências</a> lista os estudos.',
+			evidencePara: 'Prompt injection é o ataque que importa para agentes com ferramentas. Em um benchmark de agentes que usam ferramentas, instruções escondidas em tickets e logs levaram os agentes a executar ações inseguras em 82,5% das vezes sem nenhuma defesa. Defesas no nível do prompt deixaram de 10 a 26% de casos inseguros; apenas um ponto de controle de políticas aplicado na chamada da ferramenta chegou a zero sem deixar de permitir as mudanças aprovadas. É por isso que o EDDI aplica as suas regras no motor, na fronteira das ferramentas, onde o texto injetado não consegue argumentar para contorná-las. A <a href="/benchmarks/research/">página de evidências</a> lista os estudos.',
 			hardeningTitle: 'Registro de Hardening',
 			hardeningPara: 'O trabalho de segurança é contínuo, e publicamos o que ele encontra. Rodadas recentes:',
 			hardeningItems: [
@@ -774,7 +774,7 @@ const pt: TranslationSchema = {
 				'<strong>Padrão Coordenador</strong>, Agentes delegam a sub-agentes especializados',
 			],
 			heading3: 'Conversas em Grupo e Orquestração Avançada',
-			evidencePara: 'Por que votar em vez de apenas debater? Pesquisas sobre debate multi-agente constatam que a votação por maioria responde pela maior parte dos ganhos medidos, e que um único agente confiante e persuasivo pode arrastar um grupo para uma resposta errada. No EDDI, os votos são dados de forma independente uns dos outros, registram a divergência do lado vencido e permitem que cada membro rode em um modelo diferente. A <a href="/benchmarks/">página de evidências</a> traz os estudos.',
+			evidencePara: 'Por que votar em vez de apenas debater? Pesquisas sobre debate multi-agente constatam que a votação por maioria responde pela maior parte dos ganhos medidos, e que um único agente confiante e persuasivo pode arrastar um grupo para uma resposta errada. No EDDI, os votos são dados de forma independente uns dos outros, registram a divergência do lado vencido e permitem que cada membro rode em um modelo diferente. A <a href="/benchmarks/research/">página de evidências</a> traz os estudos.',
 			para2: 'O EDDI suporta <strong>conversas em grupo multi-agente</strong> com 7 estilos de discussão integrados, votação explícita, produtos de trabalho compartilhados, equipes permanentes, criação dinâmica de agentes, estruturas de grupos aninhados e um meta-agente que opera a própria plataforma:',
 			items2: [
 				'<strong>7 Estilos de Discussão</strong>, Mesa Redonda, Revisão por Pares, Advogado do Diabo, Delphi, Debate, <strong>Task Force</strong> (PLAN → EXECUTE → VERIFY → SYNTHESIS) e <strong>Negociação</strong> (ofertas, concessões e um árbitro)',
@@ -908,7 +908,7 @@ const pt: TranslationSchema = {
 				`<strong>${LLM_PROVIDERS} Provedores LLM</strong>, Combine qualquer um deles em uma mesma cascata, por exemplo um nível Gemini Flash ou DeepSeek à frente do Claude ou do GPT. Veja o <a href="/pt/models/">catálogo de modelos</a>`,
 			],
 			heading3: 'Como Funciona',
-			para2: 'Configure uma cadeia de cascata de modelos ordenados por custo. Para cada mensagem do usuário, o EDDI tenta primeiro o modelo mais barato e avalia a confiança. Se a confiança cair abaixo do limite, ele escala automaticamente para o próximo modelo na cadeia. Implantações publicadas desse padrão relatam <strong>custo de inferência de 31% (uma carga de produção de 75.000 consultas) a 58% (um piloto empresarial de 8 semanas) menor</strong> com a mesma qualidade. Quanto você economiza depende de quantas das suas consultas são simples e da diferença de preço entre os seus níveis: veja as <a href="/benchmarks/">evidências e as suas ressalvas</a>.',
+			para2: 'Configure uma cadeia de cascata de modelos ordenados por custo. Para cada mensagem do usuário, o EDDI tenta primeiro o modelo mais barato e avalia a confiança. Se a confiança cair abaixo do limite, ele escala automaticamente para o próximo modelo na cadeia. Implantações publicadas desse padrão relatam <strong>custo de inferência de 31% (uma carga de produção de 75.000 consultas) a 58% (um piloto empresarial de 8 semanas) menor</strong> com a mesma qualidade. Quanto você economiza depende de quantas das suas consultas são simples e da diferença de preço entre os seus níveis: veja as <a href="/benchmarks/research/">evidências e as suas ressalvas</a>.',
 		},
 		humanInTheLoop: {
 			title: `Governança com humano no circuito`,
@@ -945,7 +945,7 @@ const pt: TranslationSchema = {
 				`<strong>Um Platform Operator sob controle</strong>: o Platform Operator pode criar e alterar agentes por meio da própria API do EDDI, e cada operação de escrita que ele tenta executar aguarda o mesmo ponto de aprovação.`,
 			],
 			evidenceTitle: 'Poucos pontos de aprovação, bem posicionados',
-			evidencePara: 'Pontos de aprovação humana funcionam: em um estudo controlado, três pontos de decisão humana vinculantes reduziram as falhas críticas em execuções de pesquisa assistidas por IA de 72% para 16%. Mas a atenção dos revisores se esgota, e a partir de certo ponto mais escalonamento torna um sistema menos seguro, não mais. Por isso o EDDI define o atrito de aprovação por endpoint e por ferramenta, com listas glob de permissão e de isenção, para que as pessoas vejam as decisões que realmente precisam de uma pessoa. A <a href="/benchmarks/">página de evidências</a> traz os estudos.',
+			evidencePara: 'Pontos de aprovação humana funcionam: em um estudo controlado, três pontos de decisão humana vinculantes reduziram as falhas críticas em execuções de pesquisa assistidas por IA de 72% para 16%. Mas a atenção dos revisores se esgota, e a partir de certo ponto mais escalonamento torna um sistema menos seguro, não mais. Por isso o EDDI define o atrito de aprovação por endpoint e por ferramenta, com listas glob de permissão e de isenção, para que as pessoas vejam as decisões que realmente precisam de uma pessoa. A <a href="/benchmarks/research/">página de evidências</a> traz os estudos.',
 			govTitle: `Integração com governança e conformidade`,
 			govPara: `A supervisão humana não é apenas uma preferência operacional, é uma exigência regulatória. Os pontos de aprovação dão uma implementação concreta à supervisão humana prevista no artigo 14 da Lei de IA da UE: uma pessoa identificada autoriza uma ação específica e a decisão fica registrada. Em conjunto com o <a href="/pt/enterprise/compliance/">framework de conformidade</a> do EDDI e sua trilha de auditoria HMAC-SHA256, você pode mostrar a um auditor não apenas o que um agente fez, mas quem permitiu e quando.`,
 		},
@@ -1048,7 +1048,7 @@ const pt: TranslationSchema = {
 				'Mantido continuamente desde 2006, código aberto desde 2018',
 			],
 			roiTitle: 'O caso de negócio',
-			roiPara: 'O valor do EDDI é medido no <strong>que as equipes não precisam construir</strong>: as APIs REST, os sistemas de autenticação, a infraestrutura de auditoria, as interfaces de gestão e as ferramentas de conformidade que, de outra forma, consumiriam meses de engenharia. A cascata de modelos pode reduzir ainda mais os gastos com LLM, roteando consultas simples para modelos mais baratos e escalando apenas quando a confiança é baixa: implantações publicadas desse padrão relatam custo de inferência de 31 a 58% menor com a mesma qualidade (<a href="/benchmarks/">evidências</a>).',
+			roiPara: 'O valor do EDDI é medido no <strong>que as equipes não precisam construir</strong>: as APIs REST, os sistemas de autenticação, a infraestrutura de auditoria, as interfaces de gestão e as ferramentas de conformidade que, de outra forma, consumiriam meses de engenharia. A cascata de modelos pode reduzir ainda mais os gastos com LLM, roteando consultas simples para modelos mais baratos e escalando apenas quando a confiança é baixa: implantações publicadas desse padrão relatam custo de inferência de 31 a 58% menor com a mesma qualidade (<a href="/benchmarks/research/">evidências</a>).',
 			roiPara2: 'Para setores regulamentados, a equação de custo é ainda mais clara: a alternativa à infraestrutura de conformidade integrada do EDDI é uma implementação personalizada cobrindo GDPR, Lei de IA da UE, HIPAA e potencialmente mais de 15 frameworks regulatórios adicionais, cada um exigindo sua própria implementação de direitos dos titulares de dados, trilha de auditoria e ferramentas de governança.',
 
 		},
