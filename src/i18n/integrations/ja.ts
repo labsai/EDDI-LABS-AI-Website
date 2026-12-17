@@ -540,7 +540,7 @@ const copy: IntegrationsCopy = {
 		openshift: {
 			summary: 'EDDIは、UBI 10 をベースにした Red Hat 認定のコンテナイメージを提供します。OpenShift 4.12 以降で非 root として動作し、OperatorHub 向けの Operator も用意されています。',
 			gets: [
-				'Red Hat Ecosystem Catalog に掲載されている Red Hat 認定イメージ',
+				'Red Hat 認定イメージ',
 				'OpenJDK 25 を搭載した UBI 10 ベースでの、UID 185 による非 root 実行',
 				'カスタムリソースからEDDIのインスタンスとルートを作成する Operator',
 				'Red Hat preflight による CI での認定チェック',
