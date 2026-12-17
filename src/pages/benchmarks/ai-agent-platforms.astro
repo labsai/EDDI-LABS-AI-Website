@@ -1,0 +1,51 @@
+---
+/**
+ * /benchmarks/ai-agent-platforms/: first results of the public platform benchmark.
+ * English only for now (localized={false}). To localize: add src/i18n/benchmark/{locale}.ts
+ * and a [lang] route that passes it to PlatformBenchmarkContent.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PlatformBenchmarkContent from '../../components/pages/PlatformBenchmarkContent.astro';
+import { en as c } from '../../i18n/benchmark/en';
+import { REPO, COMMIT, PUBLISHED_ON, UPDATED_ON, MEASURED_ON } from '../../data/platform-benchmark';
+
+const pageUrl = new URL(Astro.url.pathname, Astro.site).toString();
+const origin = new URL(pageUrl).origin;
+const dataset = {
+	'@type': 'Dataset',
+	'@id': `${pageUrl}#dataset`,
+	name: c.datasetName,
+	description: c.datasetDescription,
+	url: pageUrl,
+	sameAs: REPO,
+	version: COMMIT,
+	license: 'https://www.apache.org/licenses/LICENSE-2.0',
+	isAccessibleForFree: true,
+	creator: { '@id': `${origin}/#organization` },
+	datePublished: PUBLISHED_ON.toISOString().slice(0, 10),
+	dateModified: UPDATED_ON.toISOString().slice(0, 10),
+	temporalCoverage: MEASURED_ON,
+	variableMeasured: ['CPU time per conversation turn (ms)', 'Conversation turns per second', 'Share of machine CPU in use (%)'],
+	distribution: [{ '@type': 'DataDownload', encodingFormat: 'application/zip', contentUrl: `${REPO}/archive/${COMMIT}.zip` }],
+};
+const breadcrumb = {
+	'@type': 'BreadcrumbList',
+	itemListElement: [
+		{ '@type': 'ListItem', position: 1, name: c.breadcrumb, item: `${origin}/benchmarks/` },
+		{ '@type': 'ListItem', position: 2, name: c.title, item: pageUrl },
+	],
+};
+---
+<BaseLayout
+	title={c.title}
+	metaTitle={c.metaTitle}
+	description={c.description}
+	lang="en"
+	fullWidth={true}
+	localized={false}
+	faqItems={c.faq}
+	article={{ datePublished: PUBLISHED_ON, dateModified: UPDATED_ON, section: 'Benchmarks', keywords: ['AI agent platform benchmark', 'EDDI', 'Dify', 'n8n', 'Rasa', 'OpenClaw', 'load test'] }}
+	extraJsonLd={[dataset, breadcrumb]}
+>
+	<PlatformBenchmarkContent c={c} />
+</BaseLayout>

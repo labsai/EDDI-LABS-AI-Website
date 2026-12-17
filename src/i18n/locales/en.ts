@@ -35,7 +35,7 @@ const en = {
 		securityFirst: 'Security-First',
 		securityFirstDesc: 'Vault, audit trails, no eval()',
 		performance: 'Performance',
-		performanceDesc: 'Millions of concurrent threads',
+		performanceDesc: 'Java 25 virtual threads',
 		multiAgent: 'Multi-Agent',
 		multiAgentDesc: 'Group collaboration & intent routing',
 		observability: 'Observability',
@@ -231,7 +231,7 @@ const en = {
 			'Every pipeline step is logged with an <strong>immutable audit trail</strong>: tokens, cost, timing, tool calls. Full CQRS telemetry ledger.',
 		sol5Title: 'Enterprise Concurrency',
 		sol5Desc:
-			'Built on an enterprise-grade runtime with <strong>millions of lightweight threads</strong> for I/O-bound LLM workloads. No event loop blocking, no single-threaded bottlenecks.',
+			'Built on an enterprise-grade runtime with <strong>lightweight virtual threads</strong> for I/O-bound LLM workloads. No event loop blocking, no single-threaded bottlenecks.',
 		sol6Title: 'Multi-Agent Orchestration',
 		sol6Desc:
 			'Intent-based agent discovery, managed conversations, and <strong>group collaboration</strong>: agents deliberate in seven styles, vote, co-edit shared work products, and give humans a seat at the table.',
@@ -298,7 +298,7 @@ const en = {
 		faq4Q: 'What is the Model Context Protocol (MCP)?',
 		faq4A: `The Model Context Protocol (MCP) is an open standard that allows AI assistants like Claude Desktop, IDE plugins, and custom clients to interact with external tools programmatically. EDDI exposes ${MCP_TOOLS} MCP tools spanning conversation management, agent administration, group discussions, human approvals, setup automation, schedule management, and diagnostics.`,
 		faq5Q: 'Can EDDI replace Flowise or n8n for production workloads?',
-		faq5A: 'EDDI serves a similar visual-building purpose but with enterprise-grade architecture. Unlike Flowise and n8n, EDDI uses no <code>eval()</code> or code blocks, runs millions of lightweight virtual threads for enterprise-grade concurrency, supports OIDC/Keycloak authentication, and stores data in MongoDB or PostgreSQL. It is designed for regulated industries.',
+		faq5A: 'EDDI serves a similar visual-building purpose but with enterprise-grade architecture. Unlike Flowise and n8n, EDDI uses no <code>eval()</code> or code blocks, uses lightweight virtual threads for concurrency, supports OIDC/Keycloak authentication, and stores data in MongoDB or PostgreSQL. It is designed for regulated industries.',
 		faq6Q: 'Is EDDI related to "Eddie AI" or other products named "Eddy"?',
 		faq6A: 'No. EDDI (by <a href="https://eddi.technology" target="_blank" rel="noopener">LABS.AI</a>) is a self-hosted <strong>AI agent management system</strong> built on Java/Quarkus. It is not related to consumer video editing tools, HR software, chatbot builders, or other products that share similar names. EDDI is designed for enterprise teams deploying governed, multi-agent AI systems in production.',
 		faq7Q: 'How does EDDI compare to cloud AI platforms like AWS Bedrock or Azure AI Studio?',
@@ -456,7 +456,7 @@ const en = {
 			'No <code>eval()</code>, vault integration, path traversal protection, OIDC/Keycloak, per-user workspaces, <strong>cryptographic audit trails</strong>.',
 		perfCardTitle: '🚀 Performance',
 		perfCardDesc:
-			'Enterprise-grade runtime with <strong>millions of lightweight threads</strong> for I/O-bound LLM workloads.',
+			'Enterprise-grade runtime with <strong>lightweight virtual threads</strong> for I/O-bound LLM workloads.',
 		multiCardTitle: '🤖 Multi-Agent',
 		multiCardDesc:
 			'Intent-based discovery, managed conversations, and <strong>group collaboration</strong> with voting, shared artifacts, and humans as members.',
@@ -788,18 +788,18 @@ const en = {
 		performance: {
 			title: 'Enterprise Performance',
 			description:
-				'Java 25 Virtual Threads on Quarkus, millions of lightweight threads for I/O-bound LLM workloads with sub-second boot times and half the memory footprint of traditional frameworks.',
+				'Java 25 virtual threads on Quarkus, built for AI agents that spend most of their time waiting for language models, tools and databases.',
 			heading1: 'Built for Scale',
 			para1: 'EDDI runs on <strong>Java 25 with Quarkus</strong>, leveraging Virtual Threads (Project Loom) for massive I/O-bound concurrency. Unlike Node.js event loops, Virtual Threads provide genuine multi-threaded parallelism with minimal overhead.',
 
 			// Why Virtual Threads matter for AI
 			vtTitle: 'Why Virtual Threads Matter for AI Agents',
 			vtPara: 'Modern AI agents are fundamentally <strong>I/O-bound</strong>: they spend most of their time waiting for LLM API responses, vector store queries, external tool calls, and database operations. Traditional platform threads (and Node.js event loops) struggle with this pattern, each blocking call either occupies an expensive OS thread or forces complex callback chains.',
-			vtPara2: 'Java Virtual Threads solve this elegantly: when an agent awaits an LLM response, its virtual thread <strong>yields seamlessly</strong>, freeing the underlying carrier thread to process other agent operations. This means EDDI can serve millions of concurrent agent conversations with a fraction of the hardware required by traditional architectures.',
+			vtPara2: 'Java Virtual Threads solve this elegantly: when an agent awaits an LLM response, its virtual thread <strong>yields seamlessly</strong>, freeing the underlying carrier thread to process other agent operations. One EDDI server can therefore keep many conversations waiting for a model at the same time, without tying up an operating system thread for each.',
 
 			heading2: 'Performance Highlights',
 			items: [
-				'<strong>Virtual Threads</strong>: Millions of lightweight threads for concurrent LLM calls, each yielding during I/O waits',
+				'<strong>Virtual Threads</strong>: Lightweight threads for concurrent LLM calls, each yielding during I/O waits',
 				'<strong>Quarkus Runtime</strong>: Cloud-native Java with dev-mode hot reload, optimized for containers. Quarkus delivers significantly higher throughput and faster startup than legacy JVM stacks, with a smaller memory footprint',
 				'<strong>Loom-Friendly Connection Pools</strong>: Agroal connection pooling avoids the ThreadLocal bottlenecks that can affect traditional connection pools under virtual thread workloads',
 				'<strong>NATS JetStream</strong>: Horizontal scaling with event-driven architecture for multi-instance coordination',
@@ -812,7 +812,7 @@ const en = {
 			// Honest benchmark context
 			benchTitle: 'Performance in Context',
 			benchPara: 'No runtime wins in every scenario. Node.js can outperform Java in highly specific, pure-I/O routing scenarios, while Java consistently leads in workloads that involve CPU-intensive tasks, which is exactly what AI agents require. Modern agents perform a complex mix of <strong>massive I/O</strong> (LLM API calls, vector queries) and <strong>intensive computation</strong> (data transformation, routing logic, embedding processing, confidence evaluation). This mixed-workload profile is where virtual threads on Quarkus deliver their strongest advantage.',
-			benchPara2: 'EDDI\'s architecture is intentionally optimized for this reality: Quarkus with virtual threads for the I/O-heavy agent orchestration layer, combined with Loom-friendly connection pools (Agroal) that avoid the ThreadLocal contention issues seen with traditional pooling libraries under high virtual thread concurrency.',
+			benchPara2: 'EDDI\'s architecture is intentionally optimized for this reality: Quarkus with virtual threads for the I/O-heavy agent orchestration layer, combined with Loom-friendly connection pools (Agroal) that avoid the ThreadLocal contention issues seen with traditional pooling libraries under high virtual thread concurrency. For measured numbers, see our <a href="/benchmarks/ai-agent-platforms/">AI agent platform benchmark</a>.',
 		},
 		multiAgent: {
 			title: 'Multi-Agent Orchestration',
@@ -1078,7 +1078,7 @@ const en = {
 			rfpDesc: 'When evaluating AI agent orchestration platforms, these are the questions that separate production-grade infrastructure from fragile prototypes:',
 			rfpItems: [
 				{ category: 'Architecture', question: 'Does the platform execute user-supplied code at runtime?', eddiAnswer: 'No. EDDI uses declarative JSON configuration only, zero eval(), zero code execution blocks.' },
-				{ category: 'Performance', question: 'How does the platform handle thousands of concurrent agent conversations?', eddiAnswer: 'Java 25 virtual threads provide true OS-level parallelism for millions of concurrent I/O-bound operations.' },
+				{ category: 'Performance', question: 'How does the platform handle thousands of concurrent agent conversations?', eddiAnswer: 'Java 25 virtual threads let many conversations wait for models and tools at the same time, without an operating system thread for each.' },
 				{ category: 'Integration', question: 'Can agents consume external tools and services through open standards?', eddiAnswer: `${MCP_TOOLS} MCP tools, A2A protocol, OpenAPI 3.1 generation/consumption, and OAuth 2.0/OIDC, all open standards, plus an OpenAI-compatible API for any OpenAI client.` },
 				{ category: 'Data Privacy', question: 'How are data subject rights (erasure, export, restriction) implemented?', eddiAnswer: `Unified REST API cascades across all 5 data stores. One endpoint for GDPR, CCPA, LGPD, PIPEDA, and ${FRAMEWORKS} frameworks.` },
 				{ category: 'Security', question: 'What is the platform\'s CVE history and architectural security posture?', eddiAnswer: 'No dynamic code execution eliminates entire vulnerability classes. OIDC/Keycloak, AES-256-GCM vault, HMAC-SHA256 audit trails.' },
@@ -1141,7 +1141,7 @@ const en = {
 			builderComparisonTitle: 'Architecture Comparison',
 			builderComparisonHeaders: { dimension: 'Dimension', builders: 'Visual Node Builders', eddi: 'EDDI' },
 			builderComparisonRows: [
-				{ dimension: 'Runtime', builders: 'Node.js single-threaded event loop', eddi: 'JVM with millions of virtual threads (Project Loom)' },
+				{ dimension: 'Runtime', builders: 'Node.js single-threaded event loop', eddi: 'JVM with virtual threads (Project Loom)' },
 				{ dimension: 'Concurrency Model', builders: 'Async callbacks, blocks on CPU-intensive tasks', eddi: 'True OS-level parallelism, virtual threads yield seamlessly during I/O waits' },
 				{ dimension: 'Code Execution', builders: 'Dynamic eval() / code blocks for custom logic', eddi: 'Zero eval(), agent behavior is declarative JSON configuration only' },
 				{ dimension: 'Security Posture', builders: 'Publicly documented critical CVEs across major platforms', eddi: 'No dynamic code execution, eliminates entire vulnerability classes by design' },

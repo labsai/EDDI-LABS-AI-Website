@@ -5,8 +5,8 @@
  * English only (localized={false}).
  *
  * Deliberate editorial position: this page publishes the literature and the
- * measurement plan, and states plainly that EDDI's own numbers are not yet
- * measured. It cites results that cut against EDDI's claims as well as for
+ * measurement plan, and states plainly which of EDDI's own numbers are not yet
+ * measured. First-party results live at /benchmarks/ai-agent-platforms/. It cites results that cut against EDDI's claims as well as for
  * them. A benchmarks page that only flatters the vendor is the kind a
  * technical buyer discounts on sight.
  */
@@ -29,15 +29,15 @@ import {
 
 const title = 'Benchmarks & Evidence';
 const description =
-	'What the published research supports about LLM cascading cost, prompt-injection defences, human oversight, multi-agent deliberation, memory, JVM virtual threads and retrieval quality, what EDDI claims, and which numbers we have not measured yet.';
+	'What the published research supports about LLM cascading cost, prompt-injection defences, human oversight, multi-agent deliberation, memory, JVM virtual threads and retrieval quality, our own first platform benchmark, and which numbers we have not measured yet.';
 
 const enterpriseCtaHref = SOLUTIONS_LIVE ? solutionsUrl('en') : localePath('en', '/contact/');
 
 const faqItems = [
 	{
-		question: 'Why does this page not contain EDDI benchmark numbers?',
+		question: 'Has EDDI published its own benchmark numbers?',
 		answer:
-			'Because we have not run the harness yet, and publishing numbers we have not measured is how benchmark pages lose their credibility. What this page does publish is the evidence that the underlying mechanisms work, the conditions that determine how much they help, and the exact measurement plan, so that when the numbers land you can check them against a methodology that was fixed in advance.',
+			'Yes, first results. In December 2026 we measured CPU per conversation turn for EDDI, Rasa, n8n, Dify and OpenClaw on the same machine, with one run per setup. The results, raw data and steps to reproduce them are on the AI agent platform benchmark page. The six measurements planned on this page are separate, and none of them is finished yet.',
 	},
 	{
 		question: 'How should EDDI\'s cascade cost figure be read?',
@@ -74,8 +74,18 @@ const doiUrl = (doi: string) => `https://doi.org/${doi}`;
 		The mechanisms EDDI relies on are well supported in the published literature.
 		The <em>magnitude</em> of the benefit is workload-dependent in every case, and
 		anyone quoting you a single number without asking about your workload is
-		guessing. EDDI's own measurements are not published yet. This page says what
-		the evidence supports, what it does not, and exactly what we will measure.
+		guessing. This page says what the evidence supports, what it does not, and
+		exactly what we will measure.
+	</p>
+</aside>
+
+<aside class="callout callout-warn">
+	<p class="callout-label">Our own first results</p>
+	<p>
+		In December 2026 we ran the same support conversation on EDDI, Rasa, n8n, Dify and
+		OpenClaw and measured CPU per turn.
+		<a href="/benchmarks/ai-agent-platforms/">See the AI agent platform benchmark</a>, with raw data, limits and
+		steps to reproduce it.
 	</p>
 </aside>
 
@@ -446,10 +456,10 @@ const doiUrl = (doi: string) => `https://doi.org/${doi}`;
 <div class="callout callout-gap">
 	<p class="callout-label">Not yet published</p>
 	<p>
-		EDDI has no published first-party benchmark numbers. Rather than fill this section
-		with figures produced under conditions chosen to flatter them, here is the harness
-		we intend to run and publish, fixed in advance so the methodology cannot be tuned
-		to the result.
+		None of the six measurements below is finished. We fixed this plan in advance so the
+		methodology cannot be tuned to the result. Our
+		<a href="/benchmarks/ai-agent-platforms/">platform benchmark</a> was not part of the plan: it compares CPU per
+		turn across platforms and answers none of these questions.
 	</p>
 </div>
 

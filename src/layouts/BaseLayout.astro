@@ -50,6 +50,8 @@ interface Props {
     section?: string;
     keywords?: string[];
   };
+  /** Extra schema.org nodes for this page (for example a Dataset), added to the JSON-LD graph. */
+  extraJsonLd?: Record<string, unknown>[];
 }
 
 const {
@@ -62,6 +64,7 @@ const {
   faqItems,
   localized = true,
   article,
+  extraJsonLd = [],
 } = Astro.props;
 
 const lang = langProp ?? getLocaleFromUrl(Astro.url);
@@ -237,6 +240,7 @@ const jsonLdGraph = {
           },
         ]
       : []),
+    ...extraJsonLd,
   ],
 };
 ---

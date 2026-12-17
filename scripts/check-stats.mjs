@@ -95,7 +95,7 @@ const localeFiles = collect(join(ROOT, 'src', 'i18n', 'locales'), ['.ts']);
 // English-only page copy that lives outside the i18n system (src/data/comparisons.ts).
 // It carries the same marketing claims, so it gets the same stale-stat and
 // em-dash guards as the locale files.
-const dataFiles = collect(join(ROOT, 'src', 'data'), ['.ts']);
+const dataFiles = [...collect(join(ROOT, 'src', 'data'), ['.ts']), ...collect(join(ROOT, 'src', 'i18n', 'benchmark'), ['.ts'])];
 // Guide markdown in src/content: user-facing prose carrying the same claims,
 // so it gets the same stale-stat and em-dash guards.
 const contentFiles = collect(join(ROOT, 'src', 'content'), ['.md']);

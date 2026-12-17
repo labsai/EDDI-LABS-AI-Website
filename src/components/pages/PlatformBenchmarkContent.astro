@@ -1,0 +1,310 @@
+---
+/**
+ * /benchmarks/ai-agent-platforms/ body. Copy comes in as `c` (src/i18n/benchmark), every
+ * figure from src/data/platform-benchmark.ts.
+ *
+ * No hero image and no "Get started" above the result: readers come to check a claim, so
+ * the answer, the disclosure and the raw data come first.
+ */
+import { RESULTS, COMMIT, REPO, PUBLISHED_ON, UPDATED_ON, MEASURED_ON, repoDir } from '../../data/platform-benchmark';
+import type { BenchmarkCopy } from '../../i18n/benchmark/en';
+
+interface Props {
+	c: BenchmarkCopy;
+	/** BCP 47 tag for numbers and dates. */
+	locale?: string;
+}
+const { c, locale = 'en-GB' } = Astro.props;
+
+const max = Math.max(...RESULTS.map((r) => r.cpuMs));
+const one = new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const whole = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 });
+const date = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const iso = (d: Date) => d.toISOString().slice(0, 10);
+
+const short = COMMIT.slice(0, 8);
+const getCmd = `git clone -c core.autocrlf=input ${REPO}
+cd eddi-benchmarks
+git checkout ${COMMIT}`;
+const startCmd = `docker build -f mock/Dockerfile -t workflow-mock .
+docker network create wfbench
+docker run -d --name wfbench-mock --network wfbench --network-alias mock workflow-mock
+
+EDDI_BIND=127.0.0.1 MONGO_PORT=27179 bash platforms/eddi/install.sh ~/wfbench-eddi
+docker network connect --alias eddi wfbench wfbench-eddi-eddi-1`;
+const agentCmd = `docker run --rm --network wfbench -v "$PWD:/bench:ro" alpine:3.20 sh -c \\
+  "apk add -q bash curl jq && bash /bench/platforms/eddi/configure.sh http://eddi:7070 http://mock:11434"`;
+const runCmd = `docker run --rm --network wfbench -v "$PWD:/bench:ro" -w /bench grafana/k6:1.0.0 run --quiet \\
+  -e SMOKE=1 -e PLATFORM=eddi -e BASE_URL=http://eddi:7070 -e AGENT_ID=YOUR_ID k6/workflow.js`;
+const cleanCmd = `docker compose -p wfbench-eddi down -v
+docker rm -f wfbench-mock
+docker network rm wfbench
+rm -rf ~/wfbench-eddi`;
+const eddiLevels = RESULTS[0].levels.join(',');
+const cloudCmd = `export PROJECT=my-project ZONE=europe-west3-a NETWORK=default PREFIX=bench
+
+cloud/gcp/rig.sh up
+cloud/gcp/rig.sh sut bench-eddi
+cloud/gcp/rig.sh wait bench-mock bench-loadgen bench-eddi
+cloud/gcp/rig.sh push bench-mock bench-loadgen bench-eddi
+cloud/gcp/rig.sh mock
+
+MOCK=$(cloud/gcp/rig.sh ip bench-mock)
+cloud/gcp/rig.sh ssh bench-eddi "sudo bash ~/bench/platforms/eddi/install.sh && \\
+  bash ~/bench/platforms/eddi/configure.sh http://localhost:7070 http://$MOCK:11434"
+
+cloud/gcp/rig.sh run my-eddi-run eddi bench-eddi AGENT_ID=YOUR_ID LEVELS=${eddiLevels}
+
+cloud/gcp/rig.sh down`;
+
+const quick = [
+	{ title: c.quickSteps.get, cmd: getCmd },
+	{ title: c.quickSteps.start, cmd: startCmd },
+	{ title: c.quickSteps.agent, cmd: agentCmd, note: c.agentNote },
+	{ title: c.quickSteps.run, cmd: runCmd, note: c.quickExpected },
+	{ title: c.quickSteps.clean, cmd: cleanCmd },
+];
+const others = [
+	{ name: 'Rasa Open Source', file: 'platforms/rasa/setup.sh', ids: ['rasa'] },
+	{ name: 'n8n', file: 'platforms/n8n/setup.sh', ids: ['n8n2', 'n8n6'] },
+	{ name: 'Dify', file: 'platforms/dify/install.sh', ids: ['dify'] },
+	{ name: 'OpenClaw', file: 'platforms/openclaw/setup.sh', ids: ['openclaw'] },
+];
+const platformNames = { eddi: 'EDDI 6.7.1', rasa: 'Rasa Open Source 3.6.21', n8n: 'n8n 3.6.4', dify: 'Dify 1.21.0', openclaw: 'OpenClaw 2026.12.12' } as const;
+const platformIds = Object.keys(platformNames) as (keyof typeof platformNames)[];
+---
+
+<article class="pb">
+	<header class="pb-head">
+		<nav class="pb-crumb" aria-label="Breadcrumb"><a href="/benchmarks/">{c.breadcrumb}</a></nav>
+		<h1>{c.title}</h1>
+		<p class="pb-meta">
+			<span class="pb-badge">{c.badge}</span>
+			<span>{c.measuredLabel} <time datetime={MEASURED_ON}>{date.format(new Date(MEASURED_ON))}</time></span>
+			<span>{c.publishedLabel} <time datetime={iso(PUBLISHED_ON)}>{date.format(PUBLISHED_ON)}</time></span>
+			{iso(UPDATED_ON) !== iso(PUBLISHED_ON) && <span>{c.updatedLabel} <time datetime={iso(UPDATED_ON)}>{date.format(UPDATED_ON)}</time></span>}
+		</p>
+		<p class="pb-answer">{c.answer}</p>
+		<p class="pb-detail">{c.answerDetail}</p>
+		<p class="pb-links">
+			<a href={repoDir('')} target="_blank" rel="noopener">{c.rawDataLink}</a>
+			<a href="#reproduce">{c.reproduceLink}</a>
+		</p>
+	</header>
+
+	<aside class="pb-note" aria-labelledby="disclosure">
+		<h2 id="disclosure">{c.disclosureLabel}</h2>
+		<ul>{c.disclosure.map((item) => <li set:html={item} />)}</ul>
+	</aside>
+
+	<section aria-labelledby="results">
+		<h2 id="results">{c.resultsTitle}</h2>
+		<figure class="pb-chart">
+			<ul class="pb-bars">
+				{RESULTS.map((r) => (
+					<li class:list={{ own: r.id === 'eddi' }}>
+						<span class="pb-name"><strong>{r.name}</strong> <span>{c.setupNames[r.id]}</span></span>
+						<span class="pb-track"><span class="pb-bar" style={`width:${((r.cpuMs / max) * 100).toFixed(2)}%`}></span></span>
+						<span class="pb-value">{one.format(r.cpuMs)} ms</span>
+					</li>
+				))}
+			</ul>
+			<figcaption>{c.chartCaption}</figcaption>
+		</figure>
+
+		<div class="pb-scroll" tabindex="0" role="region" aria-labelledby="results">
+			<table>
+				<thead>
+					<tr>
+						<th scope="col">{c.tableHeaders.platform}</th>
+						<th scope="col">{c.tableHeaders.setup}</th>
+						<th scope="col" class="num">{c.tableHeaders.cpu}</th>
+						<th scope="col" class="num">{c.tableHeaders.turns}</th>
+						<th scope="col" class="num">{c.tableHeaders.machine}</th>
+						<th scope="col">{c.tableHeaders.raw}</th>
+					</tr>
+				</thead>
+				<tbody>
+					{RESULTS.map((r) => (
+						<tr>
+							<th scope="row">{r.name} {r.version}</th>
+							<td>{c.setupNames[r.id]}</td>
+							<td class="num">{one.format(r.cpuMs)} ms</td>
+							<td class="num">{whole.format(r.turnsPerSecond)}</td>
+							<td class="num">{r.machinePercent}%</td>
+							<td><a href={repoDir(`results/${r.label}`)} target="_blank" rel="noopener" aria-label={`${c.tableHeaders.raw}: ${r.name}, ${c.setupNames[r.id]}`}>{c.rawLabel}</a></td>
+						</tr>
+					))}
+				</tbody>
+			</table>
+		</div>
+		<p>{c.resultsNote}</p>
+		<h3>{c.whyCpuTitle}</h3>
+		<p>{c.whyCpu}</p>
+	</section>
+
+	<section aria-labelledby="test">
+		<h2 id="test">{c.testTitle}</h2>
+		<p>{c.testIntro}</p>
+		<div class="pb-scroll" tabindex="0" role="region" aria-labelledby="test">
+			<table>
+				<thead><tr><th scope="col">{c.conversationHeaders.turn}</th><th scope="col">{c.conversationHeaders.customer}</th><th scope="col">{c.conversationHeaders.check}</th></tr></thead>
+				<tbody>{c.conversation.map((t, i) => <tr><th scope="row">{i + 1}</th><td>{t.customer}</td><td>{t.check}</td></tr>)}</tbody>
+			</table>
+		</div>
+		<ul>{c.testPoints.map((item) => <li set:html={item} />)}</ul>
+	</section>
+
+	<section aria-labelledby="setups">
+		<h2 id="setups">{c.platformsTitle}</h2>
+		<p>{c.platformsIntro}</p>
+		{platformIds.map((id) => (
+			<div class="pb-platform">
+				<h3>{platformNames[id]}</h3>
+				<dl>
+					<div><dt>{c.platformLabels.config}</dt><dd>{c.platforms[id].config}</dd></div>
+					<div><dt>{c.platformLabels.untried}</dt><dd>{c.platforms[id].untried}</dd></div>
+					<div><dt>{c.platformLabels.files}</dt><dd><a href={repoDir(c.platforms[id].dir)} target="_blank" rel="noopener">{c.platforms[id].dir}</a></dd></div>
+				</dl>
+			</div>
+		))}
+	</section>
+
+	<section aria-labelledby="fairness">
+		<h2 id="fairness">{c.fairnessTitle}</h2>
+		<div class="pb-two">
+			<div><h3>{c.favoursTitle}</h3><ul>{c.favours.map((item) => <li>{item}</li>)}</ul></div>
+			<div><h3>{c.againstTitle}</h3><ul>{c.against.map((item) => <li>{item}</li>)}</ul></div>
+		</div>
+	</section>
+
+	<section aria-labelledby="limits">
+		<h2 id="limits">{c.limitsTitle}</h2>
+		<ul>{c.limits.map((item) => <li set:html={item} />)}</ul>
+	</section>
+
+	<section aria-labelledby="reproduce">
+		<h2 id="reproduce">{c.reproduceTitle}</h2>
+		<p set:html={c.reproduceIntro} />
+
+		<h3 id="quick-check">{c.quickTitle}</h3>
+		<p>{c.quickIntro}</p>
+		<ol class="pb-steps">
+			{quick.map((step) => (
+				<li>
+					<p class="pb-step">{step.title}</p>
+					<pre tabindex="0"><code>{step.cmd}</code></pre>
+					{step.note && <p set:html={step.note} />}
+				</li>
+			))}
+		</ol>
+		<p class="pb-small" set:html={c.quickTested} />
+
+		<h3 id="full-test">{c.cloudTitle}</h3>
+		<p>{c.cloudIntro}</p>
+		<pre tabindex="0"><code>{cloudCmd}</code></pre>
+		<p set:html={c.cloudNote} />
+		<p set:html={c.cloudExpected} />
+
+		<h3>{c.othersTitle}</h3>
+		<p set:html={c.othersIntro} />
+		<div class="pb-scroll" tabindex="0" role="region" aria-label={c.othersTitle}>
+			<table>
+				<thead><tr><th scope="col">{c.othersHeaders.platform}</th><th scope="col">{c.othersHeaders.script}</th><th scope="col">{c.othersHeaders.levels}</th></tr></thead>
+				<tbody>
+					{others.map((o) => (
+						<tr>
+							<th scope="row">{o.name}</th>
+							<td><a href={`${REPO}/blob/${COMMIT}/${o.file}`} target="_blank" rel="noopener">{o.file}</a></td>
+							<td>{RESULTS.filter((r) => o.ids.includes(r.id)).map((r) => <span class="pb-line">{o.ids.length > 1 ? `${c.setupNames[r.id]}: ` : ''}{r.levels.join(', ')}</span>)}</td>
+						</tr>
+					))}
+				</tbody>
+			</table>
+		</div>
+
+		<h3>{c.gapsTitle}</h3>
+		<ul>{c.gaps.map((item) => <li>{item}</li>)}</ul>
+
+		<h3>{c.differentTitle}</h3>
+		<p set:html={c.different} />
+	</section>
+
+	<section aria-labelledby="faq">
+		<h2 id="faq">{c.faqTitle}</h2>
+		{c.faq.map((item) => <div class="pb-faq"><h3>{item.question}</h3><p>{item.answer}</p></div>)}
+	</section>
+
+	<section aria-labelledby="log">
+		<h2 id="log">{c.logTitle}</h2>
+		<ul>{c.log.map((entry) => <li><strong>{entry.date}:</strong> {entry.text} <span class="pb-small">({short})</span></li>)}</ul>
+	</section>
+
+	<section aria-labelledby="research">
+		<h2 id="research">{c.researchTitle}</h2>
+		<p set:html={c.research} />
+	</section>
+</article>
+
+<style>
+	.pb { max-width: 56rem; margin: 0 auto; padding: calc(var(--total-header-height, 6rem) + 3rem) 1.5rem 5rem; color: var(--color-text-muted); line-height: 1.7; }
+	.pb section, .pb-note { margin-top: 3.5rem; }
+	.pb h1 { font-size: clamp(1.875rem, 4.5vw, 2.75rem); font-weight: 800; line-height: 1.15; text-wrap: balance; color: var(--color-text); margin: 0.75rem 0 1rem; }
+	.pb h2 { font-size: 1.625rem; font-weight: 700; line-height: 1.25; text-wrap: balance; color: var(--color-text); margin: 0 0 1rem; }
+	.pb h3 { font-size: 1.125rem; font-weight: 600; color: var(--color-text); margin: 2rem 0 0.5rem; }
+	.pb p { margin: 0 0 1rem; }
+	.pb ul, .pb ol { margin: 0 0 1rem; padding-inline-start: 1.25rem; }
+	.pb li { margin-bottom: 0.5rem; }
+	.pb :global(strong) { color: var(--color-text); font-weight: 600; }
+	.pb :global(a) { color: var(--color-accent-text); text-decoration: underline; text-underline-offset: 3px; }
+	.pb :global(:is(h2, h3)[id]) { scroll-margin-top: calc(var(--total-header-height, 6rem) + 1rem); }
+	.pb :global(:not(pre) > code) { font-family: var(--font-mono); font-size: 0.875em; padding: 0.1em 0.35em; border-radius: 0.25rem; background: var(--color-surface); overflow-wrap: anywhere; }
+
+	.pb-crumb { font-size: 0.9375rem; }
+	.pb-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; font-size: 0.9375rem; color: var(--color-text-subtle); }
+	.pb-badge { padding: 0.125rem 0.625rem; border-radius: 999px; border: 1px solid var(--color-accent-text); color: var(--color-accent-text); font-weight: 600; }
+	.pb .pb-answer { font-size: 1.25rem; line-height: 1.55; color: var(--color-text); margin: 1.5rem 0 0.75rem; }
+	.pb-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-weight: 600; }
+
+	.pb-note { margin-top: 2rem; padding: 1.25rem 1.5rem 0.75rem; border-radius: 0.75rem; border: 1px solid var(--color-border); background: var(--color-surface); }
+	.pb-note h2 { font-size: 1.125rem; margin-bottom: 0.5rem; }
+
+	.pb-chart { margin: 0 0 2rem; }
+	.pb .pb-bars { list-style: none; margin: 0; padding: 0; }
+	.pb .pb-bars li { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr) 5.5rem; align-items: center; gap: 1rem; margin: 0 0 0.625rem; }
+	.pb-name { font-size: 0.9375rem; line-height: 1.3; }
+	.pb-name > span { display: block; font-size: 0.8125rem; color: var(--color-text-subtle); }
+	.pb-track { display: block; border-inline-start: 1px solid var(--color-text-subtle); }
+	.pb-bar { display: block; height: 1.25rem; min-width: 3px; border-start-end-radius: 4px; border-end-end-radius: 4px; background: var(--color-text-subtle); opacity: 0.55; }
+	.own .pb-bar { background: var(--color-accent-text); opacity: 1; }
+	.pb-value { font-weight: 600; color: var(--color-text); font-variant-numeric: tabular-nums; text-align: end; }
+	.pb figcaption { margin-top: 1rem; font-size: 0.875rem; color: var(--color-text-subtle); }
+
+	.pb-scroll { overflow-x: auto; margin: 0 0 1.5rem; }
+	.pb table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; line-height: 1.45; }
+	.pb th, .pb td { padding: 0.625rem 0.75rem; text-align: start; vertical-align: top; border-bottom: 1px solid var(--color-border); }
+	.pb thead th { color: var(--color-text); font-weight: 600; border-bottom-color: var(--color-text-subtle); }
+	.pb tbody th { color: var(--color-text); font-weight: 600; }
+	.pb .num { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
+	.pb thead .num { white-space: normal; }
+	.pb-line { display: block; }
+
+	.pb-platform dl { margin: 0; }
+	.pb-platform dl > div { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 0.25rem 1rem; margin-bottom: 0.375rem; }
+	.pb-platform dt { color: var(--color-text-subtle); }
+	.pb-platform dd { margin: 0; }
+	.pb-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2.5rem; }
+	.pb-two h3 { margin-top: 0; }
+
+	.pb pre { margin: 0 0 1rem; padding: 1rem 1.25rem; overflow-x: auto; border-radius: 0.5rem; border: 1px solid var(--color-border); background: var(--color-bg-elevated); color: var(--color-text); font-size: 0.8125rem; line-height: 1.6; }
+	.pb pre code { font-family: var(--font-mono); }
+	.pb .pb-step { color: var(--color-text); font-weight: 600; margin-bottom: 0.5rem; }
+	.pb-small { font-size: 0.875rem; color: var(--color-text-subtle); }
+
+	@media (max-width: 45rem) {
+		.pb .pb-bars li { grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 1rem; margin-bottom: 1rem; }
+		.pb-track { grid-column: 1 / -1; grid-row: 2; }
+		.pb-two { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+		.pb-platform dl > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+	}
+</style>

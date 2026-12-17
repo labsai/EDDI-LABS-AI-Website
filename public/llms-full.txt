@@ -87,8 +87,8 @@ No other product in the market combines these three. Code libraries (Spring AI, 
 - Behavior Rules — IF-THEN logic engine for routing and business logic
 
 ### Performance
-- Java 25 virtual threads (Project Loom) — millions of concurrent conversations
-- Sub-millisecond internal pipeline overhead
+- Java 25 virtual threads (Project Loom): many conversations can wait for a model at the same time
+- First benchmark results: In a test on 15 December 2026, EDDI 6.7.1 used 10 ms of CPU per conversation turn on a 16 vCPU machine; Rasa Open Source 3.6.21 (without a language model) used 35 ms, n8n 3.6.4 used 56 to 91 ms, Dify 1.21.0 used 133 ms and OpenClaw 2026.12.12 used 378 ms. Each ran the same five-turn support conversation with one tool call and a simulated model that answers instantly. The test was run by the makers of EDDI, once per setup, and has not been reproduced independently. It does not show answer quality, response times with a real model, or each platform's maximum. Raw data and steps to reproduce: https://eddi.technology/benchmarks/ai-agent-platforms/
 - JVM-native performance: no GIL, no event loop limitations
 - Quarkus framework for fast startup and low memory footprint
 
