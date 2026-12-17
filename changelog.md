@@ -4,6 +4,14 @@ All notable changes to the EDDI website will be documented in this file.
 
 ## [Unreleased]
 
+### 🏅 Recognition Row in the Homepage Hero (11 locales)
+
+- New logo strip across the bottom of the hero: UNIDO ("UNIDO-recognized solution", links to the UNIDO page), Red Hat ("Red Hat Certified Container", links to the Red Hat docs page) and OpenSSF (Best Practices: Gold, links to the badge).
+- The UNIDO card on the homepage now names the selected solution as printed on the certificate (in English in every locale, because it is a title).
+- Red Hat: the certification is confirmed by the project owner in Partner Connect and is not published, so the public catalog does not list `labsai/eddi`. Preflight on the pushed 6.7.1 image passes in CI. The separate submission step failed at the registry login for 6.7.1, and failed for 6.4.0 to 6.7.0 too. Every line that said the image is published or listed in the Red Hat catalog (homepage card, features, compliance and trust pages, OpenShift integration, llms.txt, llms-full.txt) now says certified only, in all 11 locales.
+- Logos in `public/logos/`: OpenSSF from github.com/ossf/artwork, Red Hat and UNIDO from Wikimedia Commons. Red Hat and UNIDO permission to use the logos must be confirmed before going live.
+- **Needs a native check:** the new non-English strings.
+
 ### 🩹 EDDI 6.7.1 (11 locales), Model Catalog Refresh, Astro 7.4.13
 
 EDDI 6.7.1 (2026-11-22 in EDDI's release notes; GitHub release published 2026-11-24) is a patch on 6.7.0. It fixes Java4Shell in the shipped images, makes Platform Operator activation work, includes security fixes, and refreshes the model catalog. The MCP tool count is unchanged at 108 (no `@Tool` added or removed between the tags).

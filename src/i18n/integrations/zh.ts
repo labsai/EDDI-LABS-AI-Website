@@ -540,7 +540,7 @@ const copy: IntegrationsCopy = {
 		openshift: {
 			summary: 'EDDI 提供基于 UBI 10 构建、通过 Red Hat 认证的容器镜像，可在 OpenShift 4.12 或更高版本上以非 root 身份运行，并提供面向 OperatorHub 的 Operator。',
 			gets: [
-				'通过 Red Hat 认证的镜像，已列入 Red Hat Ecosystem Catalog',
+				'通过 Red Hat 认证的镜像',
 				'以 UID 185 非 root 运行，基于 UBI 10 和 OpenJDK 25',
 				'一个 Operator，可根据自定义资源创建 EDDI 实例和路由',
 				'在 CI 中使用 Red Hat preflight 检查认证',
