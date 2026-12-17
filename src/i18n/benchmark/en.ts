@@ -20,7 +20,8 @@ export const en = {
 	title: 'EDDI Performance Benchmark',
 	metaTitle: `EDDI Performance Benchmark: ${tps('eddi')} Turns per Second`,
 	description: `EDDI 6.7.1 answered ${tps('eddi')} turns per second on a 16 vCPU machine with an instant, simulated model, at ${ms('eddi')} ms of CPU each. Raw data and limits.`,
-	badge: 'First results',
+	ogAlt: `EDDI performance benchmark: ${tps('eddi')} conversation turns per second on one 16 vCPU machine, ${ms('eddi')} ms of CPU per turn. EDDI 6.7.1 with a simulated language model, measured in December 2026.`,
+	badge: 'EDDI 6.7.1',
 	publishedLabel: 'Published',
 	updatedLabel: 'Updated',
 	measuredLabel: 'Measured',
@@ -228,7 +229,7 @@ export const en = {
 	different: `${ext(`${REPO}/issues`, 'Open an issue')} with your results folder, or send a pull request with a better configuration. If you work on one of these platforms, we would especially like to hear from you. We will answer in public.`,
 
 	logTitle: 'Change log',
-	log: [{ date: '17 December 2026', text: 'First results published. The research that was on this page moved to its own page, and the measurement plan stayed here unchanged.' }],
+	log: [{ date: '17 December 2026', text: 'Results for EDDI 6.7.1 published. The research that was on this page moved to its own page, and the measurement plan stayed here unchanged.' }],
 
 	faqTitle: 'Frequently asked',
 	faq: [
@@ -259,7 +260,7 @@ export const en = {
 	],
 	researchTitle: 'The research behind EDDI',
 	research: 'Independent studies on model cascading, prompt injection, human oversight and more are collected in <a href="/benchmarks/research/">The Research Behind EDDI</a>.',
-	datasetName: 'EDDI performance benchmark: first results, December 2026',
+	datasetName: 'EDDI 6.7.1 performance benchmark, December 2026',
 	datasetDescription: 'Conversation turns per second, CPU time per turn and reply times for EDDI 6.7.1 at 10 to 800 simulated users, with CPU per turn for Rasa Open Source 3.6.21, n8n 3.6.4, Dify 1.21.0 and OpenClaw 2026.12.12 in the same test. Each ran the same five-turn support conversation with one tool call and a simulated model on a 16 vCPU machine. One run per setup.',
 	resultsDir: repoDir('results'),
 };

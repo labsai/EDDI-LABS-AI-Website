@@ -4,7 +4,8 @@
  *
  * Single source for every figure on /benchmarks/. The numbers come
  * from results/{label}/report.json and {label}.md at COMMIT. Do not edit them by hand
- * without changing COMMIT: each table row links to the raw files of that commit.
+ * without changing COMMIT: each table row links to the raw files of that commit. After a
+ * change, also run scripts/render-benchmark-og.mjs: the link preview shows these figures.
  *
  * EDDI's response times carry a note on the page: 6.7.1 replies before the turn is stored
  * (STORE_FIX_PR). For the same reason they are never compared with other platforms.

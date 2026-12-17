@@ -50,6 +50,8 @@ interface Props {
     section?: string;
     keywords?: string[];
   };
+  /** Link preview for this page (1200x630, under public/). Defaults to the site-wide card. */
+  ogImage?: { path: string; alt: string };
   /** Extra schema.org nodes for this page (for example a Dataset), added to the JSON-LD graph. */
   extraJsonLd?: Record<string, unknown>[];
 }
@@ -64,6 +66,7 @@ const {
   faqItems,
   localized = true,
   article,
+  ogImage = { path: "/og-image.png", alt: "EDDI: The Open-Source AI Agent Management System" },
   extraJsonLd = [],
 } = Astro.props;
 
@@ -116,6 +119,7 @@ const SITE_ID = `${siteOrigin}/#website`;
 // Do not change them without updating that site.
 const APP_ID = `${siteOrigin}/#eddi`;
 const pageId = `${canonicalURL}#webpage`;
+const ogImageUrl = `${siteOrigin}${ogImage.path}`;
 
 const jsonLdGraph = {
   "@context": "https://schema.org",
@@ -227,7 +231,7 @@ const jsonLdGraph = {
             about: { "@id": APP_ID },
             author: { "@id": ORG_ID },
             publisher: { "@id": ORG_ID },
-            image: { "@id": LOGO_ID },
+            image: Astro.props.ogImage ? ogImageUrl : { "@id": LOGO_ID },
             inLanguage: HREFLANG_MAP[lang] || lang,
             datePublished: article.datePublished.toISOString(),
             dateModified: (
@@ -307,10 +311,10 @@ const jsonLdGraph = {
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
-    <meta property="og:image" content="https://eddi.technology/og-image.png" />
+    <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="EDDI: The Open-Source AI Agent Management System" />
+    <meta property="og:image:alt" content={ogImage.alt} />
     <meta property="og:locale" content={ogLocale} />
     {
       localized &&
@@ -321,7 +325,8 @@ const jsonLdGraph = {
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content="https://eddi.technology/og-image.png" />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={ogImage.alt} />
 
     <!-- LLM / AI agent discovery -->
     <link rel="alternate" type="text/markdown" href="/llms.txt" />
