@@ -5,8 +5,9 @@
  *
  *   node scripts/render-benchmark-og.mjs          (CHROME=/path/to/chrome if not found)
  *
- * The image is shared without the page around it, so the test conditions are part of it and
- * it shows EDDI's own result only, no comparison.
+ * The image is shared without the page around it, so the test conditions and the sender are
+ * part of it. n8n is shown with its better (lower) result. OpenClaw is left out: it is a
+ * personal agent, and its bar would make every other difference look small.
  */
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -14,7 +15,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import sharp from 'sharp';
-import { EDDI_LEVELS, EDDI_TESTED, MEASURED_ON, RESULT } from '../src/data/eddi-benchmark.ts';
+import { EDDI_TESTED, MEASURED_ON, RESULT } from '../src/data/eddi-benchmark.ts';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const OUT = join(ROOT, 'public', 'og-benchmark.png');
@@ -32,37 +33,47 @@ const n = (v) => Math.round(v).toLocaleString('en-US');
 const month = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(MEASURED_ON));
 const logo = readFileSync(join(ROOT, 'src/assets/eddi-logo-dark.svg'), 'utf8');
 const font = readFileSync(join(ROOT, 'node_modules/@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2')).toString('base64');
-const top = Math.max(...EDDI_LEVELS.map((l) => l.turnsPerSecond));
+const rows = [
+	{ r: RESULT.eddi, note: 'as shipped' },
+	{ r: RESULT.rasa, name: 'Rasa', note: 'no language model' },
+	{ r: RESULT.n8n2, note: '2 workers' },
+	{ r: RESULT.dify, note: '16 workers' },
+];
+const top = Math.max(...rows.map(({ r }) => r.cpuMs));
 
 const html = `<!doctype html><meta charset="utf-8"><style>
 @font-face { font-family: Outfit; font-weight: 100 900; src: url(data:font/woff2;base64,${font}) format('woff2'); }
 * { box-sizing: border-box; margin: 0; }
-body { width: 1200px; height: 630px; overflow: hidden; color: #fff; font-family: Outfit; padding: 56px 64px 48px; display: flex; flex-direction: column; justify-content: space-between;
+body { width: 1200px; height: 630px; overflow: hidden; color: #fff; font-family: Outfit; padding: 44px 64px 40px; display: flex; flex-direction: column; justify-content: space-between;
 	background: radial-gradient(circle at 100% 100%, #f59e0b38, transparent 45%), linear-gradient(#ffffff0a 1px, transparent 1px) 0 0/42px 42px, linear-gradient(90deg, #ffffff0a 1px, transparent 1px) 0 0/42px 42px, #0c0b0a; }
 header { display: flex; align-items: center; justify-content: space-between; }
-header svg { height: 52px; width: auto; display: block; }
+header svg { height: 48px; width: auto; display: block; }
 header p { font-size: 30px; font-weight: 600; color: #fbb024; }
-main { display: grid; grid-template-columns: 590px 1fr; gap: 40px; align-items: center; }
-.big { font-size: 196px; font-weight: 700; line-height: 0.9; letter-spacing: -6px; margin-left: -8px; }
-.what { font-size: 42px; font-weight: 600; line-height: 1.15; margin-top: 20px; }
-.cpu { font-size: 32px; color: #d6d3d1; margin-top: 14px; }
-.panel { background: #1c1917; border: 1px solid #ffffff26; border-radius: 22px; padding: 24px 28px 20px; }
-.panel h2 { font-size: 25px; font-weight: 600; color: #d6d3d1; }
-.bars { display: grid; grid-template-columns: repeat(${EDDI_LEVELS.length}, 1fr); gap: 12px; height: 190px; align-items: end; margin-top: 20px; }
-.bars i { display: block; background: #f59e0b; border-radius: 5px 5px 0 0; }
-.users { display: grid; grid-template-columns: repeat(${EDDI_LEVELS.length}, 1fr); gap: 12px; text-align: center; font-size: 24px; font-weight: 600; padding-top: 8px; border-top: 2px solid #78716c; }
-.panel p { font-size: 22px; color: #a8a29e; text-align: center; margin-top: 4px; }
-footer { font-size: 27px; color: #d6d3d1; }
-footer b { color: #fff; font-weight: 600; }
+main { display: grid; grid-template-columns: 380px 1fr; gap: 44px; align-items: center; }
+.big { font-size: 150px; font-weight: 700; line-height: 0.9; letter-spacing: -5px; margin-left: -6px; color: #fbb024; text-shadow: 0 0 60px #f59e0b66; }
+.what { font-size: 37px; font-weight: 600; line-height: 1.2; margin-top: 22px; }
+.panel { background: #1c1917; border: 1px solid #ffffff26; border-radius: 22px; padding: 22px 30px 24px; }
+.panel h2 { font-size: 32px; font-weight: 600; display: flex; justify-content: space-between; align-items: baseline; }
+.panel h2 span { font-size: 23px; font-weight: 400; color: #a8a29e; }
+.row { display: grid; grid-template-columns: 178px 1fr; gap: 14px; align-items: center; margin-top: 14px; }
+.row b { display: block; font-size: 31px; font-weight: 600; line-height: 1.1; }
+.row small { font-size: 20px; color: #a8a29e; white-space: nowrap; }
+.bar { display: flex; align-items: center; gap: 14px; }
+.bar i { display: block; height: 42px; border-radius: 0 8px 8px 0; background: #78716c; flex: none; }
+.bar em { font-style: normal; font-size: 31px; font-weight: 600; white-space: nowrap; }
+.own b, .own em { color: #fbb024; }
+.own .bar i { background: #f59e0b; box-shadow: 0 0 32px #f59e0b99; }
+.own .bar em { font-size: 40px; font-weight: 700; }
+footer { font-size: 24px; white-space: nowrap; color: #d6d3d1; }
 </style>
-<header>${logo}<p>Performance benchmark</p></header>
+<header>${logo}<p>EDDI ${EDDI_TESTED} performance benchmark</p></header>
 <main>
-	<div><p class="big">${n(RESULT.eddi.turnsPerSecond)}</p><p class="what">conversation turns per second on one 16 vCPU machine</p><p class="cpu">${n(RESULT.eddi.cpuMs)} ms of CPU per turn</p></div>
-	<div class="panel"><h2>Turns per second under load</h2>
-		<div class="bars">${EDDI_LEVELS.map((l) => `<i style="height:${((l.turnsPerSecond / top) * 100).toFixed(1)}%"></i>`).join('')}</div>
-		<div class="users">${EDDI_LEVELS.map((l) => `<span>${l.users}</span>`).join('')}</div><p>simulated users</p></div>
+	<div><p class="big">${n(RESULT.eddi.turnsPerSecond)}</p><p class="what">conversation turns per second on one 16 vCPU machine</p></div>
+	<div class="panel"><h2>CPU per conversation turn <span>lower is better</span></h2>
+		${rows.map(({ r, name, note }, i) => `<div class="row${i === 0 ? ' own' : ''}"><div><b>${name ?? r.name}</b><small>${note}</small></div><div class="bar"><i style="width:${((r.cpuMs / top) * 270).toFixed(0)}px"></i><em>${n(r.cpuMs)} ms</em></div></div>`).join('')}
+	</div>
 </main>
-<footer><b>EDDI ${EDDI_TESTED}</b> with a simulated language model, measured in ${month}.</footer>`;
+<footer>Same conversation and machine type, simulated model, one run each. Our own test, ${month}.</footer>`;
 
 const dir = mkdtempSync(join(tmpdir(), 'eddi-og-'));
 try {

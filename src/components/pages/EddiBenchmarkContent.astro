@@ -125,7 +125,7 @@ const platformIds = Object.keys(platformNames) as (keyof typeof platformNames)[]
 			<ul class="pb-bars pb-bars-load">
 				{EDDI_LEVELS.map((l) => (
 					<li class="own">
-						<span class="pb-name"><strong>{l.users}</strong> {c.loadUsers}</span>
+						<span class="pb-name"><strong>{l.users}</strong> {c.loadUsers}<span>{l.machinePercent}% {c.loadBusy}</span></span>
 						<span class="pb-track"><span class="pb-bar" style={`width:${((l.turnsPerSecond / maxTurns) * 100).toFixed(2)}%`}></span></span>
 						<span class="pb-value">{whole.format(l.turnsPerSecond)}</span>
 					</li>
@@ -133,6 +133,7 @@ const platformIds = Object.keys(platformNames) as (keyof typeof platformNames)[]
 			</ul>
 			<figcaption>{c.loadCaption}</figcaption>
 		</figure>
+		<p set:html={c.loadWhyLow} />
 		<div class="pb-scroll" tabindex="0" role="region" aria-labelledby="load">
 			<table>
 				<thead>

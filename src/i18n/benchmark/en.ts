@@ -20,7 +20,7 @@ export const en = {
 	title: 'EDDI Performance Benchmark',
 	metaTitle: `EDDI Performance Benchmark: ${tps('eddi')} Turns per Second`,
 	description: `EDDI 6.7.1 answered ${tps('eddi')} turns per second on a 16 vCPU machine with an instant, simulated model, at ${ms('eddi')} ms of CPU each. Raw data and limits.`,
-	ogAlt: `EDDI performance benchmark: ${tps('eddi')} conversation turns per second on one 16 vCPU machine, ${ms('eddi')} ms of CPU per turn. EDDI 6.7.1 with a simulated language model, measured in December 2026.`,
+	ogAlt: `EDDI performance benchmark: ${tps('eddi')} conversation turns per second on one 16 vCPU machine, ${ms('eddi')} ms of CPU per turn. In the same test, Rasa used ${ms('rasa')} ms without a language model, n8n ${ms('n8n2')} ms and Dify ${ms('dify')} ms. Simulated model, one run each, December 2026, tested by the EDDI team.`,
 	badge: 'EDDI 6.7.1',
 	publishedLabel: 'Published',
 	updatedLabel: 'Updated',
@@ -45,7 +45,9 @@ export const en = {
 
 	loadTitle: 'How many conversation turns can EDDI handle per second?',
 	loadIntro: `EDDI 6.7.1 reached its peak of ${tps('eddi')} turns per second with 100 simulated users. With ${last.users} users it still answered ${lastTps} turns per second, and no turn failed. These users never pause between messages, so each one creates far more load than a person would.`,
-	loadCaption: 'Conversation turns answered per second by number of simulated users. EDDI 6.7.1 on one machine with 16 vCPU and 32 GB, one run.',
+	loadWhyLow: `<strong>Why is the first bar shorter?</strong> Ten users do not ask for more. Each one waits for a reply before sending the next message, so the machine was only ${EDDI_LEVELS[0].machinePercent}% busy. That bar shows the demand, not EDDI's limit.`,
+	loadBusy: 'busy',
+	loadCaption: 'Conversation turns answered per second by number of simulated users, and how busy the machine was. EDDI 6.7.1 on one machine with 16 vCPU and 32 GB, one run.',
 	loadUsers: 'users',
 	loadHeaders: { users: 'Simulated users', turns: 'Turns per second', cpu: 'CPU per turn', machine: 'Machine in use', p50: 'Typical (median) reply', p95: '95% of replies within', max: 'Slowest reply' },
 	loadPoints: [
