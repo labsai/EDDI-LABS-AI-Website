@@ -18,6 +18,7 @@ All notable changes to the EDDI website will be documented in this file.
 - `/{locale}/benchmarks/` for all 10 other languages: copy in `src/i18n/benchmark/{locale}.ts`, shared figures and number formats in `format.ts`, page in `EddiBenchmarkPage.astro`. Western digits and the Gregorian calendar everywhere. The English test messages stay in English, because they are what was sent. Each translation was checked against the English string by string (keys, figures, links, tags) and then reviewed by a second, independent pass.
 - The unsupported "millions" and "sub-second" claims are removed from the other 10 locales too.
 - `/benchmarks/research/` and the link preview image stay English.
+- Final review by five independent reviewers (evidence, code, three language groups). Corrected: how to recognise a failed cloud run, when audit records are signed, the claim about overload (tested up to 800 users), the note on tuning, unmeasured wording about the next release. Old section links such as `/benchmarks/#cascade` go to the research page.
 
 **Next steps:** check competitor licences and comparative-advertising rules; align `RESULTS.md` in `labsai/eddi-benchmarks` with this page, then update `COMMIT` in `src/data/eddi-benchmark.ts`. Seen on the way and not changed: "true OS-level parallelism" in two comparison tables (all locales), and comparison tables that are still English in zh, hi and th.
 

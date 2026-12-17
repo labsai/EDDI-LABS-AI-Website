@@ -41,8 +41,6 @@ export interface PlatformResult {
 	turnsPerSecond: number;
 	/** Share of all 16 vCPUs in use at the peak level. */
 	machinePercent: number;
-	/** Virtual users at the level with the most turns per second. */
-	peakUsers: number;
 	levels: number[];
 	/** Turns answered over the whole run; none failed the checks. */
 	turns: number;
@@ -85,12 +83,12 @@ export const TURN_TIMES = [8.0, 7.2, 14.6, 8.0, 7.9];
 
 /** Ordered by CPU per turn, lowest first. */
 export const RESULTS: PlatformResult[] = [
-	{ id: 'eddi', name: 'EDDI', version: '6.7.1', label: 'eddi-1', cpuMs: 10.4, cpuRange: [10.4, 11.7], turnsPerSecond: 1474.7, machinePercent: 96, peakUsers: 100, levels: [10, 50, 100, 200, 400, 800], turns: 602155 },
-	{ id: 'rasa', name: 'Rasa Open Source', version: '3.6.21', label: 'rasa-8w', cpuMs: 35.2, cpuRange: [35.1, 35.6], turnsPerSecond: 299.5, machinePercent: 66, peakUsers: 50, levels: [10, 25, 50, 100, 200], turns: 111850 },
-	{ id: 'n8n2', name: 'n8n', version: '3.6.4', label: 'n8n-1', cpuMs: 56.2, cpuRange: [55.7, 65.2], turnsPerSecond: 88.3, machinePercent: 31, peakUsers: 10, levels: [5, 10, 20, 40, 80], turns: 32550 }, // check-stats-ignore: measured values
-	{ id: 'n8n6', name: 'n8n', version: '3.6.4', label: 'n8n-6w', cpuMs: 90.6, cpuRange: [87.1, 124.5], turnsPerSecond: 110.4, machinePercent: 63, peakUsers: 20, levels: [10, 20, 40, 80, 160], turns: 38095 },
-	{ id: 'dify', name: 'Dify', version: '1.21.0', label: 'dify-1', cpuMs: 132.9, cpuRange: [114.6, 143.8], turnsPerSecond: 117.8, machinePercent: 98, peakUsers: 50, levels: [10, 25, 50, 100, 200], turns: 39695 },
-	{ id: 'openclaw', name: 'OpenClaw', version: '2026.12.12', label: 'openclaw-8gw', cpuMs: 378.2, cpuRange: [371.6, 396.5], turnsPerSecond: 34.0, machinePercent: 81, peakUsers: 64, levels: [8, 16, 32, 64, 128], turns: 11840 },
+	{ id: 'eddi', name: 'EDDI', version: '6.7.1', label: 'eddi-1', cpuMs: 10.4, cpuRange: [10.4, 11.7], turnsPerSecond: 1474.7, machinePercent: 96, levels: [10, 50, 100, 200, 400, 800], turns: 602155 },
+	{ id: 'rasa', name: 'Rasa Open Source', version: '3.6.21', label: 'rasa-8w', cpuMs: 35.2, cpuRange: [35.1, 35.6], turnsPerSecond: 299.5, machinePercent: 66, levels: [10, 25, 50, 100, 200], turns: 111850 },
+	{ id: 'n8n2', name: 'n8n', version: '3.6.4', label: 'n8n-1', cpuMs: 56.2, cpuRange: [55.7, 65.2], turnsPerSecond: 88.3, machinePercent: 31, levels: [5, 10, 20, 40, 80], turns: 32550 }, // check-stats-ignore: measured values
+	{ id: 'n8n6', name: 'n8n', version: '3.6.4', label: 'n8n-6w', cpuMs: 90.6, cpuRange: [87.1, 124.5], turnsPerSecond: 110.4, machinePercent: 63, levels: [10, 20, 40, 80, 160], turns: 38095 },
+	{ id: 'dify', name: 'Dify', version: '1.21.0', label: 'dify-1', cpuMs: 132.9, cpuRange: [114.6, 143.8], turnsPerSecond: 117.8, machinePercent: 98, levels: [10, 25, 50, 100, 200], turns: 39695 },
+	{ id: 'openclaw', name: 'OpenClaw', version: '2026.12.12', label: 'openclaw-8gw', cpuMs: 378.2, cpuRange: [371.6, 396.5], turnsPerSecond: 34.0, machinePercent: 81, levels: [8, 16, 32, 64, 128], turns: 11840 },
 ];
 
 export const RESULT = Object.fromEntries(RESULTS.map((r) => [r.id, r])) as Record<SetupId, PlatformResult>;

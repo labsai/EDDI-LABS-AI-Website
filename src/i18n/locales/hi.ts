@@ -1027,7 +1027,7 @@ const hi: TranslationSchema = {
 			rfpDesc: 'AI एजेंट ऑर्केस्ट्रेशन प्लेटफ़ॉर्म का मूल्यांकन करते समय, ये वे प्रश्न हैं जो प्रोडक्शन-ग्रेड इंफ्रास्ट्रक्चर को नाज़ुक प्रोटोटाइप से अलग करते हैं:',
 			rfpItems: [
 				{ category: 'Architecture', question: 'Does the platform execute user-supplied code at runtime?', eddiAnswer: 'No. EDDI uses declarative JSON configuration only.' },
-				{ category: 'Performance', question: 'How does the platform handle thousands of concurrent agent conversations?', eddiAnswer: 'Java 25 virtual threads provide true OS-level parallelism.' },
+				{ category: 'Performance', question: 'How does the platform handle thousands of concurrent agent conversations?', eddiAnswer: 'Java 25 virtual threads let many conversations wait for models and tools at the same time, without an operating system thread for each.' },
 				{ category: 'Integration', question: 'Can agents consume external tools through open standards?', eddiAnswer: '108 MCP tools, A2A protocol, OpenAPI 3.1, OAuth 2.0/OIDC, plus an OpenAI-compatible API for any OpenAI client.' },
 				{ category: 'Data Privacy', question: 'How are data subject rights implemented?', eddiAnswer: 'Unified REST API cascades across all 5 data stores. 15+ frameworks.' },
 				{ category: 'Security', question: 'What is the platform\'s architectural security posture?', eddiAnswer: 'No dynamic code execution. OIDC/Keycloak, AES-256-GCM vault, HMAC-SHA256 audit trails.' },

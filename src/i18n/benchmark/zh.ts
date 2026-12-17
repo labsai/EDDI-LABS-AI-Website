@@ -9,7 +9,7 @@ export const zh: BenchmarkCopy = {
 	title: 'EDDI性能基准测试',
 	metaTitle: `EDDI性能基准测试：每秒${f.tps('eddi')}个回合`,
 	description: `EDDI 6.7.1在16 vCPU机器上每秒应答${f.tps('eddi')}个回合，每回合使用${f.ms('eddi')} ms CPU。语言模型为模拟，即时应答。附原始数据与局限。`,
-	ogAlt: `EDDI性能基准测试：在一台16 vCPU机器上每秒${f.tps('eddi')}个对话回合，每回合${f.ms('eddi')} ms CPU时间。在同一测试中，Rasa使用${f.ms('rasa')} ms（不含语言模型），n8n使用${f.ms('n8n2')} ms，Dify使用${f.ms('dify')} ms。模型为模拟，每种配置运行一次，2026年12月，由EDDI团队测试。`,
+	ogAlt: `EDDI性能基准测试：在一台16 vCPU机器上每秒${f.tps('eddi')}个对话回合，每回合${f.ms('eddi')} ms CPU时间。在同一测试中，Rasa使用${f.ms('rasa')} ms（未使用语言模型），n8n使用${f.ms('n8n2')} ms，Dify使用${f.ms('dify')} ms。模型为模拟，每种配置运行一次，2026年12月，由EDDI团队测试。`,
 	badge: 'EDDI 6.7.1',
 	publishedLabel: '发布于',
 	updatedLabel: '更新于',
@@ -42,7 +42,7 @@ export const zh: BenchmarkCopy = {
 	loadPoints: [
 		'<strong>瓶颈是处理器。</strong>从50个用户开始，EDDI及其数据库使机器的使用率一直超过90%。',
 		'<strong>每回合的成本保持平稳。</strong>在每个负载级别下，每回合的CPU时间都在10.4到11.7 ms之间，其中包含数据库。',
-		'<strong>负载过高带来的是等待，而不是错误。</strong>超过100个用户后，吞吐量大致不变，回复时间变长。',
+		'<strong>在800个用户以内，负载过高带来的是等待，而不是错误。</strong>超过100个用户后，吞吐量大致不变，回复时间变长。',
 	],
 	cpuTitle: '机器真的处于繁忙状态吗？',
 	cpuText: '是的。这里显示的是运行期间整台机器的CPU使用率，按5秒取平均值。从100个用户到测试结束，它一直接近满载，因此这些结果反映的是这台机器的极限。开始时的短暂峰值很可能是Java在预热，但我们没有对此进行调查。',
@@ -52,7 +52,7 @@ export const zh: BenchmarkCopy = {
 	replyText: '在不超过100个用户时，95%的回复在0.1秒内到达。超过这个数量后，机器满载，消息开始排队。在800个用户时，仍有一半的回复在0.28秒内到达，但每20条回复中有1条需要约1.7秒或更长时间，最慢的一条回复用了6.1秒。',
 	replyLegend: { p50: '半数回复耗时不超过', p95: '95%的回复耗时不超过', max: '最慢的回复' },
 	replyCaption: '不同模拟用户数下的回复时间。刻度上每一格是前一格的10倍。模拟模型几乎不增加时间；真实模型会增加数秒。',
-	replyCaveat: `<strong>需要注意的重要一点：</strong>接受测试的EDDI版本会先发送回复，紧接着才保存该回合。${ext(STORE_FIX_PR, '一项已合并的更改')}预计随下一个版本发布，它会等到回合保存完毕后再回复，因此回复时间会略微变长。保存所需的工作已经计入这里的CPU数字。也没有出现大量积压：负载停止后的数秒内，CPU使用率就从96%降到了不到5%。`,
+	replyCaveat: `<strong>需要注意的重要一点：</strong>接受测试的EDDI版本会先发送回复，紧接着才保存该回合。${ext(STORE_FIX_PR, '一项已合并的更改')}预计随下一个版本发布，它会等到回合保存完毕后再回复，因此回复时间会变长。我们没有测量会变长多少。保存所需的工作已经计入这里的CPU数字。也没有出现大量积压：负载停止后的数秒内，CPU使用率就从96%降到了不到5%。`,
 	turnsTitle: '一次工具调用的成本是多少？较长的对话会让EDDI变慢吗？',
 	turnsText: `第3个回合的耗时约为其他回合的两倍：${f.toolTurn} ms，而其他回合约为8 ms。它需要两次模型调用和一次订单查询。第5个回合与第1个回合一样快，尽管此时EDDI发送给模型的消息已是10条，而不是2条。超过5个回合的对话没有测试。`,
 	turnsCaption: '10个模拟用户时，每个回合的典型（中位数）回复时间。',
@@ -64,7 +64,7 @@ export const zh: BenchmarkCopy = {
 	resultsTitle: 'EDDI与Rasa、n8n、Dify和OpenClaw相比如何？',
 	resultsIntro: `我们在另外四个平台上运行了同样的对话，每个平台都使用同一类型的机器。EDDI每回合使用${f.ms('eddi')} ms CPU时间。其他平台使用${f.ms('rasa')}到${f.ms('openclaw')} ms。`,
 	chartCaption: '每个对话回合的CPU时间（毫秒），越低越好。统计的是整台机器，包含数据库，取每种配置应答回合数最多时的负载。每种配置运行一次。',
-	tableHeaders: { platform: '平台', setup: '配置', cpu: '每回合CPU时间', range: '所有负载级别下', turns: '每秒最多回合数', machine: '机器使用率', raw: '原始数据' },
+	tableHeaders: { platform: '平台', setup: '配置', cpu: '每回合CPU时间', range: '各负载级别下的范围', turns: '每秒最多回合数', machine: '机器使用率', raw: '原始数据' },
 	rawLabel: '文件',
 	resultsNote: `各平台总共给出了${f.totalTurns}个回答，每一个都通过了上文所述的检查。Rasa Open Source没有语言模型，因此它每回合完成的工作比其他平台少。`,
 	rangeNote: '图表采用每种配置应答回合数最多时的负载级别。表格还列出了所有负载级别下的范围。EDDI的最高值低于其他每种配置的最低值。Dify与使用6个worker的n8n范围有重叠，因此两者的先后顺序取决于负载。',
@@ -101,8 +101,8 @@ export const zh: BenchmarkCopy = {
 		'<strong>模型是模拟的。</strong>一个小型服务器用固定文本即时应答。EDDI在每个对话中进行了6次模型调用和1次工具调用。',
 		'<strong>负载采用闭环方式。</strong>每个模拟用户在收到回答后立即发送下一条消息。每个负载级别先用15秒逐步加压，然后运行60秒。',
 		'<strong>硬件。</strong>EDDI及其数据库使用一台16 vCPU、32 GB的Google Cloud机器（n2-custom-16-32768，europe-west3-a）。模拟模型和负载生成器各有自己的机器。',
-		`<strong>配置。</strong>使用该版本自带的Docker Compose文件和MongoDB 7.0。${ext(repoFile('platforms/eddi/install.sh'), '安装脚本')}只设置版本、密码和网络地址，并关闭新版本检查。测试代理关闭了EDDI的内置工具，订单查询是它唯一的工具。`,
-		'<strong>审计记录已开启，但没有签名。</strong>EDDI默认记录每个回合。只有设置了密钥库（vault）密钥时，它才会对这些记录签名，而本次测试没有设置。我们也没有检查EDDI在负载下是否丢失了审计记录。',
+		`<strong>配置。</strong>使用该版本自带的Docker Compose文件和MongoDB 7.0。${ext(repoFile('platforms/eddi/install.sh'), '安装脚本')}设置版本、密码和网络地址，并关闭新版本检查。测试代理关闭了EDDI的内置工具，订单查询是它唯一的工具。`,
+		'<strong>审计记录已开启，但没有签名。</strong>EDDI默认记录每个回合。只有设置了密钥库（vault）密钥或审计密钥时，它才会对这些记录签名，而本次测试两者都没有设置。我们也没有检查EDDI在负载下是否丢失了审计记录。',
 		'<strong>Java。</strong>EDDI的镜像运行Java 25，使用G1垃圾回收器，并允许Java使用最多75%的机器内存。垃圾回收和内存使用情况没有记录。',
 		`<strong>更改了一项系统设置。</strong>基准测试在每台机器上都提高了Linux的网络限制和打开文件数限制，以便容纳数千个连接。所有平台的设置相同。${ext(repoFile('cloud/gcp/startup.sh'), '查看脚本')}。`,
 		`<strong>每回合CPU时间的计算方法。</strong>用一个负载级别期间全部16个vCPU的平均CPU使用量，除以每秒应答的回合数。${ext(repoFile('tools/report.py'), '脚本是公开的')}。`,
@@ -114,7 +114,7 @@ export const zh: BenchmarkCopy = {
 		rasa: { config: '8个worker，这是Rasa的规模规划指南中提到的最大数量，配有MongoDB跟踪器存储、Redis锁存储和Rasa的动作服务器。意图由Rasa自己训练的分类器识别。', untried: '超过8个worker，以及带语言模型的Rasa商业版。', dir: 'platforms/rasa' },
 		n8n: { config: 'n8n自己的基准测试配置，采用队列模式和2个worker，然后以6个worker重复同样的测试。工作流由一个webhook、一个带Postgres聊天记忆的AI Agent节点和一个HTTP Request工具组成。', untried: '独立的webhook进程，以及关闭对每次执行的保存。', dir: 'platforms/n8n' },
 		dify: { config: 'Docker Compose，使用16个API worker，而不是默认的1个，每个worker有100个连接。一个使用函数调用和自定义API工具的Agent应用。', untried: 'Chatflow应用，以及更多机器。', dir: 'platforms/dify' },
-		openclaw: { config: '8个网关，每个都有自己的状态，因为OpenClaw通过增加网关来扩展。由内置的网页抓取工具调用订单查询。', untried: '通过MCP连接的工具。OpenClaw是个人代理，因此同时服务大量用户并不是它的主要用途。', dir: 'platforms/openclaw' },
+		openclaw: { config: '8个网关，每个都有自己的状态，因为OpenClaw通过增加网关来扩展。由内置的网页抓取工具调用订单查询。OpenClaw发送给模型的请求比其他平台长得多：9到11 KB，而其他平台不到2 KB，其中大部分是它自己的指令。', untried: '通过MCP连接的工具。OpenClaw是个人代理，因此同时服务大量用户并不是它的主要用途。', dir: 'platforms/openclaw' },
 	},
 	platformLabels: { config: '配置', untried: '未尝试', files: '配置文件' },
 
@@ -123,12 +123,12 @@ export const zh: BenchmarkCopy = {
 	favours: [
 		'模型即时应答，使得结果完全由平台开销决定。使用真实模型时，用户大部分时间是在等待模型，这些差异更难察觉。',
 		'我们对EDDI的了解超过其他平台，可能遗漏了对它们有帮助的设置。',
-		'EDDI没有需要运行的访问控制。Dify和OpenClaw有。',
+		'EDDI无需执行访问控制，而Dify和OpenClaw需要。',
 		'EDDI以纯文本形式将之前的回合发送给模型，不包含原始的工具调用，因此它后续的模型请求略小。',
 	],
 	againstTitle: '对EDDI不利',
 	against: [
-		'EDDI以默认设置运行，而其他平台针对这台机器进行了扩展。',
+		'EDDI没有经过调优，而其他平台使用了扩展设置。这一点影响可能不大，因为EDDI的默认设置已经能用满整台机器。',
 		'EDDI在每个对话中需要两个额外的请求，用于开始和结束对话。它们的CPU时间计入EDDI的结果。',
 		'Rasa没有进行模型调用，这降低了它的每回合CPU时间。',
 	],
@@ -141,7 +141,7 @@ export const zh: BenchmarkCopy = {
 		'<strong>多台EDDI服务器。</strong>这里只有一台机器。没有测试集群和独立的数据库。',
 		'<strong>是否每个回合都已保存。</strong>测试会检查每一条回复，但不会在事后检查数据库。',
 		'<strong>使用慢速模型时的表现。</strong>真实模型会使同时保持打开的对话多得多。在这种情况下，EDDI的内存使用量没有测量。',
-		'<strong>其他平台的最高性能。</strong>可能存在比我们更好的配置。',
+		'<strong>其他平台的最高性能。</strong>可能存在比我们所用配置更好的配置。',
 		'<strong>负载生成器自身的负载。</strong>我们没有记录它的CPU使用率。模拟模型不是瓶颈：它平均每次调用约需0.15 ms，同时处理的调用从未超过15个。',
 	],
 
@@ -206,7 +206,7 @@ export const zh: BenchmarkCopy = {
 	cloudNeedsTitle: '您需要：',
 	cloudIntro: '这会创建3台机器，共36 vCPU，因此请先检查您的N2和E2机器配额。对EDDI而言，负载测试本身约需8分钟。在您用最后一条命令删除这些机器之前，它们会持续产生费用。',
 	cloudNote: '请将<code>my-project</code>替换为您的项目，将<code>YOUR_ID</code>替换为配置过程输出的<code>AGENT_ID</code>。EDDI在这里运行时没有访问控制，因此请使用其他人无法访问的网络。',
-	cloudExpected: `运行成功时会输出<code>results in results/my-eddi-run</code>；如果缺少这一行，则说明负载测试失败。随后，报告会显示每个负载级别的每秒回合数和每回合CPU时间。请将它们与${ext(repoFile('results/eddi-1/eddi-1.md'), '我们的EDDI运行结果')}进行比较。由于每种配置只运行了一次，我们还无法给出可靠的范围。`,
+	cloudExpected: `运行结束时会输出<code>results in results/my-eddi-run</code>。随后请在报告中确认没有失败的回合。报告还会显示每个负载级别的每秒回合数和每回合CPU时间。请将它们与${ext(repoFile('results/eddi-1/eddi-1.md'), '我们的EDDI运行结果')}进行比较。由于每种配置只运行了一次，我们还无法给出可靠的范围。`,
 	othersTitle: '其他平台',
 	othersIntro: `步骤相同，只是使用不同的配置脚本。${ext(repoFile('README.md') + '#running-it', 'README')}列出了每个平台的要求。`,
 	othersHeaders: { platform: '平台', script: '配置脚本', levels: '每个级别的模拟用户数' },
@@ -220,7 +220,7 @@ export const zh: BenchmarkCopy = {
 	different: `请${ext(`${REPO}/issues`, '提交issue')}并附上您的结果文件夹，或发送包含更好配置的pull request。如果您参与开发其中某个平台，我们尤其希望听到您的意见。我们会公开答复。`,
 
 	logTitle: '更新日志',
-	log: [{ date: '2026年12月17日', text: '发布了EDDI 6.7.1的结果。原先位于本页的研究内容已移至单独的页面，测量计划原样保留在此。' }],
+	log: [{ date: '2026年12月17日', text: '发布了EDDI 6.7.1的结果。原先位于本页的研究内容已移至单独的页面，测量计划保留在此。' }],
 
 	faqTitle: '常见问题',
 	faq: [
@@ -238,7 +238,7 @@ export const zh: BenchmarkCopy = {
 		},
 		{
 			question: 'EDDI与Rasa、n8n和Dify相比如何？',
-			answer: `在同一测试中，EDDI每回合使用${f.ms('eddi')} ms CPU时间，Rasa使用${f.ms('rasa')} ms（不含语言模型），n8n使用${f.ms('n8n2')}到${f.ms('n8n6')} ms，Dify使用${f.ms('dify')} ms。每种配置运行一次，测试于2026年12月由EDDI的开发者进行。`,
+			answer: `在同一测试中，EDDI每回合使用${f.ms('eddi')} ms CPU时间，Rasa使用${f.ms('rasa')} ms（未使用语言模型），n8n使用${f.ms('n8n2')}到${f.ms('n8n6')} ms，Dify使用${f.ms('dify')} ms。每种配置运行一次，测试于2026年12月由EDDI的开发者进行。`,
 		},
 		{
 			question: 'EDDI回复我的用户会比Dify或n8n更快吗？',

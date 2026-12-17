@@ -42,7 +42,7 @@ export const fr: BenchmarkCopy = {
 	loadPoints: [
 		'<strong>Le processeur est la limite.</strong> À partir de 50 utilisateurs, EDDI et sa base de données ont occupé la machine à plus de 90 %.',
 		'<strong>Le coût par tour reste stable.</strong> Il se situait entre 10,4 et 11,7 ms de CPU à chaque palier de charge, base de données comprise.',
-		"<strong>Trop de charge entraîne de l'attente, pas des erreurs.</strong> Au-delà de 100 utilisateurs, le débit reste à peu près le même et les réponses prennent plus de temps.",
+		"<strong>Jusqu'à 800 utilisateurs, l'excès de charge a entraîné de l'attente, pas des erreurs.</strong> Au-delà de 100 utilisateurs, le débit reste à peu près le même et les réponses prennent plus de temps.",
 	],
 	cpuTitle: 'La machine était-elle vraiment occupée ?',
 	cpuText: "Oui. Voici l'utilisation du CPU de toute la machine pendant l'exécution, en moyennes de cinq secondes. À partir de 100 utilisateurs et jusqu'à la fin, elle est restée proche du maximum, les résultats montrent donc la limite de cette machine. Le bref pic au début vient probablement du préchauffage de Java, mais nous ne l'avons pas étudié.",
@@ -52,7 +52,7 @@ export const fr: BenchmarkCopy = {
 	replyText: "Jusqu'à 100 utilisateurs, 95 % des réponses sont arrivées en moins de 0,1 seconde. Au-delà, la machine est saturée et les messages sont mis en file d'attente. Avec 800 utilisateurs, la moitié des réponses arrivait encore en moins de 0,28 seconde, mais une sur 20 prenait environ 1,7 seconde ou plus, et la réponse la plus lente a pris 6,1 secondes.",
 	replyLegend: { p50: 'La moitié des réponses en moins de', p95: '95 % des réponses en moins de', max: 'Réponse la plus lente' },
 	replyCaption: "Temps de réponse selon le nombre d'utilisateurs simulés. Chaque graduation de l'échelle vaut dix fois la précédente. Le modèle simulé n'ajoute presque pas de temps ; un vrai modèle ajoute plusieurs secondes.",
-	replyCaveat: `<strong>Une réserve importante :</strong> la version testée d'EDDI envoie d'abord sa réponse et enregistre le tour juste après. ${ext(STORE_FIX_PR, 'Une modification déjà fusionnée')}, prévue pour la prochaine version, attend que le tour soit enregistré ; les réponses prendront donc un peu plus de temps. Le travail d'enregistrement est déjà compris dans les chiffres de CPU présentés ici. Aucun arriéré important ne s'est accumulé non plus : l'utilisation du CPU est passée de 96 % à moins de 5 % dans les secondes qui ont suivi l'arrêt de la charge.`,
+	replyCaveat: `<strong>Une réserve importante :</strong> la version testée d'EDDI envoie d'abord sa réponse et enregistre le tour juste après. ${ext(STORE_FIX_PR, 'Une modification déjà fusionnée')}, prévue pour la prochaine version, attend que le tour soit enregistré ; les réponses prendront donc plus de temps. Nous n'avons pas mesuré combien. Le travail d'enregistrement est déjà compris dans les chiffres de CPU présentés ici. Aucun arriéré important ne s'est accumulé non plus : l'utilisation du CPU est passée de 96 % à moins de 5 % dans les secondes qui ont suivi l'arrêt de la charge.`,
 	turnsTitle: "Que coûte un appel d'outil, et les conversations plus longues ralentissent-elles EDDI ?",
 	turnsText: `Le tour 3 a pris environ deux fois plus de temps que les autres : ${f.toolTurn} ms au lieu d'environ 8 ms. Il nécessite deux appels au modèle et la recherche de commande. Le tour 5 était aussi rapide que le tour 1, alors qu'EDDI envoyait à ce stade dix messages au modèle au lieu de deux. Les conversations de plus de cinq tours n'ont pas été testées.`,
 	turnsCaption: 'Temps de réponse typique (médiane) pour chaque tour avec 10 utilisateurs simulés.',
@@ -93,18 +93,18 @@ export const fr: BenchmarkCopy = {
 	rigTitle: 'Le dispositif de test',
 	rig: [
 		{ name: 'Générateur de charge', text: 'Joue le rôle des clients', spec: '16 vCPU' },
-		{ name: 'EDDI et MongoDB', text: 'La machine que nous mesurons', spec: '16 vCPU, 32 GB' },
+		{ name: 'EDDI et MongoDB', text: 'La machine que nous mesurons', spec: '16 vCPU, 32 Go' },
 		{ name: 'Services simulés', text: 'Modèle de langage et recherche de commande', spec: '4 vCPU' },
 	],
 	testPoints: [
 		"<strong>Les vérifications prouvent que le travail a été fait.</strong> Une conversation échoue au tour 3 si son historique est perdu ou si l'appel d'outil est omis.",
 		"<strong>Le modèle est simulé.</strong> Un petit serveur répond instantanément avec un texte fixe. EDDI a fait six appels au modèle et un appel d'outil par conversation.",
 		'<strong>La charge est en boucle fermée.</strong> Chaque utilisateur simulé envoie le message suivant dès que la réponse arrive. Chaque palier de charge a duré 60 secondes, après une montée en charge de 15 secondes.',
-		'<strong>Le matériel.</strong> Une machine Google Cloud avec 16 vCPU et 32 GB (n2-custom-16-32768, europe-west3-a) pour EDDI et sa base de données. Le modèle simulé et le générateur de charge avaient leurs propres machines.',
-		`<strong>La configuration.</strong> Le fichier Docker Compose fourni avec la version, avec MongoDB 7.0. ${ext(repoFile('platforms/eddi/install.sh'), "Le script d'installation")} ne définit que la version, les mots de passe et l'adresse réseau, et désactive la recherche de nouvelles versions. Pour l'agent de test, les outils intégrés d'EDDI sont désactivés et la recherche de commande est le seul outil.`,
-		"<strong>Les enregistrements d'audit étaient activés, mais pas signés.</strong> EDDI enregistre chaque tour par défaut. Il ne signe ces enregistrements que si une clé de vault est définie, et ce test n'en avait pas. Nous n'avons pas non plus vérifié si EDDI avait perdu des enregistrements d'audit sous charge.",
+		'<strong>Le matériel.</strong> Une machine Google Cloud avec 16 vCPU et 32 Go (n2-custom-16-32768, europe-west3-a) pour EDDI et sa base de données. Le modèle simulé et le générateur de charge avaient leurs propres machines.',
+		`<strong>La configuration.</strong> Le fichier Docker Compose fourni avec la version, avec MongoDB 7.0. ${ext(repoFile('platforms/eddi/install.sh'), "Le script d'installation")} définit la version, les mots de passe et l'adresse réseau, et désactive la recherche de nouvelles versions. Pour l'agent de test, les outils intégrés d'EDDI sont désactivés et la recherche de commande est le seul outil.`,
+		"<strong>Les enregistrements d'audit étaient activés, mais pas signés.</strong> EDDI enregistre chaque tour par défaut. Il ne signe ces enregistrements que si une clé de vault ou une clé d'audit est définie, et ce test n'avait ni l'une ni l'autre. Nous n'avons pas non plus vérifié si EDDI avait perdu des enregistrements d'audit sous charge.",
 		"<strong>Java.</strong> L'image d'EDDI utilise Java 25 avec le ramasse-miettes G1 et autorise Java à utiliser jusqu'à 75 % de la mémoire de la machine. L'activité du ramasse-miettes et l'utilisation de la mémoire n'ont pas été relevées.",
-		`<strong>Un réglage système a été modifié.</strong> Le benchmark relève les limites Linux de réseau et de fichiers ouverts sur chaque machine, pour permettre des milliers de connexions. Toutes les plateformes ont eu les mêmes réglages. ${ext(repoFile('cloud/gcp/startup.sh'), 'Voir le script')}.`,
+		`<strong>Un réglage système a été modifié.</strong> Le benchmark augmente les limites Linux de réseau et de fichiers ouverts sur chaque machine, pour permettre des milliers de connexions. Toutes les plateformes ont eu les mêmes réglages. ${ext(repoFile('cloud/gcp/startup.sh'), 'Voir le script')}.`,
 		`<strong>Comment le CPU par tour est calculé.</strong> Utilisation moyenne du CPU sur l'ensemble des 16 vCPU pendant un palier de charge, divisée par le nombre de tours traités par seconde. ${ext(repoFile('tools/report.py'), 'Le script est public')}.`,
 	],
 
@@ -114,7 +114,7 @@ export const fr: BenchmarkCopy = {
 		rasa: { config: "8 workers, le maximum cité dans les recommandations de dimensionnement de Rasa, avec un tracker store MongoDB, un lock store Redis et le serveur d'actions de Rasa. Les intentions viennent du classifieur entraîné propre à Rasa.", untried: 'Plus de 8 workers, et la version commerciale de Rasa avec un modèle de langage.', dir: 'platforms/rasa' },
 		n8n: { config: "La configuration de benchmark propre à n8n, en mode file d'attente avec 2 workers, puis la même avec 6. Le workflow se compose d'un webhook, d'un nœud AI Agent avec mémoire de chat Postgres et d'un outil HTTP Request.", untried: "Des processus webhook séparés, et la désactivation de l'enregistrement de chaque exécution.", dir: 'platforms/n8n' },
 		dify: { config: 'Docker Compose avec 16 workers API au lieu de 1 par défaut, et 100 connexions par worker. Une application Agent avec function calling et un outil API personnalisé.', untried: 'Les applications Chatflow, et davantage de machines.', dir: 'platforms/dify' },
-		openclaw: { config: "8 passerelles, chacune avec son propre état, car OpenClaw monte en charge par ajout de passerelles. L'outil intégré de récupération web appelle la recherche de commande.", untried: "Les outils connectés via MCP. OpenClaw est un agent personnel, servir de nombreux utilisateurs à la fois n'est donc pas son but principal.", dir: 'platforms/openclaw' },
+		openclaw: { config: "8 passerelles, chacune avec son propre état, car OpenClaw monte en charge par ajout de passerelles. L'outil intégré de récupération web appelle la recherche de commande. OpenClaw envoie au modèle des requêtes bien plus longues que les autres : 9 à 11 Ko au lieu de moins de 2 Ko, en grande partie ses propres instructions.", untried: "Les outils connectés via MCP. OpenClaw est un agent personnel, servir de nombreux utilisateurs à la fois n'est donc pas son but principal.", dir: 'platforms/openclaw' },
 	},
 	platformLabels: { config: 'Configuration', untried: 'Non testé', files: 'Fichiers de configuration' },
 
@@ -128,7 +128,7 @@ export const fr: BenchmarkCopy = {
 	],
 	againstTitle: 'Ce qui désavantage EDDI',
 	against: [
-		'EDDI fonctionnait avec ses réglages par défaut, tandis que les autres étaient dimensionnées pour la machine.',
+		"EDDI n'a pas été optimisé, tandis que les autres ont reçu des réglages de montée en charge. Cela compte peut-être peu, car EDDI utilise déjà toute la machine avec ses réglages par défaut.",
 		'EDDI a besoin de deux requêtes supplémentaires par conversation, pour la démarrer et la terminer. Leur CPU est compté dans son résultat.',
 		"Rasa n'a fait aucun appel à un modèle, ce qui réduit son CPU par tour.",
 	],
@@ -206,7 +206,7 @@ export const fr: BenchmarkCopy = {
 	cloudNeedsTitle: "Ce qu'il vous faut :",
 	cloudIntro: "Ceci crée trois machines avec 36 vCPU au total, vérifiez donc d'abord votre quota pour les machines N2 et E2. La charge elle-même dure environ 8 minutes pour EDDI. Les machines coûtent de l'argent jusqu'à ce que vous les supprimiez avec la dernière commande.",
 	cloudNote: "Remplacez <code>my-project</code> par votre projet et <code>YOUR_ID</code> par l'<code>AGENT_ID</code> que l'installation affiche. EDDI fonctionne ici sans contrôle d'accès, utilisez donc un réseau que personne d'autre ne peut atteindre.",
-	cloudExpected: `Une exécution réussie affiche <code>results in results/my-eddi-run</code> ; si cette ligne manque, le test de charge a échoué. Le rapport montre ensuite les tours par seconde et le CPU par tour pour chaque palier de charge. Comparez-les avec ${ext(repoFile('results/eddi-1/eddi-1.md'), "notre exécution d'EDDI")}. Avec une seule exécution par configuration, nous ne pouvons pas encore vous donner d'intervalle fiable.`,
+	cloudExpected: `À la fin, l'exécution affiche <code>results in results/my-eddi-run</code>. Vérifiez alors dans le rapport qu'aucun tour n'a échoué. Le rapport montre aussi les tours par seconde et le CPU par tour pour chaque palier de charge. Comparez-les avec ${ext(repoFile('results/eddi-1/eddi-1.md'), "notre exécution d'EDDI")}. Avec une seule exécution par configuration, nous ne pouvons pas encore vous donner d'intervalle fiable.`,
 	othersTitle: 'Les autres plateformes',
 	othersIntro: `Les étapes sont les mêmes avec un script d'installation différent. ${ext(repoFile('README.md') + '#running-it', 'Le README')} indique ce dont chacune a besoin.`,
 	othersHeaders: { platform: 'Plateforme', script: "Script d'installation", levels: 'Utilisateurs simulés par palier' },
@@ -220,7 +220,7 @@ export const fr: BenchmarkCopy = {
 	different: `${ext(`${REPO}/issues`, 'Ouvrez une issue')} avec votre dossier de résultats, ou envoyez une pull request avec une meilleure configuration. Si vous travaillez sur l'une de ces plateformes, votre retour nous intéresse tout particulièrement. Nous répondrons publiquement.`,
 
 	logTitle: 'Journal des modifications',
-	log: [{ date: '17 décembre 2026', text: 'Publication des résultats pour EDDI 6.7.1. Les recherches qui se trouvaient sur cette page ont maintenant leur propre page, et le plan de mesure est resté ici, inchangé.' }],
+	log: [{ date: '17 décembre 2026', text: 'Publication des résultats pour EDDI 6.7.1. Les recherches qui se trouvaient sur cette page ont maintenant leur propre page, et le plan de mesure est resté ici.' }],
 
 	faqTitle: 'Questions fréquentes',
 	faq: [

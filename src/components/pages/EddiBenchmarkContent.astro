@@ -7,7 +7,7 @@
  * the answer, the disclosure and the raw data come first. EDDI's own results lead; the
  * other platforms are one section further down.
  */
-import { RESULTS, EDDI_LEVELS, CPU_TIMELINE, CPU_STEP_SECONDS, TURN_TIMES, COMMIT, REPO, PUBLISHED_ON, UPDATED_ON, MEASURED_ON, repoDir } from '../../data/eddi-benchmark';
+import { RESULT, RESULTS, EDDI_LEVELS, CPU_TIMELINE, CPU_STEP_SECONDS, TURN_TIMES, COMMIT, REPO, PUBLISHED_ON, UPDATED_ON, MEASURED_ON, repoDir } from '../../data/eddi-benchmark';
 import type { Locale } from '../../i18n';
 import type { BenchmarkCopy } from '../../i18n/benchmark/en';
 import { FORMAT_TAG } from '../../i18n/benchmark/format';
@@ -33,7 +33,7 @@ const cpuEnd = CPU_TIMELINE.length * CPU_STEP_SECONDS;
 const cpuLevels = EDDI_LEVELS.map((l, i) => ({ users: l.users, from: i * 75 }));
 const toc = [
 	['load', c.loadTitle], ['test', c.testTitle], ['results', c.resultsTitle], ['setups', c.platformsTitle],
-	['fairness', c.fairnessTitle], ['limits', c.limitsTitle], ['reproduce', c.reproduceTitle], ['faq', c.faqTitle], ['plan', c.planTitle],
+	['fairness', c.fairnessTitle], ['limits', c.limitsTitle], ['reproduce', c.reproduceTitle], ['faq', c.faqTitle], ['plan', c.planTitle], ['research', c.researchTitle],
 ];
 const one = new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const whole = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 });
@@ -89,11 +89,18 @@ const others = [
 	{ name: 'Dify', file: 'platforms/dify/install.sh', ids: ['dify'] },
 	{ name: 'OpenClaw', file: 'platforms/openclaw/setup.sh', ids: ['openclaw'] },
 ];
-const platformNames = { rasa: 'Rasa Open Source 3.6.21', n8n: 'n8n 3.6.4', dify: 'Dify 1.21.0', openclaw: 'OpenClaw 2026.12.12' } as const;
+const named = (r: { name: string; version: string }) => `${r.name} ${r.version}`;
+const platformNames = { rasa: named(RESULT.rasa), n8n: named(RESULT.n8n2), dify: named(RESULT.dify), openclaw: named(RESULT.openclaw) };
 const platformIds = Object.keys(platformNames) as (keyof typeof platformNames)[];
 ---
 
-<article class="pb" data-benchmark>
+{lang === 'en' && (
+	<script is:inline>
+		/* The research used to be on this page: send its old section links to the new address. */
+		if (/^#(cascade|governance|oversight|deliberation|memory)$/.test(location.hash)) location.replace('/benchmarks/research/' + location.hash);
+	</script>
+)}
+<article class="pb">
 	<header class="pb-head">
 		<h1>{c.title}</h1>
 		<p class="pb-meta">
@@ -192,7 +199,7 @@ const platformIds = Object.keys(platformNames) as (keyof typeof platformNames)[]
 		<p>{c.replyText}</p>
 		<figure class="pb-chart">
 			<p class="pb-legend"><span><i class="k50"></i>{c.replyLegend.p50}</span><span><i class="k95"></i>{c.replyLegend.p95}</span><span><i class="kmax"></i>{c.replyLegend.max}</span></p>
-			<ul class="pb-dots">
+			<ul class="pb-dots" aria-hidden="true">
 				{EDDI_LEVELS.map((l) => (
 					<li>
 						<span class="pb-name"><strong>{l.users}</strong> {c.loadUsers}</span>
@@ -303,7 +310,7 @@ const platformIds = Object.keys(platformNames) as (keyof typeof platformNames)[]
 				<dl>
 					<div><dt>{c.platformLabels.config}</dt><dd>{c.platforms[id].config}</dd></div>
 					<div><dt>{c.platformLabels.untried}</dt><dd>{c.platforms[id].untried}</dd></div>
-					<div><dt>{c.platformLabels.files}</dt><dd><a href={repoDir(c.platforms[id].dir)} target="_blank" rel="noopener">{c.platforms[id].dir}</a></dd></div>
+					<div><dt>{c.platformLabels.files}</dt><dd><a dir="ltr" href={repoDir(c.platforms[id].dir)} target="_blank" rel="noopener">{c.platforms[id].dir}</a></dd></div>
 				</dl>
 			</div>
 		))}
@@ -356,7 +363,7 @@ const platformIds = Object.keys(platformNames) as (keyof typeof platformNames)[]
 					{others.map((o) => (
 						<tr>
 							<th scope="row">{o.name}</th>
-							<td><a href={`${REPO}/blob/${COMMIT}/${o.file}`} target="_blank" rel="noopener">{o.file}</a></td>
+							<td><a dir="ltr" href={`${REPO}/blob/${COMMIT}/${o.file}`} target="_blank" rel="noopener">{o.file}</a></td>
 							<td>{RESULTS.filter((r) => o.ids.includes(r.id)).map((r) => <span class="pb-line">{o.ids.length > 1 ? `${c.setupNames[r.id]}: ` : ''}{r.levels.join(', ')}</span>)}</td>
 						</tr>
 					))}
@@ -432,7 +439,7 @@ const platformIds = Object.keys(platformNames) as (keyof typeof platformNames)[]
 	.pb-name { font-size: 0.9375rem; line-height: 1.3; }
 	.pb-name > span { display: block; font-size: 0.8125rem; color: var(--color-text-subtle); }
 	.pb-track { display: block; border-inline-start: 1px solid var(--color-text-subtle); }
-	.pb-bar { display: block; height: 1.25rem; min-width: 3px; border-start-end-radius: 4px; border-end-end-radius: 4px; background: var(--color-text-subtle); opacity: 0.55; }
+	.pb-bar { display: block; height: 1.25rem; min-width: 3px; border-start-end-radius: 4px; border-end-end-radius: 4px; background: var(--color-text-subtle); opacity: 0.75; }
 	.own .pb-bar { background: var(--color-accent-text); opacity: 1; }
 	.pb-value { font-weight: 600; color: var(--color-text); font-variant-numeric: tabular-nums; text-align: end; }
 	.pb figcaption { margin-top: 1rem; font-size: 0.875rem; color: var(--color-text-subtle); }
@@ -464,7 +471,7 @@ const platformIds = Object.keys(platformNames) as (keyof typeof platformNames)[]
 	.pb-scale .tick { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--color-text-subtle); opacity: 0.35; }
 	.pb-scale .span { position: absolute; top: calc(50% - 1px); height: 2px; background: var(--color-text-subtle); opacity: 0.6; }
 	.pb-scale i { position: absolute; top: 50%; width: 0.875rem; height: 0.875rem; border-radius: 50%; transform: translate(-50%, -50%); box-shadow: 0 0 0 2px var(--color-bg); }
-	.pb .pb-scale i.k95 { opacity: 1; }
+	.pb .pb-scale i.k95, .pb .pb-legend i.k95 { opacity: 1; }
 	.pb-dots .axis .pb-scale { height: 1.5rem; font-size: 0.8125rem; color: var(--color-text-subtle); }
 	.pb-dots .axis .pb-scale span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
 

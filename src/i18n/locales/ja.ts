@@ -709,7 +709,7 @@ const ja: TranslationSchema = {
 			vtPara2: 'Java仮想スレッドはこれをエレガントに解決します。',
 			heading2: 'パフォーマンスハイライト',
 			items: [
-				'<strong>仮想スレッド</strong>、並行LLM呼び出しのための軽量スレッド。各スレッドはI/O待機中に処理を譲渡',
+				'<strong>仮想スレッド</strong>、並行LLM呼び出しのための軽量スレッド。各スレッドはI/O待機中に実行を譲る',
 				'<strong>Quarkusランタイム</strong>、開発モードのホットリロードを備え、コンテナ向けに最適化されたクラウドネイティブJava。従来のJVMスタックと比べて大幅に高いスループット、高速な起動、より小さなメモリフットプリントを実現',
 				'<strong>Loom対応コネクションプール</strong>、Agroalコネクションプーリングは、仮想スレッドワークロード下で従来のプールに影響するThreadLocalボトルネックを回避',
 				'<strong>NATS JetStream</strong>、イベント駆動アーキテクチャによる水平スケーリング',
@@ -1035,7 +1035,7 @@ const ja: TranslationSchema = {
 			builderComparisonHeaders: { dimension: '項目', builders: 'ビジュアルノードビルダー', eddi: 'EDDI' },
 			builderComparisonRows: [
 			{ dimension: 'ランタイム', builders: 'Node.jsのシングルスレッドイベントループ', eddi: '仮想スレッドを備えたJVM' },
-			{ dimension: '並行性モデル', builders: '非同期コールバック、CPU集約型タスクでブロック', eddi: '真のOSレベル並列性、仮想スレッドはI/O待機中にシームレスに処理を譲渡' },
+			{ dimension: '並行性モデル', builders: '非同期コールバック、CPU集約型タスクでブロック', eddi: '真のOSレベル並列性、仮想スレッドはI/O待機中にシームレスに実行を譲る' },
 			{ dimension: 'コード実行', builders: '動的なeval() / コードブロック', eddi: 'eval()ゼロ、宣言的JSONのみ' },
 			{ dimension: 'セキュリティ', builders: '主要プラットフォームで重大なCVEが公に文書化', eddi: '設計上、動的コード実行なし' },
 			{ dimension: '認証', builders: 'Basic認証またはコミュニティプラグイン', eddi: 'RBAC付きエンタープライズOIDC/Keycloak' },
