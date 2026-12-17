@@ -18,6 +18,8 @@ interface Props {
 const { c, locale = 'en-GB' } = Astro.props;
 
 const max = Math.max(...RESULTS.map((r) => r.cpuMs));
+// Below this the users do not ask for enough to fill the machine: table only, not the chart.
+const busyLevels = EDDI_LEVELS.filter((l) => l.machinePercent >= 90);
 const maxTurns = Math.max(...EDDI_LEVELS.map((l) => l.turnsPerSecond));
 // Reply times: log scale from 1 ms to 10 s, so 8 ms and 6 s fit in one chart.
 const logPos = (v: number) => ((Math.log10(v) / 4) * 100).toFixed(2);
@@ -123,7 +125,7 @@ const platformIds = Object.keys(platformNames) as (keyof typeof platformNames)[]
 		<p>{c.loadIntro}</p>
 		<figure class="pb-chart">
 			<ul class="pb-bars pb-bars-load">
-				{EDDI_LEVELS.map((l) => (
+				{busyLevels.map((l) => (
 					<li class="own">
 						<span class="pb-name"><strong>{l.users}</strong> {c.loadUsers}<span>{l.machinePercent}% {c.loadBusy}</span></span>
 						<span class="pb-track"><span class="pb-bar" style={`width:${((l.turnsPerSecond / maxTurns) * 100).toFixed(2)}%`}></span></span>
@@ -133,7 +135,6 @@ const platformIds = Object.keys(platformNames) as (keyof typeof platformNames)[]
 			</ul>
 			<figcaption>{c.loadCaption}</figcaption>
 		</figure>
-		<p set:html={c.loadWhyLow} />
 		<div class="pb-scroll" tabindex="0" role="region" aria-labelledby="load">
 			<table>
 				<thead>
@@ -162,6 +163,7 @@ const platformIds = Object.keys(platformNames) as (keyof typeof platformNames)[]
 				</tbody>
 			</table>
 		</div>
+		<p class="pb-small">{c.loadLowNote}</p>
 		<ul>{c.loadPoints.map((item) => <li set:html={item} />)}</ul>
 		<p set:html={c.loadRaw} />
 

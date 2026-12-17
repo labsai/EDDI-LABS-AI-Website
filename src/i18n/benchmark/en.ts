@@ -45,9 +45,9 @@ export const en = {
 
 	loadTitle: 'How many conversation turns can EDDI handle per second?',
 	loadIntro: `EDDI 6.7.1 reached its peak of ${tps('eddi')} turns per second with 100 simulated users. With ${last.users} users it still answered ${lastTps} turns per second, and no turn failed. These users never pause between messages, so each one creates far more load than a person would.`,
-	loadWhyLow: `<strong>Why is the first bar shorter?</strong> Ten users do not ask for more. Each one waits for a reply before sending the next message, so the machine was only ${EDDI_LEVELS[0].machinePercent}% busy. That bar shows the demand, not EDDI's limit.`,
+	loadLowNote: `With 10 users the machine was only ${EDDI_LEVELS[0].machinePercent}% busy, because each user waits for a reply before sending the next message. That row shows the demand, not EDDI's limit.`,
 	loadBusy: 'busy',
-	loadCaption: 'Conversation turns answered per second by number of simulated users, and how busy the machine was. EDDI 6.7.1 on one machine with 16 vCPU and 32 GB, one run.',
+	loadCaption: 'Conversation turns answered per second once the machine is busy, from 50 to 800 simulated users. The table below also has the run with 10 users. EDDI 6.7.1 on one machine with 16 vCPU and 32 GB, one run.',
 	loadUsers: 'users',
 	loadHeaders: { users: 'Simulated users', turns: 'Turns per second', cpu: 'CPU per turn', machine: 'Machine in use', p50: 'Typical (median) reply', p95: '95% of replies within', max: 'Slowest reply' },
 	loadPoints: [
