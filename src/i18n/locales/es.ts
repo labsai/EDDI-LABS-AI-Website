@@ -222,6 +222,9 @@ const es: TranslationSchema = {
 		trustCI: 'CI aprobado · CodeQL limpio',
 		trustCIDesc: 'Compilaciones automatizadas, escaneo de seguridad y análisis de código',
 		// UNIDO Recognition Callout
+		heroTrustLabel: 'Confianza y reconocimiento',
+		heroTrustUnido: 'Solución reconocida por UNIDO',
+		unidoSolution: 'La solución seleccionada: «Enterprise AI Agent Orchestration for Industrial Digitalization using EDDI».',
 		unidoBadge: 'Reconocimiento de UNIDO',
 		unidoCalloutTitle: 'Socio de Confianza de UNIDO para IA Industrial',
 		unidoCalloutDesc: 'LABS.AI ha sido seleccionado por la Organización de las Naciones Unidas para el Desarrollo Industrial (UNIDO) como Socio de Confianza para IA Industrial para el Sur Global.',

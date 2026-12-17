@@ -221,6 +221,9 @@ const ar: TranslationSchema = {
 		trustCI: 'CI ناجح · CodeQL نظيف',
 		trustCIDesc: 'بناء تلقائي، فحص أمني وتحليل الشفرة',
 		// UNIDO Recognition Callout
+		heroTrustLabel: 'الثقة والاعتراف',
+		heroTrustUnido: 'حل معترف به من UNIDO',
+		unidoSolution: 'الحل المختار: <bdi>"Enterprise AI Agent Orchestration for Industrial Digitalization using EDDI"</bdi>.',
 		unidoBadge: 'اعتراف UNIDO',
 		unidoCalloutTitle: 'شريك موثوق لدى UNIDO للذكاء الاصطناعي الصناعي',
 		unidoCalloutDesc: 'تم اختيار LABS.AI من قبل منظمة الأمم المتحدة للتنمية الصناعية (UNIDO) كشريك موثوق للذكاء الاصطناعي الصناعي للجنوب العالمي.',

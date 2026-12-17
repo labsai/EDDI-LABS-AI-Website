@@ -250,6 +250,9 @@ const en = {
 		trustCI: 'CI Passing · CodeQL Clean',
 		trustCIDesc: 'Automated builds, security scanning & code analysis',
 		// UNIDO Recognition Callout
+		heroTrustLabel: 'Trust and recognition',
+		heroTrustUnido: 'UNIDO-recognized solution',
+		unidoSolution: 'The selected solution: "Enterprise AI Agent Orchestration for Industrial Digitalization using EDDI".',
 		unidoBadge: 'UNIDO Recognition',
 		unidoCalloutTitle: 'UNIDO Trusted Partner for Industrial AI',
 		unidoCalloutDesc: 'LABS.AI has been selected by the United Nations Industrial Development Organization (UNIDO) as a Trusted Partner for Industrial AI for the Global South.',

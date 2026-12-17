@@ -209,6 +209,9 @@ const zh: TranslationSchema = {
 		trustCI: 'CI 通过 · CodeQL 清洁',
 		trustCIDesc: '自动构建、安全扫描和代码分析',
 		// UNIDO Recognition Callout
+		heroTrustLabel: '信任与认可',
+		heroTrustUnido: 'UNIDO 认可的解决方案',
+		unidoSolution: '入选方案：“Enterprise AI Agent Orchestration for Industrial Digitalization using EDDI”。',
 		unidoBadge: 'UNIDO 认可',
 		unidoCalloutTitle: 'UNIDO 工业 AI 信赖合作伙伴',
 		unidoCalloutDesc: 'LABS.AI 被联合国工业发展组织（UNIDO）选为全球南方工业 AI 信赖合作伙伴。',

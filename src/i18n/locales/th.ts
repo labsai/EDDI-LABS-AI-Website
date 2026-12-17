@@ -217,6 +217,9 @@ const th: TranslationSchema = {
 		trustCI: 'CI ผ่าน · CodeQL สะอาด',
 		trustCIDesc: 'Build อัตโนมัติ, การสแกนความปลอดภัย และการวิเคราะห์โค้ด',
 		// UNIDO Recognition Callout
+		heroTrustLabel: 'ความน่าเชื่อถือและการยอมรับ',
+		heroTrustUnido: 'โซลูชันที่ได้รับการยอมรับจาก UNIDO',
+		unidoSolution: 'โซลูชันที่ได้รับเลือก: "Enterprise AI Agent Orchestration for Industrial Digitalization using EDDI"',
 		unidoBadge: 'การยอมรับจาก UNIDO',
 		unidoCalloutTitle: 'พันธมิตรที่ไว้วางใจ UNIDO สำหรับ AI อุตสาหกรรม',
 		unidoCalloutDesc: 'LABS.AI ได้รับเลือกโดยองค์การพัฒนาอุตสาหกรรมแห่งสหประชาชาติ (UNIDO) เป็นพันธมิตรที่ไว้วางใจสำหรับ AI อุตสาหกรรมเพื่อกลุ่มประเทศกำลังพัฒนา',

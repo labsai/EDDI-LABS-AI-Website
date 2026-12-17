@@ -211,6 +211,9 @@ const ja: TranslationSchema = {
 		trustCI: 'CI合格 · CodeQLクリーン',
 		trustCIDesc: '自動ビルド、セキュリティスキャン、コード分析',
 		// UNIDO Recognition Callout
+		heroTrustLabel: '信頼と評価',
+		heroTrustUnido: 'UNIDOに認められたソリューション',
+		unidoSolution: '選出されたソリューション：「Enterprise AI Agent Orchestration for Industrial Digitalization using EDDI」。',
 		unidoBadge: 'UNIDO評価',
 		unidoCalloutTitle: 'UNIDO産業AI信頼パートナー',
 		unidoCalloutDesc: 'LABS.AIは国連工業開発機関（UNIDO）により、グローバルサウスのための産業AIの信頼パートナーに選出されました。',
