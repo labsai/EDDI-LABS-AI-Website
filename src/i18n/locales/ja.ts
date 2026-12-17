@@ -213,7 +213,6 @@ const ja: TranslationSchema = {
 		// UNIDO Recognition Callout
 		heroTrustLabel: '信頼と評価',
 		heroTrustUnido: 'UNIDOに認められたソリューション',
-		heroTrustRedHat: 'Red Hat UBI 10ベース',
 		unidoSolution: '選出されたソリューション：「Enterprise AI Agent Orchestration for Industrial Digitalization using EDDI」。',
 		unidoBadge: 'UNIDO評価',
 		unidoCalloutTitle: 'UNIDO産業AI信頼パートナー',

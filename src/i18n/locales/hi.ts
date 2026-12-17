@@ -221,7 +221,6 @@ const hi: TranslationSchema = {
 		// UNIDO Recognition Callout
 		heroTrustLabel: 'विश्वास और मान्यता',
 		heroTrustUnido: 'UNIDO द्वारा मान्यता प्राप्त समाधान',
-		heroTrustRedHat: 'Red Hat UBI 10 पर निर्मित',
 		unidoSolution: 'चयनित समाधान: "Enterprise AI Agent Orchestration for Industrial Digitalization using EDDI"।',
 		unidoBadge: 'UNIDO मान्यता',
 		unidoCalloutTitle: 'औद्योगिक AI के लिए UNIDO विश्वसनीय भागीदार',

@@ -211,7 +211,6 @@ const zh: TranslationSchema = {
 		// UNIDO Recognition Callout
 		heroTrustLabel: '信任与认可',
 		heroTrustUnido: 'UNIDO 认可的解决方案',
-		heroTrustRedHat: '基于 Red Hat UBI 10 构建',
 		unidoSolution: '入选方案：“Enterprise AI Agent Orchestration for Industrial Digitalization using EDDI”。',
 		unidoBadge: 'UNIDO 认可',
 		unidoCalloutTitle: 'UNIDO 工业 AI 信赖合作伙伴',
