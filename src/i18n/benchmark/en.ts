@@ -37,7 +37,7 @@ export const en = {
 	],
 	disclosureLabel: 'Read this first',
 	disclosure: [
-		'<strong>We build EDDI, and we ran this test ourselves.</strong> Nobody outside our team has reproduced it yet.',
+		'<strong>We build EDDI, and we ran this test ourselves.</strong> EDDI is open source under the Apache 2.0 licence, and so is the benchmark. Nobody outside our team has reproduced it yet.',
 		'<strong>Each setup ran once.</strong> We cannot say yet how much the results vary between runs, or whether they hold for later versions.',
 		'<strong>The language model was simulated.</strong> With a real model, users mostly wait for the model, and replies take seconds.',
 		'<strong>EDDI ran without access control and without TLS.</strong> A production setup adds the cost of both.',
