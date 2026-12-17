@@ -1,12 +1,14 @@
 /**
- * First results of the public platform benchmark (labsai/eddi-benchmarks).
+ * EDDI's first public benchmark results, and the same test on other platforms
+ * (labsai/eddi-benchmarks).
  *
- * Single source for every figure on /benchmarks/ai-agent-platforms/. The numbers come
+ * Single source for every figure on /benchmarks/eddi-performance/. The numbers come
  * from results/{label}/report.json and {label}.md at COMMIT. Do not edit them by hand
  * without changing COMMIT: each table row links to the raw files of that commit.
  *
- * Deliberately left out of the page: response times (EDDI 6.7.1 replies before the turn
- * is stored, see STORE_FIX_PR) and "N times" ratios (one run per setup).
+ * EDDI's response times carry a note on the page: 6.7.1 replies before the turn is stored
+ * (STORE_FIX_PR). For the same reason they are never compared with other platforms.
+ * "N times" ratios are left out because each setup ran once.
  */
 export const REPO = 'https://github.com/labsai/eddi-benchmarks';
 export const COMMIT = '2da491131c4e91e73cd185c08f3ac3cde97329cc';
@@ -39,6 +41,27 @@ export interface PlatformResult {
 	/** Turns answered over the whole run; none failed the checks. */
 	turns: number;
 }
+
+export interface LoadLevel {
+	/** Simulated users, each holding one conversation and never pausing. */
+	users: number;
+	turnsPerSecond: number;
+	cpuMs: number;
+	machinePercent: number;
+	/** Reply time in ms: median and 95th percentile. */
+	p50: number;
+	p95: number;
+}
+
+/** EDDI's whole run (results/eddi-1). No turn failed at any level. */
+export const EDDI_LEVELS: LoadLevel[] = [
+	{ users: 10, turnsPerSecond: 779.5, cpuMs: 11.7, machinePercent: 57, p50: 8, p95: 16 },
+	{ users: 50, turnsPerSecond: 1406.8, cpuMs: 10.5, machinePercent: 92, p50: 23, p95: 49 },
+	{ users: 100, turnsPerSecond: 1474.7, cpuMs: 10.4, machinePercent: 96, p50: 48, p95: 95 },
+	{ users: 200, turnsPerSecond: 1468.0, cpuMs: 10.4, machinePercent: 96, p50: 97, p95: 233 },
+	{ users: 400, turnsPerSecond: 1433.3, cpuMs: 10.6, machinePercent: 95, p50: 158, p95: 705 },
+	{ users: 800, turnsPerSecond: 1419.1, cpuMs: 10.7, machinePercent: 95, p50: 276, p95: 1672 },
+];
 
 /** Ordered by CPU per turn, lowest first. */
 export const RESULTS: PlatformResult[] = [

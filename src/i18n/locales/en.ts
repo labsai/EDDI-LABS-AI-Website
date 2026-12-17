@@ -812,7 +812,7 @@ const en = {
 			// Honest benchmark context
 			benchTitle: 'Performance in Context',
 			benchPara: 'No runtime wins in every scenario. Node.js can outperform Java in highly specific, pure-I/O routing scenarios, while Java consistently leads in workloads that involve CPU-intensive tasks, which is exactly what AI agents require. Modern agents perform a complex mix of <strong>massive I/O</strong> (LLM API calls, vector queries) and <strong>intensive computation</strong> (data transformation, routing logic, embedding processing, confidence evaluation). This mixed-workload profile is where virtual threads on Quarkus deliver their strongest advantage.',
-			benchPara2: 'EDDI\'s architecture is intentionally optimized for this reality: Quarkus with virtual threads for the I/O-heavy agent orchestration layer, combined with Loom-friendly connection pools (Agroal) that avoid the ThreadLocal contention issues seen with traditional pooling libraries under high virtual thread concurrency. For measured numbers, see our <a href="/benchmarks/ai-agent-platforms/">AI agent platform benchmark</a>.',
+			benchPara2: 'EDDI\'s architecture is intentionally optimized for this reality: Quarkus with virtual threads for the I/O-heavy agent orchestration layer, combined with Loom-friendly connection pools (Agroal) that avoid the ThreadLocal contention issues seen with traditional pooling libraries under high virtual thread concurrency. For measured numbers, see the <a href="/benchmarks/eddi-performance/">EDDI performance benchmark</a>.',
 		},
 		multiAgent: {
 			title: 'Multi-Agent Orchestration',

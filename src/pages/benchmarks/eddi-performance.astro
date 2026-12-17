@@ -1,13 +1,13 @@
 ---
 /**
- * /benchmarks/ai-agent-platforms/: first results of the public platform benchmark.
+ * /benchmarks/eddi-performance/: EDDI's first public benchmark results.
  * English only for now (localized={false}). To localize: add src/i18n/benchmark/{locale}.ts
- * and a [lang] route that passes it to PlatformBenchmarkContent.
+ * and a [lang] route that passes it to EddiBenchmarkContent.
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PlatformBenchmarkContent from '../../components/pages/PlatformBenchmarkContent.astro';
+import EddiBenchmarkContent from '../../components/pages/EddiBenchmarkContent.astro';
 import { en as c } from '../../i18n/benchmark/en';
-import { REPO, COMMIT, PUBLISHED_ON, UPDATED_ON, MEASURED_ON } from '../../data/platform-benchmark';
+import { REPO, COMMIT, PUBLISHED_ON, UPDATED_ON, MEASURED_ON } from '../../data/eddi-benchmark';
 
 const pageUrl = new URL(Astro.url.pathname, Astro.site).toString();
 const origin = new URL(pageUrl).origin;
@@ -25,7 +25,7 @@ const dataset = {
 	datePublished: PUBLISHED_ON.toISOString().slice(0, 10),
 	dateModified: UPDATED_ON.toISOString().slice(0, 10),
 	temporalCoverage: MEASURED_ON,
-	variableMeasured: ['CPU time per conversation turn (ms)', 'Conversation turns per second', 'Share of machine CPU in use (%)'],
+	variableMeasured: ['Conversation turns per second', 'CPU time per conversation turn (ms)', 'Share of machine CPU in use (%)', 'Reply time (ms)'],
 	distribution: [{ '@type': 'DataDownload', encodingFormat: 'application/zip', contentUrl: `${REPO}/archive/${COMMIT}.zip` }],
 };
 const breadcrumb = {
@@ -44,8 +44,8 @@ const breadcrumb = {
 	fullWidth={true}
 	localized={false}
 	faqItems={c.faq}
-	article={{ datePublished: PUBLISHED_ON, dateModified: UPDATED_ON, section: 'Benchmarks', keywords: ['AI agent platform benchmark', 'EDDI', 'Dify', 'n8n', 'Rasa', 'OpenClaw', 'load test'] }}
+	article={{ datePublished: PUBLISHED_ON, dateModified: UPDATED_ON, section: 'Benchmarks', keywords: ['EDDI benchmark', 'EDDI performance', 'AI agent platform benchmark', 'load test', 'Rasa', 'n8n', 'Dify', 'OpenClaw'] }}
 	extraJsonLd={[dataset, breadcrumb]}
 >
-	<PlatformBenchmarkContent c={c} />
+	<EddiBenchmarkContent c={c} />
 </BaseLayout>

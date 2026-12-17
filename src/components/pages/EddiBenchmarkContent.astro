@@ -1,12 +1,13 @@
 ---
 /**
- * /benchmarks/ai-agent-platforms/ body. Copy comes in as `c` (src/i18n/benchmark), every
- * figure from src/data/platform-benchmark.ts.
+ * /benchmarks/eddi-performance/ body. Copy comes in as `c` (src/i18n/benchmark), every
+ * figure from src/data/eddi-benchmark.ts.
  *
  * No hero image and no "Get started" above the result: readers come to check a claim, so
- * the answer, the disclosure and the raw data come first.
+ * the answer, the disclosure and the raw data come first. EDDI's own results lead; the
+ * other platforms are one section further down.
  */
-import { RESULTS, COMMIT, REPO, PUBLISHED_ON, UPDATED_ON, MEASURED_ON, repoDir } from '../../data/platform-benchmark';
+import { RESULTS, EDDI_LEVELS, COMMIT, REPO, PUBLISHED_ON, UPDATED_ON, MEASURED_ON, repoDir } from '../../data/eddi-benchmark';
 import type { BenchmarkCopy } from '../../i18n/benchmark/en';
 
 interface Props {
@@ -17,6 +18,7 @@ interface Props {
 const { c, locale = 'en-GB' } = Astro.props;
 
 const max = Math.max(...RESULTS.map((r) => r.cpuMs));
+const maxTurns = Math.max(...EDDI_LEVELS.map((l) => l.turnsPerSecond));
 const one = new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const whole = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 });
 const date = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -70,7 +72,7 @@ const others = [
 	{ name: 'Dify', file: 'platforms/dify/install.sh', ids: ['dify'] },
 	{ name: 'OpenClaw', file: 'platforms/openclaw/setup.sh', ids: ['openclaw'] },
 ];
-const platformNames = { eddi: 'EDDI 6.7.1', rasa: 'Rasa Open Source 3.6.21', n8n: 'n8n 3.6.4', dify: 'Dify 1.21.0', openclaw: 'OpenClaw 2026.12.12' } as const;
+const platformNames = { rasa: 'Rasa Open Source 3.6.21', n8n: 'n8n 3.6.4', dify: 'Dify 1.21.0', openclaw: 'OpenClaw 2026.12.12' } as const;
 const platformIds = Object.keys(platformNames) as (keyof typeof platformNames)[];
 ---
 
@@ -86,6 +88,9 @@ const platformIds = Object.keys(platformNames) as (keyof typeof platformNames)[]
 		</p>
 		<p class="pb-answer">{c.answer}</p>
 		<p class="pb-detail">{c.answerDetail}</p>
+		<dl class="pb-tiles">
+			{c.tiles.map((tile) => <div><dt>{tile.label}</dt><dd>{tile.value}</dd></div>)}
+		</dl>
 		<p class="pb-links">
 			<a href={repoDir('')} target="_blank" rel="noopener">{c.rawDataLink}</a>
 			<a href="#reproduce">{c.reproduceLink}</a>
@@ -97,8 +102,66 @@ const platformIds = Object.keys(platformNames) as (keyof typeof platformNames)[]
 		<ul>{c.disclosure.map((item) => <li set:html={item} />)}</ul>
 	</aside>
 
+	<section aria-labelledby="load">
+		<h2 id="load">{c.loadTitle}</h2>
+		<p>{c.loadIntro}</p>
+		<figure class="pb-chart">
+			<ul class="pb-bars pb-bars-load">
+				{EDDI_LEVELS.map((l) => (
+					<li class="own">
+						<span class="pb-name"><strong>{l.users}</strong> {c.loadUsers}</span>
+						<span class="pb-track"><span class="pb-bar" style={`width:${((l.turnsPerSecond / maxTurns) * 100).toFixed(2)}%`}></span></span>
+						<span class="pb-value">{whole.format(l.turnsPerSecond)}</span>
+					</li>
+				))}
+			</ul>
+			<figcaption>{c.loadCaption}</figcaption>
+		</figure>
+		<div class="pb-scroll" tabindex="0" role="region" aria-labelledby="load">
+			<table>
+				<thead>
+					<tr>
+						<th scope="col" class="num">{c.loadHeaders.users}</th>
+						<th scope="col" class="num">{c.loadHeaders.turns}</th>
+						<th scope="col" class="num">{c.loadHeaders.cpu}</th>
+						<th scope="col" class="num">{c.loadHeaders.machine}</th>
+						<th scope="col" class="num">{c.loadHeaders.p50}</th>
+						<th scope="col" class="num">{c.loadHeaders.p95}</th>
+					</tr>
+				</thead>
+				<tbody>
+					{EDDI_LEVELS.map((l) => (
+						<tr>
+							<th scope="row" class="num">{l.users}</th>
+							<td class="num">{whole.format(l.turnsPerSecond)}</td>
+							<td class="num">{one.format(l.cpuMs)} ms</td>
+							<td class="num">{l.machinePercent}%</td>
+							<td class="num">{whole.format(l.p50)} ms</td>
+							<td class="num">{whole.format(l.p95)} ms</td>
+						</tr>
+					))}
+				</tbody>
+			</table>
+		</div>
+		<ul>{c.loadPoints.map((item) => <li set:html={item} />)}</ul>
+		<p set:html={c.loadRaw} />
+	</section>
+
+	<section aria-labelledby="test">
+		<h2 id="test">{c.testTitle}</h2>
+		<p>{c.testIntro}</p>
+		<div class="pb-scroll" tabindex="0" role="region" aria-labelledby="test">
+			<table>
+				<thead><tr><th scope="col">{c.conversationHeaders.turn}</th><th scope="col">{c.conversationHeaders.customer}</th><th scope="col">{c.conversationHeaders.check}</th></tr></thead>
+				<tbody>{c.conversation.map((t, i) => <tr><th scope="row">{i + 1}</th><td>{t.customer}</td><td>{t.check}</td></tr>)}</tbody>
+			</table>
+		</div>
+		<ul>{c.testPoints.map((item) => <li set:html={item} />)}</ul>
+	</section>
+
 	<section aria-labelledby="results">
 		<h2 id="results">{c.resultsTitle}</h2>
+		<p>{c.resultsIntro}</p>
 		<figure class="pb-chart">
 			<ul class="pb-bars">
 				{RESULTS.map((r) => (
@@ -141,18 +204,6 @@ const platformIds = Object.keys(platformNames) as (keyof typeof platformNames)[]
 		<p>{c.resultsNote}</p>
 		<h3>{c.whyCpuTitle}</h3>
 		<p>{c.whyCpu}</p>
-	</section>
-
-	<section aria-labelledby="test">
-		<h2 id="test">{c.testTitle}</h2>
-		<p>{c.testIntro}</p>
-		<div class="pb-scroll" tabindex="0" role="region" aria-labelledby="test">
-			<table>
-				<thead><tr><th scope="col">{c.conversationHeaders.turn}</th><th scope="col">{c.conversationHeaders.customer}</th><th scope="col">{c.conversationHeaders.check}</th></tr></thead>
-				<tbody>{c.conversation.map((t, i) => <tr><th scope="row">{i + 1}</th><td>{t.customer}</td><td>{t.check}</td></tr>)}</tbody>
-			</table>
-		</div>
-		<ul>{c.testPoints.map((item) => <li set:html={item} />)}</ul>
 	</section>
 
 	<section aria-labelledby="setups">
@@ -264,6 +315,10 @@ const platformIds = Object.keys(platformNames) as (keyof typeof platformNames)[]
 	.pb-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; font-size: 0.9375rem; color: var(--color-text-subtle); }
 	.pb-badge { padding: 0.125rem 0.625rem; border-radius: 999px; border: 1px solid var(--color-accent-text); color: var(--color-accent-text); font-weight: 600; }
 	.pb .pb-answer { font-size: 1.25rem; line-height: 1.55; color: var(--color-text); margin: 1.5rem 0 0.75rem; }
+	.pb-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 2rem 0 1.5rem; }
+	.pb-tiles > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 1rem 1.25rem; border-radius: 0.75rem; border: 1px solid var(--color-border); background: var(--color-surface); }
+	.pb-tiles dt { font-size: 0.9375rem; line-height: 1.4; }
+	.pb-tiles dd { margin: 0; font-size: 2rem; font-weight: 700; line-height: 1.2; color: var(--color-text); }
 	.pb-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-weight: 600; }
 
 	.pb-note { margin-top: 2rem; padding: 1.25rem 1.5rem 0.75rem; border-radius: 0.75rem; border: 1px solid var(--color-border); background: var(--color-surface); }
@@ -272,6 +327,7 @@ const platformIds = Object.keys(platformNames) as (keyof typeof platformNames)[]
 	.pb-chart { margin: 0 0 2rem; }
 	.pb .pb-bars { list-style: none; margin: 0; padding: 0; }
 	.pb .pb-bars li { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr) 5.5rem; align-items: center; gap: 1rem; margin: 0 0 0.625rem; }
+	.pb .pb-bars-load li { grid-template-columns: 6rem minmax(0, 1fr) 4rem; }
 	.pb-name { font-size: 0.9375rem; line-height: 1.3; }
 	.pb-name > span { display: block; font-size: 0.8125rem; color: var(--color-text-subtle); }
 	.pb-track { display: block; border-inline-start: 1px solid var(--color-text-subtle); }
@@ -302,8 +358,10 @@ const platformIds = Object.keys(platformNames) as (keyof typeof platformNames)[]
 	.pb-small { font-size: 0.875rem; color: var(--color-text-subtle); }
 
 	@media (max-width: 45rem) {
+		.pb-tiles { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
 		.pb .pb-bars li { grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 1rem; margin-bottom: 1rem; }
-		.pb-track { grid-column: 1 / -1; grid-row: 2; }
+		.pb .pb-bars:not(.pb-bars-load) .pb-track { grid-column: 1 / -1; grid-row: 2; }
+		.pb .pb-bars-load li { grid-template-columns: 5rem minmax(0, 1fr) 3.5rem; gap: 0.75rem; margin-bottom: 0.625rem; }
 		.pb-two { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
 		.pb-platform dl > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
 	}

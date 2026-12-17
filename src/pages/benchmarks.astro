@@ -6,7 +6,7 @@
  *
  * Deliberate editorial position: this page publishes the literature and the
  * measurement plan, and states plainly which of EDDI's own numbers are not yet
- * measured. First-party results live at /benchmarks/ai-agent-platforms/. It cites results that cut against EDDI's claims as well as for
+ * measured. First-party results live at /benchmarks/eddi-performance/. It cites results that cut against EDDI's claims as well as for
  * them. A benchmarks page that only flatters the vendor is the kind a
  * technical buyer discounts on sight.
  */
@@ -29,7 +29,7 @@ import {
 
 const title = 'Benchmarks & Evidence';
 const description =
-	'What the published research supports about LLM cascading cost, prompt-injection defences, human oversight, multi-agent deliberation, memory, JVM virtual threads and retrieval quality, our own first platform benchmark, and which numbers we have not measured yet.';
+	'What the published research supports about LLM cascading cost, prompt-injection defences, human oversight, multi-agent deliberation, memory, JVM virtual threads and retrieval quality, EDDI\'s first benchmark results, and which numbers we have not measured yet.';
 
 const enterpriseCtaHref = SOLUTIONS_LIVE ? solutionsUrl('en') : localePath('en', '/contact/');
 
@@ -37,7 +37,7 @@ const faqItems = [
 	{
 		question: 'Has EDDI published its own benchmark numbers?',
 		answer:
-			'Yes, first results. In December 2026 we measured CPU per conversation turn for EDDI, Rasa, n8n, Dify and OpenClaw on the same machine, with one run per setup. The results, raw data and steps to reproduce them are on the AI agent platform benchmark page. The six measurements planned on this page are separate, and none of them is finished yet.',
+			'Yes, first results. In December 2026, EDDI 6.7.1 answered 1,475 conversation turns per second on one 16 vCPU machine, using 10 ms of CPU per turn, with a simulated model and one run. The EDDI performance benchmark page has the raw data, a comparison with other platforms and steps to reproduce it. The six measurements planned on this page are separate, and none of them is finished yet.',
 	},
 	{
 		question: 'How should EDDI\'s cascade cost figure be read?',
@@ -80,12 +80,12 @@ const doiUrl = (doi: string) => `https://doi.org/${doi}`;
 </aside>
 
 <aside class="callout callout-warn">
-	<p class="callout-label">Our own first results</p>
+	<p class="callout-label">EDDI's first results</p>
 	<p>
-		In December 2026 we ran the same support conversation on EDDI, Rasa, n8n, Dify and
-		OpenClaw and measured CPU per turn.
-		<a href="/benchmarks/ai-agent-platforms/">See the AI agent platform benchmark</a>, with raw data, limits and
-		steps to reproduce it.
+		In December 2026, EDDI 6.7.1 answered 1,475 conversation turns per second on one
+		16 vCPU machine, using 10 ms of CPU per turn. The model was simulated.
+		<a href="/benchmarks/eddi-performance/">See the EDDI performance benchmark</a>, with raw data, limits, a
+		comparison with other platforms and steps to reproduce it.
 	</p>
 </aside>
 
@@ -458,8 +458,8 @@ const doiUrl = (doi: string) => `https://doi.org/${doi}`;
 	<p>
 		None of the six measurements below is finished. We fixed this plan in advance so the
 		methodology cannot be tuned to the result. Our
-		<a href="/benchmarks/ai-agent-platforms/">platform benchmark</a> was not part of the plan: it compares CPU per
-		turn across platforms and answers none of these questions.
+		<a href="/benchmarks/eddi-performance/">performance benchmark</a> was not part of the plan: it measures turns
+		per second and CPU per turn, and answers none of these questions in full.
 	</p>
 </div>
 

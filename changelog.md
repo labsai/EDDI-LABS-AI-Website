@@ -4,11 +4,11 @@ All notable changes to the EDDI website will be documented in this file.
 
 ## [Unreleased]
 
-### 📊 AI Agent Platform Benchmark: First Results (English)
+### 📊 EDDI Performance Benchmark: First Results (English)
 
-- `feat(website)`: new page `/benchmarks/ai-agent-platforms/` with the first results of the public `labsai/eddi-benchmarks` run of 2026-12-15 (commit `2da49113`): CPU per conversation turn, turns per second and machine use for EDDI 6.7.1, Rasa Open Source, n8n, Dify and OpenClaw. It states that we build EDDI and that each setup ran once, and covers what favours EDDI, what was not tried, known gaps in the instructions, and how to reproduce the test.
-- Figures live only in `src/data/platform-benchmark.ts`, copy in `src/i18n/benchmark/en.ts` (also scanned by `check-stats`). Every figure in the results table was compared with `report.json` in the benchmark repository, and the quick-check commands were run as printed on the page.
-- Left out on purpose: response times (6.7.1 replies before the turn is stored, EDDI #1478), "N times" ratios (one run per setup), and the capacity, audit and scaling figures whose raw data is not public.
+- `feat(website)`: new page `/benchmarks/eddi-performance/` with EDDI 6.7.1's first results from the public `labsai/eddi-benchmarks` run of 2026-12-15 (commit `2da49113`): turns per second, CPU per turn and reply times at 10 to 800 simulated users. The comparison with Rasa Open Source, n8n, Dify and OpenClaw is one section further down. It states that we build EDDI and that each setup ran once, and covers what favours EDDI, what was not tried, known gaps in the instructions, and how to reproduce the test.
+- Figures live only in `src/data/eddi-benchmark.ts`, copy in `src/i18n/benchmark/en.ts` (also scanned by `check-stats`). Every figure in the results table was compared with `report.json` in the benchmark repository, and the quick-check commands were run as printed on the page.
+- Reply times are shown for EDDI only, with a note that 6.7.1 replies before the turn is stored (EDDI #1478). Left out on purpose: reply times of the other platforms, "N times" ratios (one run per setup), and the capacity, audit and scaling figures whose raw data is not public.
 - SEO: own title and description, TechArticle dates, `Dataset` and `BreadcrumbList` nodes through the new `extraJsonLd` prop of `BaseLayout`. The preview image is still the generic one.
 - `/benchmarks/`, `llms.txt` and `llms-full.txt` no longer say that EDDI has no benchmark numbers, and link to the new page. The six planned measurements are still open and marked so. `llms.txt` also no longer quotes the withdrawn 60 to 80% cascade saving.
 - Removed from the English copy, README and `llms-full.txt` as unsupported: "millions" of threads and conversations, "sub-millisecond internal pipeline overhead", "half the memory footprint" and "sub-second boot times".
