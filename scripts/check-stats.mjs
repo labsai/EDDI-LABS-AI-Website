@@ -117,6 +117,8 @@ const violations = [];
 for (const file of targets) {
 	const lines = readFileSync(file, 'utf8').split(/\r?\n/);
 	lines.forEach((line, index) => {
+		// Raw measurement series may contain any number. Mark such a line, never alter the data.
+		if (line.includes('check-stats-ignore')) return;
 		for (const { pattern, reason } of FORBIDDEN) {
 			const match = line.match(pattern);
 			if (match) {

@@ -6,7 +6,7 @@
  * Writing rule: every sentence with a figure names the platform, the version or the test,
  * so it stays correct when it is quoted on its own.
  */
-import { RESULT, EDDI_LEVELS, TOTAL_TURNS, STORE_FIX_PR, repoFile, repoDir, REPO, type SetupId } from '../../data/eddi-benchmark';
+import { RESULT, EDDI_LEVELS, EDDI_CONVERSATIONS_PER_SECOND, TURN_TIMES, TOTAL_TURNS, STORE_FIX_PR, repoFile, repoDir, REPO, type SetupId } from '../../data/eddi-benchmark';
 
 const ms = (id: SetupId) => Math.round(RESULT[id].cpuMs);
 const tps = (id: SetupId) => Math.round(RESULT[id].turnsPerSecond).toLocaleString('en-US');
@@ -28,11 +28,11 @@ export const en = {
 	reproduceLink: 'Reproduce it',
 
 	answer: `EDDI 6.7.1 answered ${tps('eddi')} conversation turns per second on a single 16 vCPU machine and used ${ms('eddi')} ms of CPU per turn.`,
-	answerDetail: `EDDI ran as shipped, without tuning, with its database on the same machine. Each conversation had five turns and one tool call. The language model was simulated and answered instantly, so these figures show what EDDI itself can do.`,
+	answerDetail: `EDDI ran with its default settings, with its database on the same machine. That is ${Math.round(EDDI_CONVERSATIONS_PER_SECOND)} complete conversations per second, each with five turns and one tool call. The language model was simulated and answered instantly, so these figures show what EDDI itself can do.`,
 	tiles: [
 		{ value: tps('eddi'), label: 'turns per second at peak' },
 		{ value: `${RESULT.eddi.cpuMs} ms`, label: 'of CPU per turn' },
-		{ value: eddiTurns, label: 'turns answered, none failed' },
+		{ value: eddiTurns, label: 'turns answered, none failed a check' },
 	],
 	disclosureLabel: 'Read this first',
 	disclosure: [
@@ -46,13 +46,27 @@ export const en = {
 	loadIntro: `EDDI 6.7.1 reached its peak of ${tps('eddi')} turns per second with 100 simulated users. With ${last.users} users it still answered ${lastTps} turns per second, and no turn failed. These users never pause between messages, so each one creates far more load than a person would.`,
 	loadCaption: 'Conversation turns answered per second by number of simulated users. EDDI 6.7.1 on one machine with 16 vCPU and 32 GB, one run.',
 	loadUsers: 'users',
-	loadHeaders: { users: 'Simulated users', turns: 'Turns per second', cpu: 'CPU per turn', machine: 'Machine in use', p50: 'Typical reply time', p95: '95% of replies within' },
+	loadHeaders: { users: 'Simulated users', turns: 'Turns per second', cpu: 'CPU per turn', machine: 'Machine in use', p50: 'Typical (median) reply', p95: '95% of replies within' },
 	loadPoints: [
-		'<strong>The processor is the limit.</strong> From 50 users on, EDDI used more than 90% of all 16 vCPUs. It needed no tuning to do that.',
+		'<strong>The processor is the limit.</strong> From 50 users on, EDDI and its database kept the machine more than 90% busy.',
 		'<strong>The cost per turn stays flat.</strong> It was between 10.4 and 11.7 ms of CPU at every load level, with the database included.',
-		'<strong>More users than the machine can serve means waiting, not errors.</strong> Above 100 users, throughput stays about the same and replies take longer.',
-		`<strong>Reply times come with a caveat.</strong> EDDI 6.7.1 sends its reply before the turn is saved. ${ext(STORE_FIX_PR, 'The next release saves first')}, which adds one database write to each reply time.`,
+		'<strong>Too much load means waiting, not errors.</strong> Above 100 users, throughput stays about the same and replies take longer.',
 	],
+	cpuTitle: 'Was the machine really busy?',
+	cpuText: 'Yes. This is the CPU use of the whole machine during the run, in five-second averages. It stayed nearly full from 100 users to the end, so the results show the limit of this machine. The short peak at the start is probably Java warming up, but we did not investigate it.',
+	cpuCaption: 'Share of all 16 vCPUs in use, as the number of simulated users went up in steps. EDDI 6.7.1 and MongoDB, 15 December 2026.',
+	cpuAria: 'Line chart: CPU use is about 55 to 60% with 10 users, about 92% with 50 users, and about 96% from 100 to 800 users.',
+	replyTitle: 'When do replies get slow?',
+	replyText: 'Up to 100 users, 95% of replies arrived within 0.1 seconds. Beyond that the machine is full and messages queue. With 800 users, half the replies still arrived within 0.28 seconds, but the slowest 5% took about 1.7 seconds or more.',
+	replyLegend: { p50: 'Half of all replies within', p95: '95% of replies within' },
+	replyCaption: 'Reply times by number of simulated users, EDDI 6.7.1. The simulated model adds almost no time; a real one adds seconds.',
+	replyCaveat: `<strong>An important caveat:</strong> EDDI 6.7.1 sends its reply before the turn is saved. ${ext(STORE_FIX_PR, 'A merged change')}, due in the next release, saves first. It adds one database write to each reply.`,
+	turnsTitle: 'What does a tool call cost, and do longer conversations slow EDDI down?',
+	turnsText: `Turn 3 took about twice as long as the others: ${TURN_TIMES[2]} ms instead of about 8 ms. It needs two model calls and the order lookup. Turn 5 was as fast as turn 1, although EDDI had the whole conversation to load. Conversations longer than five turns were not tested.`,
+	turnsCaption: 'Typical (median) reply time for each turn with 10 simulated users, EDDI 6.7.1.',
+	turnsLabels: ['Greeting', 'Order number', 'Order lookup (tool call)', 'Complaint', 'Voucher'],
+	turnWord: 'Turn',
+	tocTitle: 'On this page',
 	loadRaw: `${ext(repoFile('results/eddi-1/eddi-1.md'), 'Raw results of the EDDI run')}`,
 
 	resultsTitle: 'How does EDDI compare with Rasa, n8n, Dify and OpenClaw?',
@@ -62,7 +76,7 @@ export const en = {
 	rawLabel: 'files',
 	resultsNote: `The platforms gave ${total} answers in total, and every one passed the checks described above. Rasa Open Source has no language model, so it did less work per turn than the others.`,
 	whyCpuTitle: 'Why CPU per turn comes first',
-	whyCpu: `Turns per second favours whichever setup fills the machine. Here EDDI and Dify used nearly all of it, but Rasa left about a third idle and n8n left more than a third idle in both setups. Their turns per second could rise with a better configuration. CPU per turn depends less on that, so it is the fairer comparison.`,
+	whyCpu: `Turns per second favours whichever setup fills the machine. Here EDDI and Dify used nearly all of it, but OpenClaw left about a fifth idle, Rasa about a third, and n8n more than a third in both setups. Their turns per second could rise with a better configuration. CPU per turn depends less on that, so it is the fairer comparison. It is not perfect either: n8n used more CPU per turn with six workers than with two.`,
 
 	setupNames: {
 		eddi: 'As shipped',
@@ -83,12 +97,19 @@ export const en = {
 		{ customer: 'That is later than promised. What can you offer me?', check: 'The tag and the order number' },
 		{ customer: 'I will take the voucher, thank you.', check: 'The tag and the order number' },
 	],
+	rigTitle: 'The test setup',
+	rig: [
+		{ name: 'Load generator', text: 'Plays the customers', spec: '16 vCPU' },
+		{ name: 'EDDI and MongoDB', text: 'The machine we measure', spec: '16 vCPU, 32 GB' },
+		{ name: 'Simulated services', text: 'Language model and order lookup', spec: '4 vCPU' },
+	],
 	testPoints: [
-		'<strong>The checks prove the work was done.</strong> Losing the conversation history would fail every turn from turn 3 on, and skipping the tool call would fail turn 3.',
+		'<strong>The checks prove the work was done.</strong> A conversation fails at turn 3 if its history is lost or the tool call is skipped.',
 		'<strong>The model is simulated.</strong> A small server answers instantly with fixed text. EDDI made six model calls and one tool call per conversation.',
 		'<strong>The load is a closed loop.</strong> Each simulated user sends the next message as soon as the answer arrives. Each load level ran for 60 seconds after a 15 second ramp.',
 		'<strong>The hardware.</strong> A Google Cloud machine with 16 vCPU and 32 GB (n2-custom-16-32768, europe-west3-a) for EDDI and its database. The simulated model and the load generator had their own machines.',
 		"<strong>The setup.</strong> The release's own Docker Compose file with MongoDB 7.0, unchanged. Audit records stayed on, as they are by default.",
+		`<strong>One system setting was changed.</strong> The benchmark raises Linux network and open-file limits on every machine, so that thousands of connections fit. All platforms got the same. ${ext(repoFile('cloud/gcp/startup.sh'), 'See the script')}.`,
 		`<strong>How CPU per turn is calculated.</strong> Average CPU use across all 16 vCPUs during a load level, divided by the turns answered per second. ${ext(repoFile('tools/report.py'), 'The script is public')}.`,
 	],
 
@@ -125,7 +146,7 @@ export const en = {
 		'<strong>Whether every turn was saved.</strong> The test checks every reply, not the databases afterwards.',
 		"<strong>Behaviour with a slow model.</strong> A real model keeps many more conversations open at the same time. EDDI's memory use in that case was not measured.",
 		'<strong>The most the other platforms can do.</strong> Better setups than ours may exist.',
-		"<strong>Load on the test equipment.</strong> We did not record CPU use on the load generator or the simulated model's machine.",
+		'<strong>Load on the load generator.</strong> We did not record its CPU use. The simulated model was not the limit: it needed about 0.15 ms per call on average and never handled more than 15 calls at once.',
 	],
 
 	planTitle: 'What we plan to measure next',
@@ -205,6 +226,10 @@ export const en = {
 			answer: `EDDI 6.7.1 answered up to ${tps('eddi')} conversation turns per second on one 16 vCPU machine in a December 2026 test by its makers. The language model was simulated and answered instantly, and every conversation included one tool call.`,
 		},
 		{
+			question: 'How many users can one EDDI server support?',
+			answer: 'This benchmark does not give a number of users. Its simulated users never pause, and its model answers instantly. Real people type for a while and real models take seconds, so more conversations stay open at once. We have not published a measurement of that yet.',
+		},
+		{
 			question: 'How much CPU does EDDI use per conversation turn?',
 			answer: `EDDI 6.7.1 used ${ms('eddi')} ms of CPU per conversation turn at peak load, including its MongoDB database. The figure covers model calls to a simulated model, a tool call, conversation history and audit records.`,
 		},
@@ -222,7 +247,7 @@ export const en = {
 		},
 	],
 	researchTitle: 'The research behind EDDI',
-	research: 'This page used to collect independent research on model cascading, prompt injection, human oversight and more. It now has <a href="/benchmarks/research/">its own page</a>.',
+	research: 'Independent studies on model cascading, prompt injection, human oversight and more are collected in <a href="/benchmarks/research/">The Research Behind EDDI</a>.',
 	datasetName: 'EDDI performance benchmark: first results, December 2026',
 	datasetDescription: 'Conversation turns per second, CPU time per turn and reply times for EDDI 6.7.1 at 10 to 800 simulated users, with CPU per turn for Rasa Open Source 3.6.21, n8n 3.6.4, Dify 1.21.0 and OpenClaw 2026.12.12 in the same test. Each ran the same five-turn support conversation with one tool call and a simulated model on a 16 vCPU machine. One run per setup.',
 	resultsDir: repoDir('results'),

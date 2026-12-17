@@ -63,6 +63,19 @@ export const EDDI_LEVELS: LoadLevel[] = [
 	{ users: 800, turnsPerSecond: 1419.1, cpuMs: 10.7, machinePercent: 95, p50: 276, p95: 1672 },
 ];
 
+/** Conversations finished per second at the peak level (results/eddi-1). */
+export const EDDI_CONVERSATIONS_PER_SECOND = 294.9;
+
+/**
+ * Share of all 16 vCPUs in use during the EDDI run, in percent: five-second averages of
+ * results/eddi-1/cpu.log from the START time in start.txt, ramps included.
+ */
+export const CPU_STEP_SECONDS = 5;
+export const CPU_TIMELINE = [15, 58, 76, 79, 65, 59, 56, 55, 54, 60, 60, 56, 55, 55, 55, 72, 88, 92, 92, 93, 91, 92, 92, 93, 93, 93, 92, 92, 93, 93, 93, 95, 95, 96, 93, 96, 96, 96, 96, 95, 96, 96, 96, 96, 96, 95, 94, 97, 97, 97, 96, 97, 94, 97, 96, 97, 97, 96, 97, 90, 97, 97, 97, 96, 97, 92, 95, 97, 97, 97, 95, 89, 97, 96, 96, 97, 96, 96, 93, 96, 96, 96, 96, 96, 86, 96, 97, 96, 96, 96, 96, 91]; // check-stats-ignore: measured series
+
+/** Median reply time per turn with 10 users, in ms (turn_duration{level:10,turn:n}). */
+export const TURN_TIMES = [8.0, 7.2, 14.6, 8.0, 7.9];
+
 /** Ordered by CPU per turn, lowest first. */
 export const RESULTS: PlatformResult[] = [
 	{ id: 'eddi', name: 'EDDI', version: '6.7.1', label: 'eddi-1', cpuMs: 10.4, turnsPerSecond: 1474.7, machinePercent: 96, peakUsers: 100, levels: [10, 50, 100, 200, 400, 800], turns: 602155 },
