@@ -7,7 +7,7 @@
  * the answer, the disclosure and the raw data come first. EDDI's own results lead; the
  * other platforms are one section further down.
  */
-import { RESULT, RESULTS, EDDI_LEVELS, CPU_TIMELINE, CPU_STEP_SECONDS, TURN_TIMES, COMMIT, REPO, PUBLISHED_ON, UPDATED_ON, MEASURED_ON, repoDir } from '../../data/eddi-benchmark';
+import { RESULT, RESULTS, FIRST_RUN, EDDI_LEVELS, CPU_TIMELINE, CPU_STEP_SECONDS, TURN_TIMES, COMMIT, REPO, PUBLISHED_ON, UPDATED_ON, MEASURED_ON, repoDir } from '../../data/eddi-benchmark';
 import type { Locale } from '../../i18n';
 import type { BenchmarkCopy } from '../../i18n/benchmark/en';
 import { FORMAT_TAG } from '../../i18n/benchmark/format';
@@ -275,6 +275,7 @@ const platformIds = Object.keys(platformNames) as (keyof typeof platformNames)[]
 						<th scope="col">{c.tableHeaders.setup}</th>
 						<th scope="col" class="num">{c.tableHeaders.cpu}</th>
 						<th scope="col" class="num">{c.tableHeaders.range}</th>
+					<th scope="col" class="num">{c.tableHeaders.first}</th>
 						<th scope="col" class="num">{c.tableHeaders.turns}</th>
 						<th scope="col" class="num">{c.tableHeaders.machine}</th>
 						<th scope="col">{c.tableHeaders.raw}</th>
@@ -287,6 +288,7 @@ const platformIds = Object.keys(platformNames) as (keyof typeof platformNames)[]
 							<td>{c.setupNames[r.id]}</td>
 							<td class="num">{one.format(r.cpuMs)} ms</td>
 							<td class="num">{one.format(r.cpuRange[0])}–{one.format(r.cpuRange[1])} ms</td>
+						<td class="num">{one.format(FIRST_RUN[r.id])} ms</td>
 							<td class="num">{whole.format(r.turnsPerSecond)}</td>
 							<td class="num">{percent.format(r.machinePercent / 100)}</td>
 							<td><a href={repoDir(`results/${r.label}`)} target="_blank" rel="noopener" aria-label={`${c.tableHeaders.raw}: ${r.name}, ${c.setupNames[r.id]}`}>{c.rawLabel}</a></td>

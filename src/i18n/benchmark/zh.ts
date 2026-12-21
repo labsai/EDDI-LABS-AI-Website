@@ -1,5 +1,5 @@
 /** Simplified Chinese copy for /benchmarks/. Source: en.ts. */
-import { STORE_FIX_PR, PLAN_COMMIT, REPO, repoFile, type SetupId } from '../../data/eddi-benchmark';
+import { STORE_FIX_PR, PLAN_COMMIT, DEV_RUN, REPO, repoFile, type SetupId } from '../../data/eddi-benchmark';
 import { figures, ext } from './format';
 import type { BenchmarkCopy } from './en';
 
@@ -27,7 +27,9 @@ export const zh: BenchmarkCopy = {
 	disclosureLabel: '请先阅读',
 	disclosure: [
 		'<strong>EDDI由我们开发，这项测试也由我们自己进行。</strong>EDDI是采用Apache 2.0许可证的开源软件，本基准测试也是如此。目前还没有我们团队以外的人复现过它。',
-		'<strong>每种配置只运行了一次。</strong>我们还无法说明各次运行之间的结果会有多大差异，也无法说明这些结果是否适用于以后的版本。',
+		`<strong>在这种处理器上，每种配置只运行了一次。</strong>在此之前两天的首次运行使用了未固定处理器类型的机器，EDDI的结果为每秒${f.firstTps}个回合，每回合${f.firstCpu} ms。两次运行之间，我们还修正了测试脚本。在您的机器上，数字会有所不同。`,
+		`<strong>下一个版本很可能会更慢。</strong>在同一测试中，12月16日的EDDI开发版本每秒应答的回合数少了11%到13%。`,
+		`<strong>此版本先回复，然后才保存回合。</strong>每秒回合数统计的是回复。我们事后没有检查每个回合是否都已保存。`,
 		'<strong>语言模型是模拟的。</strong>使用真实模型时，用户大部分时间是在等待模型，回复需要数秒。',
 		'<strong>EDDI运行时没有启用访问控制，也没有启用TLS。</strong>生产环境还要加上这两者的开销。',
 	],
@@ -41,35 +43,35 @@ export const zh: BenchmarkCopy = {
 	loadHeaders: { users: '模拟用户数', turns: '每秒回合数', cpu: '每回合CPU时间', machine: '机器使用率', p50: '典型（中位数）回复时间', p95: '95%的回复耗时不超过', max: '最慢的回复' },
 	loadPoints: [
 		'<strong>瓶颈是处理器。</strong>从50个用户开始，EDDI及其数据库使机器的使用率一直超过90%。',
-		'<strong>每回合的成本保持平稳。</strong>在每个负载级别下，每回合的CPU时间都在10.4到11.7 ms之间，其中包含数据库。',
+		'<strong>每回合的成本保持平稳。</strong>在每个负载级别下，每回合的CPU时间都在8.1到9.2 ms之间，其中包含数据库。',
 		'<strong>在800个用户以内，负载过高带来的是等待，而不是错误。</strong>超过100个用户后，吞吐量大致不变，回复时间变长。',
 	],
 	cpuTitle: '机器真的处于繁忙状态吗？',
 	cpuText: '是的。这里显示的是运行期间整台机器的CPU使用率，按5秒取平均值。从100个用户到测试结束，它一直接近满载，因此这些结果反映的是这台机器的极限。开始时的短暂峰值很可能是Java在预热，但我们没有对此进行调查。',
 	cpuCaption: '随着模拟用户数逐级增加，全部16个vCPU的使用比例。包含EDDI及其数据库。',
-	cpuAria: '折线图：10个用户时CPU使用率约为55%到60%，50个用户时约为92%，100到800个用户时约为96%。',
+	cpuAria: '折线图：10个用户时CPU使用率约为50%到55%，50个用户时约为92%，100到800个用户时约为95%。',
 	replyTitle: '什么时候回复会变慢？',
-	replyText: '在不超过100个用户时，95%的回复在0.1秒内到达。超过这个数量后，机器满载，消息开始排队。在800个用户时，仍有一半的回复在0.28秒内到达，但每20条回复中有1条需要约1.7秒或更长时间，最慢的一条回复用了6.1秒。',
+	replyText: '在不超过100个用户时，95%的回复在0.1秒内到达。超过这个数量后，机器满载，消息开始排队。在800个用户时，仍有一半的回复在0.23秒内到达，但每20条回复中有1条需要约1.3秒或更长时间，最慢的一条回复用了5.5秒。',
 	replyLegend: { p50: '半数回复耗时不超过', p95: '95%的回复耗时不超过', max: '最慢的回复' },
 	replyCaption: '不同模拟用户数下的回复时间。刻度上每一格是前一格的10倍。模拟模型几乎不增加时间；真实模型会增加数秒。',
-	replyCaveat: `<strong>需要注意的重要一点：</strong>接受测试的EDDI版本会先发送回复，紧接着才保存该回合。${ext(STORE_FIX_PR, '一项已合并的更改')}预计随下一个版本发布，它会等到回合保存完毕后再回复，因此回复时间会变长。我们没有测量会变长多少。保存所需的工作已经计入这里的CPU数字。也没有出现大量积压：负载停止后的数秒内，CPU使用率就从96%降到了不到5%。`,
+	replyCaveat: `<strong>需要注意的重要一点：</strong>接受测试的EDDI版本会先发送回复，紧接着才保存该回合。${ext(STORE_FIX_PR, '一项已合并的更改')}预计随下一个版本发布，它会等到回合保存完毕后再回复，因此回复时间会变长。已包含这项更改的${ext(DEV_RUN, `开发版本`)}在两次运行中的峰值分别为每秒${f.devTps[0]}个和${f.devTps[1]}个回合，每回合使用${f.devCpu[0]} ms和${f.devCpu[1]} ms的CPU时间。在10个用户时，典型回复用时10 ms，而不是7 ms。该版本还包含许多其他更改，因此我们无法说明其中有多少来自这一项。保存所需的工作已经计入这里的CPU数字。也没有出现大量积压：负载停止后的数秒内，CPU使用率就从96%降到了不到5%。`,
 	turnsTitle: '一次工具调用的成本是多少？较长的对话会让EDDI变慢吗？',
-	turnsText: `第3个回合的耗时约为其他回合的两倍：${f.toolTurn} ms，而其他回合约为8 ms。它需要两次模型调用和一次订单查询。第5个回合与第1个回合一样快，尽管此时EDDI发送给模型的消息已是10条，而不是2条。超过5个回合的对话没有测试。`,
+	turnsText: `第3个回合的耗时约为其他回合的两倍：${f.toolTurn} ms，而其他回合约为7 ms。它需要两次模型调用和一次订单查询。第5个回合与第1个回合一样快，尽管此时EDDI发送给模型的消息已是10条，而不是2条。超过5个回合的对话没有测试。`,
 	turnsCaption: '10个模拟用户时，每个回合的典型（中位数）回复时间。',
 	turnsLabels: ['问候', '订单号', '订单查询（工具调用）', '投诉', '代金券'],
 	turnWord: '回合',
 	tocTitle: '本页内容',
-	loadRaw: `${ext(repoFile('results/eddi-1/eddi-1.md'), 'EDDI运行的原始结果')}`,
+	loadRaw: `${ext(repoFile('results/dec17-eddi-6.7.1/dec17-eddi-6.7.1.md'), 'EDDI运行的原始结果')}`,
 
 	resultsTitle: 'EDDI与Rasa、n8n、Dify和OpenClaw相比如何？',
 	resultsIntro: `我们在另外四个平台上运行了同样的对话，每个平台都使用同一类型的机器。EDDI每回合使用${f.ms('eddi')} ms CPU时间。其他平台使用${f.ms('rasa')}到${f.ms('openclaw')} ms。`,
 	chartCaption: '每个对话回合的CPU时间（毫秒），越低越好。统计的是整台机器，包含数据库，取每种配置应答回合数最多时的负载。每种配置运行一次。',
-	tableHeaders: { platform: '平台', setup: '配置', cpu: '每回合CPU时间', range: '各负载级别下的范围', turns: '每秒最多回合数', machine: '机器使用率', raw: '原始数据' },
+	tableHeaders: { platform: '平台', setup: '配置', cpu: '每回合CPU时间', range: '各负载级别下的范围', first: '首次运行，12月15日', turns: '每秒最多回合数', machine: '机器使用率', raw: '原始数据' },
 	rawLabel: '文件',
 	resultsNote: `各平台总共给出了${f.totalTurns}个回答，每一个都通过了上文所述的检查。Rasa Open Source没有语言模型，因此它每回合完成的工作比其他平台少。`,
-	rangeNote: '图表采用每种配置应答回合数最多时的负载级别。表格还列出了所有负载级别下的范围。EDDI的最高值低于其他每种配置的最低值。Dify与使用6个worker的n8n范围有重叠，因此两者的先后顺序取决于负载。',
+	rangeNote: `图表采用每种配置应答回合数最多时的负载级别。表格还列出了所有负载级别下的范围。EDDI的最高值低于其他每种配置的最低值。任何两种配置的范围都没有重叠。首次运行一列显示在未固定处理器类型的机器上每回合的CPU时间。除使用2个worker的n8n外，所有配置在那次运行中都用了更多CPU时间。原因可能是处理器，但我们也修正过测试脚本，而且偶然因素也有影响。因此，差异的大小并不精确。`,
 	whyCpuTitle: '为什么首先看每回合CPU时间',
-	whyCpu: `每秒回合数对能用满机器的配置有利。在这里，EDDI和Dify几乎用满了整台机器，而OpenClaw约有五分之一闲置，Rasa约有三分之一闲置，n8n在两种配置下都有超过三分之一闲置。如果配置得更好，它们的每秒回合数可能会提高。每回合CPU时间受此影响较小，因此是更公平的比较方式。它也并不完美：n8n使用6个worker时，每回合的CPU时间比使用2个worker时更多。`,
+	whyCpu: `每秒回合数对能用满机器的配置有利。在这里，EDDI和Dify几乎用满了整台机器，而OpenClaw约有五分之一闲置，Rasa约有三分之一闲置，n8n使用6个worker时有超过40%闲置，使用2个worker时约有三分之二闲置。如果配置得更好，它们的每秒回合数可能会提高。每回合CPU时间受此影响较小，因此是更公平的比较方式。它也并不完美：n8n使用6个worker时，每回合的CPU时间比使用2个worker时更多。`,
 
 	setupNames: {
 		eddi: '交付时的默认设置',
@@ -100,11 +102,11 @@ export const zh: BenchmarkCopy = {
 		'<strong>检查可以证明工作确实完成了。</strong>如果对话历史丢失或工具调用被跳过，对话会在第3个回合失败。',
 		'<strong>模型是模拟的。</strong>一个小型服务器用固定文本即时应答。EDDI在每个对话中进行了6次模型调用和1次工具调用。',
 		'<strong>负载采用闭环方式。</strong>每个模拟用户在收到回答后立即发送下一条消息。每个负载级别先用15秒逐步加压，然后运行60秒。',
-		'<strong>硬件。</strong>EDDI及其数据库使用一台16 vCPU、32 GB的Google Cloud机器（n2-custom-16-32768，europe-west3-a）。模拟模型和负载生成器各有自己的机器。',
+		`<strong>硬件。</strong>EDDI及其数据库使用一台16 vCPU、32 GB的Google Cloud机器（n2-custom-16-32768，europe-west3-a）。模拟模型和负载生成器各有自己的机器。每个平台的机器都使用Intel Ice Lake处理器。模拟模型和负载生成器都不是瓶颈：它们的CPU使用率最高分别为45%和23%。EDDI所用的机器此前运行过开发版本，两次运行之间已清除所有内容。`,
 		`<strong>配置。</strong>使用该版本自带的Docker Compose文件和MongoDB 7.0。${ext(repoFile('platforms/eddi/install.sh'), '安装脚本')}设置版本、密码和网络地址，并关闭新版本检查。测试代理关闭了EDDI的内置工具，订单查询是它唯一的工具。`,
 		'<strong>审计记录已开启，但没有签名。</strong>EDDI默认记录每个回合。只有设置了密钥库（vault）密钥或审计密钥时，它才会对这些记录签名，而本次测试两者都没有设置。我们也没有检查EDDI在负载下是否丢失了审计记录。',
-		'<strong>Java。</strong>EDDI的镜像运行Java 25，使用G1垃圾回收器，并允许Java使用最多75%的机器内存。垃圾回收和内存使用情况没有记录。',
-		`<strong>更改了一项系统设置。</strong>基准测试在每台机器上都提高了Linux的网络限制和打开文件数限制，以便容纳数千个连接。所有平台的设置相同。${ext(repoFile('cloud/gcp/startup.sh'), '查看脚本')}。`,
+		`<strong>Java。</strong>EDDI的镜像运行Java 25，使用G1垃圾回收器，并允许Java使用最多75%的机器内存。在约8分钟的运行中，EDDI最多使用了3.6 GB内存，MongoDB最多使用了6.3 GB，不含文件缓存。运行结束时，MongoDB的内存使用量仍在增长。垃圾回收情况没有记录。`,
+		`<strong>提高了部分系统限制。</strong>基准测试在每台机器上都提高了Linux的网络限制和打开文件数限制，以便容纳数千个连接。所有平台的设置相同。${ext(repoFile('cloud/gcp/startup.sh'), '查看脚本')}。`,
 		`<strong>每回合CPU时间的计算方法。</strong>用一个负载级别期间全部16个vCPU的平均CPU使用量，除以每秒应答的回合数。${ext(repoFile('tools/report.py'), '脚本是公开的')}。`,
 	],
 
@@ -137,12 +139,12 @@ export const zh: BenchmarkCopy = {
 	limits: [
 		'<strong>回答质量。</strong>模型是模拟的，因此回答按设计就是相同的。',
 		'<strong>回复时间的比较。</strong>我们只展示EDDI的回复时间。进行比较会让EDDI显得比实际更好，因为接受测试的版本在保存回合之前就回复。',
-		'<strong>确切的处理器。</strong>Google提供的N2机器可能使用不同代的Intel处理器。我们没有固定或记录每个平台分配到的是哪一种，因此部分差异可能来自于此。',
+		`<strong>其他处理器。</strong>每个平台的机器都使用Intel Ice Lake处理器。在其他处理器上，各平台之间的差异可能更大，也可能更小。`,
 		'<strong>多台EDDI服务器。</strong>这里只有一台机器。没有测试集群和独立的数据库。',
 		'<strong>是否每个回合都已保存。</strong>测试会检查每一条回复，但不会在事后检查数据库。',
 		'<strong>使用慢速模型时的表现。</strong>真实模型会使同时保持打开的对话多得多。在这种情况下，EDDI的内存使用量没有测量。',
 		'<strong>其他平台的最高性能。</strong>可能存在比我们所用配置更好的配置。',
-		'<strong>负载生成器自身的负载。</strong>我们没有记录它的CPU使用率。模拟模型不是瓶颈：它平均每次调用约需0.15 ms，同时处理的调用从未超过15个。',
+		`<strong>长时间运行。</strong>负载持续约8分钟，开始时数据库为空。没有测试持续数小时的负载和大型数据库。`,
 	],
 
 	planTitle: '我们接下来计划测量什么',
@@ -183,7 +185,7 @@ export const zh: BenchmarkCopy = {
 	planPromise: '对于其中每一项，我们都将公布确切的EDDI和Java版本及设置、硬件、数据库、负载生成器、基线配置和原始结果。',
 
 	reproduceTitle: '如何复现EDDI基准测试',
-	reproduceIntro: `所有内容都在${ext(REPO, 'labsai/eddi-benchmarks')}中，采用Apache 2.0许可证。下面的命令使用的正是产生这些结果的版本。`,
+	reproduceIntro: `所有内容都在${ext(REPO, 'labsai/eddi-benchmarks')}中，采用Apache 2.0许可证。下面的命令使用的是我们随这些结果一起发布的版本。`,
 	quickTitle: '在您自己的电脑上快速检查',
 	quickIntro: '这会对EDDI运行一个对话，以展示测试的工作方式。它不测量性能。您需要Bash、Docker（含Compose v2）、Git、curl和OpenSSL。端口7070和7443必须空闲。',
 	quickSteps: {
@@ -191,11 +193,11 @@ export const zh: BenchmarkCopy = {
 		start: '启动模拟模型和EDDI',
 		agent: '创建测试代理',
 		run: '运行一个对话',
-		clean: '清除所有内容',
+		clean: '移除测试容器和数据',
 	},
 	agentNote: '这会输出一行以<code>AGENT_ID=</code>开头的内容。请在下一步中使用该值。',
-	quickExpected: '您应该会看到5个回合及其回答，然后是<code>SMOKE OK</code>。',
-	quickTested: '我们于2026年12月17日在装有Docker Desktop的Windows上测试了这些步骤。在Git Bash中，请先运行<code>export MSYS_NO_PATHCONV=1</code>，并将<code>$PWD</code>替换为<code>$(pwd -W)</code>。',
+	quickExpected: '您应该会看到5个回合及其回答，然后是<code>SMOKE ALL OK 1/1</code>。',
+	quickTested: `我们于2026年12月21日在装有Docker Desktop的Windows上测试了这些步骤。在Git Bash中，请先运行<code>export MSYS_NO_PATHCONV=1</code>，并将<code>$PWD</code>替换为<code>$(pwd -W)</code>。安装过程中可能会显示<code>jq: command not found</code>，这没有影响。`,
 	cloudTitle: '在Google Cloud上进行完整测试',
 	cloudNeeds: [
 		'一个已启用Compute Engine API的Google Cloud项目，并且<code>gcloud</code>已登录该项目。',
@@ -206,21 +208,21 @@ export const zh: BenchmarkCopy = {
 	cloudNeedsTitle: '您需要：',
 	cloudIntro: '这会创建3台机器，共36 vCPU，因此请先检查您的N2和E2机器配额。对EDDI而言，负载测试本身约需8分钟。在您用最后一条命令删除这些机器之前，它们会持续产生费用。',
 	cloudNote: '请将<code>my-project</code>替换为您的项目，将<code>YOUR_ID</code>替换为配置过程输出的<code>AGENT_ID</code>。EDDI在这里运行时没有访问控制，因此请使用其他人无法访问的网络。',
-	cloudExpected: `运行结束时会输出<code>results in results/my-eddi-run</code>。随后请在报告中确认没有失败的回合。报告还会显示每个负载级别的每秒回合数和每回合CPU时间。请将它们与${ext(repoFile('results/eddi-1/eddi-1.md'), '我们的EDDI运行结果')}进行比较。由于每种配置只运行了一次，我们还无法给出可靠的范围。`,
+	cloudExpected: `运行结束时会输出<code>results in results/my-eddi-run</code>。随后请在报告中确认没有失败的回合。报告还会显示每个负载级别的每秒回合数和每回合CPU时间。请将它们与${ext(repoFile('results/dec17-eddi-6.7.1/dec17-eddi-6.7.1.md'), '我们的EDDI运行结果')}进行比较。您的结果可能与我们的明显不同：我们自己对这个版本的两次运行就相差26%。`,
 	othersTitle: '其他平台',
-	othersIntro: `步骤相同，只是使用不同的配置脚本。${ext(repoFile('README.md') + '#running-it', 'README')}列出了每个平台的要求。`,
+	othersIntro: `步骤类似，只是使用不同的配置脚本。${ext(repoFile('README.md') + '#running-it', 'README')}列出了每个平台的要求。对于Dify，运行<code>install.sh</code>之后还要运行<code>configure.sh</code>。对于使用6个worker的n8n，请设置<code>N8N_WORKERS=6</code>。对于OpenClaw，请启动8个网关，并在run命令中加上<code>BASE_PORTS=18789,18790,18791,18792,18793,18794,18795,18796</code>。`,
 	othersHeaders: { platform: '平台', script: '配置脚本', levels: '每个级别的模拟用户数' },
 	gapsTitle: '说明中的已知缺漏',
 	gaps: [
 		'README只为EDDI提供了完整的云端命令。',
-		'Dify的模型插件会安装其最新版本。我们测试时使用的是0.0.89。',
-		'确切的镜像摘要、Docker版本、处理器类型和实际使用的Java设置没有记录。',
+		`测试运行时，测试脚本中有一些尚未提交到Git的更改。这些更改是之后发布的，原始数据无法证明两个版本完全相同。`,
+		`实际使用的Java设置没有记录。`,
 	],
 	differentTitle: '得到了不同的结果，或者有更好的配置？',
 	different: `请${ext(`${REPO}/issues`, '提交issue')}并附上您的结果文件夹，或发送包含更好配置的pull request。如果您参与开发其中某个平台，我们尤其希望听到您的意见。我们会公开答复。`,
 
 	logTitle: '更新日志',
-	log: [{ date: '2026年12月17日', text: '发布了EDDI 6.7.1的结果。原先位于本页的研究内容已移至单独的页面，测量计划保留在此。' }],
+	log: [{ date: '2026年12月21日', text: `发布了EDDI 6.7.1的结果。原先位于本页的研究内容已移至单独的页面，测量计划保留在此。数字来自12月17日的运行，它取代了12月15日的首次运行。` }],
 
 	faqTitle: '常见问题',
 	faq: [

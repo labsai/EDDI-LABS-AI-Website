@@ -4,7 +4,7 @@
  * never type a measured figure as plain text where one of these exists.
  */
 import type { Locale } from '..';
-import { RESULT, EDDI_LEVELS, EDDI_CONVERSATIONS_PER_SECOND, TURN_TIMES, TOTAL_TURNS, type SetupId } from '../../data/eddi-benchmark';
+import { RESULT, EDDI_LEVELS, EDDI_CONVERSATIONS_PER_SECOND, TURN_TIMES, TOTAL_TURNS, FIRST_RUN, FIRST_RUN_EDDI_TPS, DEV_BUILD, type SetupId } from '../../data/eddi-benchmark';
 
 /**
  * Formatting tags. Western digits and the Gregorian calendar everywhere, as on the rest of
@@ -30,26 +30,32 @@ export function figures(locale: Locale) {
 	const one = new Intl.NumberFormat(FORMAT_TAG[locale], { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 	const last = EDDI_LEVELS[EDDI_LEVELS.length - 1];
 	return {
-		/** CPU per turn in ms, rounded: 10, 35, 56, 91, 133, 378. */
+		/** CPU per turn in ms, rounded: 8, 32, 59, 76, 113, 342. */
 		ms: (id: SetupId) => whole.format(RESULT[id].cpuMs),
-		/** Most turns per second, rounded: EDDI 1,475. */
+		/** Most turns per second, rounded: EDDI 1,862. */
 		tps: (id: SetupId) => whole.format(RESULT[id].turnsPerSecond),
-		/** 10.4 */
+		/** 8.1 */
 		cpuExact: one.format(RESULT.eddi.cpuMs),
-		/** 295 */
+		/** 373 */
 		conversations: whole.format(EDDI_CONVERSATIONS_PER_SECOND),
-		/** 602,155 */
+		/** 755,315 */
 		eddiTurns: whole.format(RESULT.eddi.turns),
-		/** 836,185 */
+		/** 1,007,610 */
 		totalTurns: whole.format(TOTAL_TURNS),
 		/** 800 */
 		lastUsers: whole.format(last.users),
-		/** 1,419 */
+		/** 1,790 */
 		lastTps: whole.format(last.turnsPerSecond),
-		/** 57, with 10 users, in percent */
+		/** 52, with 10 users, in percent */
 		lowBusy: whole.format(EDDI_LEVELS[0].machinePercent),
-		/** 14.6, the turn with the tool call, in ms */
+		/** 13.0, the turn with the tool call, in ms */
 		toolTurn: one.format(TURN_TIMES[2]),
+		/** First run, 15 December: 1,475 turns per second, 10.4 ms */
+		firstTps: whole.format(FIRST_RUN_EDDI_TPS),
+		firstCpu: one.format(FIRST_RUN.eddi),
+		/** The two runs of the development build: 1,648 and 1,619 turns per second, 9.1 and 9.5 ms */
+		devTps: DEV_BUILD.turnsPerSecond.map((v) => whole.format(v)),
+		devCpu: DEV_BUILD.cpuMs.map((v) => one.format(v)),
 	};
 }
 

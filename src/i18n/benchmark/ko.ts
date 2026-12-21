@@ -1,5 +1,5 @@
 /** Korean copy for /benchmarks/. Source: en.ts. */
-import { STORE_FIX_PR, PLAN_COMMIT, REPO, repoFile, type SetupId } from '../../data/eddi-benchmark';
+import { STORE_FIX_PR, PLAN_COMMIT, DEV_RUN, REPO, repoFile, type SetupId } from '../../data/eddi-benchmark';
 import { figures, ext } from './format';
 import type { BenchmarkCopy } from './en';
 
@@ -27,7 +27,9 @@ export const ko: BenchmarkCopy = {
 	disclosureLabel: '먼저 읽어 주세요',
 	disclosure: [
 		'<strong>EDDI를 만드는 것도, 이 테스트를 실행한 것도 저희입니다.</strong> EDDI는 Apache 2.0 라이선스로 공개된 오픈소스이며, 이 벤치마크도 마찬가지입니다. 아직 저희 팀 외부에서 재현한 사람은 없습니다.',
-		'<strong>각 구성은 한 번씩만 실행했습니다.</strong> 실행할 때마다 결과가 얼마나 달라지는지, 이후 버전에서도 같은 결과가 나오는지는 아직 말할 수 없습니다.',
+		`<strong>이 유형의 프로세서에서 각 구성은 한 번씩만 실행했습니다.</strong> 그보다 이틀 전, 프로세서 유형을 고정하지 않은 머신에서 진행한 첫 실행에서 EDDI는 초당 ${f.firstTps}턴, 턴당 ${f.firstCpu} ms를 기록했습니다. 두 실행 사이에 테스트 스크립트도 수정했습니다. 사용하시는 머신에서는 수치가 다를 것입니다.`,
+		`<strong>다음 릴리스는 아마 더 느릴 것입니다.</strong> 12월 16일자 EDDI 개발 빌드는 같은 테스트에서 초당 응답한 턴 수가 11~13% 적었습니다.`,
+		`<strong>이 버전은 턴을 저장하기 전에 응답합니다.</strong> 초당 턴 수는 응답을 센 것입니다. 모든 턴이 저장되었는지는 이후에 확인하지 않았습니다.`,
 		'<strong>언어 모델은 모의 모델이었습니다.</strong> 실제 모델을 쓰면 사용자는 대부분의 시간을 모델을 기다리는 데 쓰며, 응답에는 몇 초가 걸립니다.',
 		'<strong>EDDI는 접근 제어와 TLS 없이 실행했습니다.</strong> 프로덕션 구성에서는 두 가지 비용이 모두 추가됩니다.',
 	],
@@ -41,35 +43,35 @@ export const ko: BenchmarkCopy = {
 	loadHeaders: { users: '가상 사용자', turns: '초당 턴 수', cpu: '턴당 CPU', machine: '머신 사용률', p50: '일반적인 응답 시간(중앙값)', p95: '응답의 95%가 이 시간 이내', max: '가장 느린 응답' },
 	loadPoints: [
 		'<strong>한계는 프로세서입니다.</strong> 사용자 50명부터는 EDDI와 데이터베이스가 머신을 90% 넘게 사용했습니다.',
-		'<strong>턴당 비용은 일정하게 유지됩니다.</strong> 데이터베이스를 포함해 모든 부하 수준에서 CPU 10.4~11.7 ms였습니다.',
+		'<strong>턴당 비용은 일정하게 유지됩니다.</strong> 데이터베이스를 포함해 모든 부하 수준에서 CPU 8.1~9.2 ms였습니다.',
 		'<strong>사용자 800명까지는 부하가 지나쳐도 오류가 아니라 대기가 생겼습니다.</strong> 사용자 100명을 넘으면 처리량은 거의 그대로이고 응답 시간이 길어집니다.',
 	],
 	cpuTitle: '머신은 정말로 바빴나요?',
 	cpuText: '네. 이것은 실행하는 동안 머신 전체의 CPU 사용률을 5초 평균으로 나타낸 것입니다. 사용자 100명부터 끝까지 거의 가득 찬 상태를 유지했으므로, 결과는 이 머신의 한계를 보여 줍니다. 시작 부분의 짧은 최고점은 아마 Java 워밍업 때문이겠지만, 조사하지는 않았습니다.',
 	cpuCaption: '가상 사용자 수를 단계적으로 늘리는 동안 전체 16 vCPU 중 사용된 비율. EDDI와 데이터베이스를 포함합니다.',
-	cpuAria: '꺾은선 차트: CPU 사용률은 사용자 10명에서 약 55~60%, 50명에서 약 92%, 100명부터 800명까지 약 96%입니다.',
+	cpuAria: '꺾은선 차트: CPU 사용률은 사용자 10명에서 약 50~55%, 50명에서 약 92%, 100명부터 800명까지 약 95%입니다.',
 	replyTitle: '응답은 언제 느려지나요?',
-	replyText: '사용자 100명까지는 응답의 95%가 0.1초 이내에 도착했습니다. 그 이상에서는 머신이 가득 차 메시지가 대기열에 쌓입니다. 사용자 800명에서도 응답의 절반은 0.28초 이내에 도착했지만, 20건 중 1건은 약 1.7초 이상 걸렸고 가장 느린 응답 하나는 6.1초가 걸렸습니다.',
+	replyText: '사용자 100명까지는 응답의 95%가 0.1초 이내에 도착했습니다. 그 이상에서는 머신이 가득 차 메시지가 대기열에 쌓입니다. 사용자 800명에서도 응답의 절반은 0.23초 이내에 도착했지만, 20건 중 1건은 약 1.3초 이상 걸렸고 가장 느린 응답 하나는 5.5초가 걸렸습니다.',
 	replyLegend: { p50: '전체 응답의 절반이 이 시간 이내', p95: '응답의 95%가 이 시간 이내', max: '가장 느린 응답' },
 	replyCaption: '가상 사용자 수별 응답 시간. 눈금은 한 칸마다 열 배씩 커집니다. 모의 모델이 더하는 시간은 거의 없지만, 실제 모델은 몇 초를 더합니다.',
-	replyCaveat: `<strong>중요한 주의 사항:</strong> 테스트한 EDDI 버전은 응답을 먼저 보내고 그 직후에 턴을 저장합니다. 다음 릴리스에 포함될 ${ext(STORE_FIX_PR, '이미 병합된 변경')}은 턴이 저장될 때까지 기다리므로 응답이 더 오래 걸리게 됩니다. 얼마나 더 걸리는지는 측정하지 않았습니다. 저장 작업은 이미 여기의 CPU 수치에 포함되어 있습니다. 밀린 작업이 크게 쌓이지도 않았습니다. 부하가 멈춘 뒤 몇 초 만에 CPU 사용률이 96%에서 5% 미만으로 떨어졌습니다.`,
+	replyCaveat: `<strong>중요한 주의 사항:</strong> 테스트한 EDDI 버전은 응답을 먼저 보내고 그 직후에 턴을 저장합니다. 다음 릴리스에 포함될 ${ext(STORE_FIX_PR, '이미 병합된 변경')}은 턴이 저장될 때까지 기다리므로 응답이 더 오래 걸리게 됩니다. 이 변경이 이미 포함된 ${ext(DEV_RUN, `개발 빌드`)}는 두 번의 실행에서 최고 초당 ${f.devTps[0]}턴과 ${f.devTps[1]}턴에 응답했고, 턴당 CPU ${f.devCpu[0]} ms와 ${f.devCpu[1]} ms를 사용했습니다. 사용자 10명에서 일반적인 응답은 7 ms가 아니라 10 ms가 걸렸습니다. 이 빌드에는 다른 변경도 많이 포함되어 있어, 이 변경의 영향이 어느 정도인지는 말할 수 없습니다. 저장 작업은 이미 여기의 CPU 수치에 포함되어 있습니다. 밀린 작업이 크게 쌓이지도 않았습니다. 부하가 멈춘 뒤 몇 초 만에 CPU 사용률이 96%에서 5% 미만으로 떨어졌습니다.`,
 	turnsTitle: '도구 호출의 비용은 얼마이며, 대화가 길어지면 EDDI가 느려지나요?',
-	turnsText: `턴 3은 다른 턴보다 약 두 배 오래 걸렸습니다. 약 8 ms가 아니라 ${f.toolTurn} ms였습니다. 모델 호출 두 번과 주문 조회가 필요하기 때문입니다. 턴 5에서는 EDDI가 모델에 보내는 메시지가 두 개에서 열 개로 늘어났지만 턴 1만큼 빨랐습니다. 다섯 턴보다 긴 대화는 테스트하지 않았습니다.`,
+	turnsText: `턴 3은 다른 턴보다 약 두 배 오래 걸렸습니다. 약 7 ms가 아니라 ${f.toolTurn} ms였습니다. 모델 호출 두 번과 주문 조회가 필요하기 때문입니다. 턴 5에서는 EDDI가 모델에 보내는 메시지가 두 개에서 열 개로 늘어났지만 턴 1만큼 빨랐습니다. 다섯 턴보다 긴 대화는 테스트하지 않았습니다.`,
 	turnsCaption: '가상 사용자 10명일 때 턴별 일반적인 응답 시간(중앙값).',
 	turnsLabels: ['인사', '주문 번호', '주문 조회(도구 호출)', '불만', '쿠폰'],
 	turnWord: '턴',
 	tocTitle: '이 페이지의 내용',
-	loadRaw: `${ext(repoFile('results/eddi-1/eddi-1.md'), 'EDDI 실행의 원시 결과')}`,
+	loadRaw: `${ext(repoFile('results/dec17-eddi-6.7.1/dec17-eddi-6.7.1.md'), 'EDDI 실행의 원시 결과')}`,
 
 	resultsTitle: 'EDDI는 Rasa, n8n, Dify, OpenClaw와 비교하면 어떤가요?',
 	resultsIntro: `같은 대화를 다른 플랫폼 네 개에서도, 각각 같은 유형의 머신에서 실행했습니다. EDDI는 턴당 CPU ${f.ms('eddi')} ms를 사용했습니다. 다른 플랫폼은 ${f.ms('rasa')}~${f.ms('openclaw')} ms를 사용했습니다.`,
 	chartCaption: '대화 턴당 CPU 시간(밀리초), 낮을수록 좋습니다. 각 구성이 가장 많은 턴에 응답한 부하에서, 데이터베이스를 포함한 머신 전체를 측정했습니다. 구성마다 1회 실행.',
-	tableHeaders: { platform: '플랫폼', setup: '구성', cpu: '턴당 CPU', range: '모든 부하 수준에서의 범위', turns: '초당 최대 턴 수', machine: '머신 사용률', raw: '원시 데이터' },
+	tableHeaders: { platform: '플랫폼', setup: '구성', cpu: '턴당 CPU', range: '모든 부하 수준에서의 범위', first: '첫 실행, 12월 15일', turns: '초당 최대 턴 수', machine: '머신 사용률', raw: '원시 데이터' },
 	rawLabel: '파일',
 	resultsNote: `플랫폼들은 모두 합쳐 ${f.totalTurns}개의 답변을 냈고, 모든 답변이 위에서 설명한 검사를 통과했습니다. Rasa Open Source에는 언어 모델이 없으므로 다른 플랫폼보다 턴당 하는 일이 적었습니다.`,
-	rangeNote: '차트는 각 구성이 가장 많은 턴에 응답한 부하 수준을 사용합니다. 표에는 모든 부하 수준에 걸친 범위도 나와 있습니다. EDDI의 가장 높은 값은 다른 모든 구성의 가장 낮은 값보다 낮습니다. Dify와 워커 6개인 n8n은 범위가 겹치므로, 둘의 순서는 부하에 따라 달라집니다.',
+	rangeNote: `차트는 각 구성이 가장 많은 턴에 응답한 부하 수준을 사용합니다. 표에는 모든 부하 수준에 걸친 범위도 나와 있습니다. EDDI의 가장 높은 값은 다른 모든 구성의 가장 낮은 값보다 낮습니다. 범위가 겹치는 구성은 없습니다. 첫 실행 열은 프로세서 유형을 고정하지 않은 머신에서의 턴당 CPU입니다. 그때는 워커 2개인 n8n을 제외한 모든 구성이 CPU를 더 많이 사용했습니다. 프로세서 때문일 수 있지만, 테스트 스크립트도 수정했고 우연의 영향도 있습니다. 따라서 차이의 크기는 정확한 값이 아닙니다.`,
 	whyCpuTitle: '턴당 CPU를 먼저 제시하는 이유',
-	whyCpu: `초당 턴 수는 머신을 가득 채우는 구성에 유리합니다. 여기서 EDDI와 Dify는 머신을 거의 모두 사용했지만, OpenClaw는 약 5분의 1, Rasa는 약 3분의 1, n8n은 두 구성 모두 3분의 1 넘게 유휴 상태로 남겼습니다. 이들의 초당 턴 수는 더 나은 구성으로 올라갈 수 있습니다. 턴당 CPU는 그 영향을 덜 받으므로 더 공정한 비교입니다. 하지만 이것도 완벽하지는 않습니다. n8n은 워커 2개일 때보다 6개일 때 턴당 CPU를 더 많이 사용했습니다.`,
+	whyCpu: `초당 턴 수는 머신을 가득 채우는 구성에 유리합니다. 여기서 EDDI와 Dify는 머신을 거의 모두 사용했지만, OpenClaw는 약 5분의 1, Rasa는 약 3분의 1, n8n은 워커 6개일 때 40% 넘게, 2개일 때 약 3분의 2를 유휴 상태로 남겼습니다. 이들의 초당 턴 수는 더 나은 구성으로 올라갈 수 있습니다. 턴당 CPU는 그 영향을 덜 받으므로 더 공정한 비교입니다. 하지만 이것도 완벽하지는 않습니다. n8n은 워커 2개일 때보다 6개일 때 턴당 CPU를 더 많이 사용했습니다.`,
 
 	setupNames: {
 		eddi: '출시된 그대로',
@@ -100,11 +102,11 @@ export const ko: BenchmarkCopy = {
 		'<strong>검사는 작업이 실제로 수행되었음을 입증합니다.</strong> 대화 기록이 사라지거나 도구 호출을 건너뛰면 그 대화는 턴 3에서 실패합니다.',
 		'<strong>모델은 모의 모델입니다.</strong> 작은 서버가 고정된 텍스트로 즉시 답합니다. EDDI는 대화당 모델을 여섯 번, 도구를 한 번 호출했습니다.',
 		'<strong>부하는 폐쇄 루프(closed loop) 방식입니다.</strong> 각 가상 사용자는 답변이 도착하자마자 다음 메시지를 보냅니다. 각 부하 수준은 15초 동안 부하를 끌어올린 뒤 60초 동안 실행했습니다.',
-		'<strong>하드웨어.</strong> EDDI와 데이터베이스에는 16 vCPU와 32 GB를 갖춘 Google Cloud 머신(n2-custom-16-32768, europe-west3-a)을 사용했습니다. 모의 모델과 부하 생성기는 각각 별도의 머신을 사용했습니다.',
+		`<strong>하드웨어.</strong> EDDI와 데이터베이스에는 16 vCPU와 32 GB를 갖춘 Google Cloud 머신(n2-custom-16-32768, europe-west3-a)을 사용했습니다. 모의 모델과 부하 생성기는 각각 별도의 머신을 사용했습니다. 모든 플랫폼 머신의 프로세서는 Intel Ice Lake였습니다. 모의 모델과 부하 생성기는 한계 요인이 아니었습니다. CPU 사용률은 각각 최고 45%와 23%였습니다. EDDI 머신에서는 먼저 개발 빌드를 실행했고, 두 실행 사이에 모든 것을 제거했습니다.`,
 		`<strong>구성.</strong> 해당 릴리스에 포함된 Docker Compose 파일을 MongoDB 7.0과 함께 사용했습니다. ${ext(repoFile('platforms/eddi/install.sh'), '설치 스크립트')}는 버전, 비밀번호, 네트워크 주소를 설정하고 새 릴리스 확인을 끕니다. 테스트 에이전트는 EDDI의 내장 도구를 모두 끄고 주문 조회만을 유일한 도구로 사용합니다.`,
 		'<strong>감사 기록은 켜져 있었지만 서명되지는 않았습니다.</strong> EDDI는 기본적으로 모든 턴을 기록합니다. 이 기록은 Vault 키나 감사 키가 설정된 경우에만 서명되는데, 이 테스트에는 둘 다 없었습니다. 또한 부하 상태에서 EDDI가 감사 기록을 누락했는지도 확인하지 않았습니다.',
-		'<strong>Java.</strong> EDDI 이미지는 G1 가비지 컬렉터를 사용하는 Java 25를 실행하며, Java가 머신 메모리의 최대 75%까지 사용하도록 허용합니다. 가비지 컬렉션과 메모리 사용량은 기록하지 않았습니다.',
-		`<strong>시스템 설정 하나를 변경했습니다.</strong> 수천 개의 연결을 수용할 수 있도록 벤치마크가 모든 머신에서 Linux의 네트워크 한도와 열린 파일 한도를 높입니다. 모든 플랫폼에 똑같이 적용했습니다. ${ext(repoFile('cloud/gcp/startup.sh'), '스크립트 보기')}.`,
+		`<strong>Java.</strong> EDDI 이미지는 G1 가비지 컬렉터를 사용하는 Java 25를 실행하며, Java가 머신 메모리의 최대 75%까지 사용하도록 허용합니다. 약 8분간의 실행 동안 메모리는 파일 캐시를 제외하고 EDDI가 최대 3.6 GB, MongoDB가 최대 6.3 GB를 사용했습니다. MongoDB의 사용량은 끝날 때도 계속 늘고 있었습니다. 가비지 컬렉션은 기록하지 않았습니다.`,
+		`<strong>일부 시스템 한도를 높였습니다.</strong> 수천 개의 연결을 수용할 수 있도록 벤치마크가 모든 머신에서 Linux의 네트워크 한도와 열린 파일 한도를 높입니다. 모든 플랫폼에 똑같이 적용했습니다. ${ext(repoFile('cloud/gcp/startup.sh'), '스크립트 보기')}.`,
 		`<strong>턴당 CPU 계산 방법.</strong> 한 부하 수준 동안 전체 16 vCPU의 평균 CPU 사용량을 초당 응답한 턴 수로 나눕니다. ${ext(repoFile('tools/report.py'), '스크립트는 공개되어 있습니다')}.`,
 	],
 
@@ -137,12 +139,12 @@ export const ko: BenchmarkCopy = {
 	limits: [
 		'<strong>답변 품질.</strong> 모의 모델이므로 답변은 설계상 모두 같습니다.',
 		'<strong>응답 시간 비교.</strong> 응답 시간은 EDDI에 대해서만 제시합니다. 테스트한 버전은 턴을 저장하기 전에 응답하므로, 비교하면 EDDI가 실제보다 좋아 보이게 됩니다.',
-		'<strong>정확한 프로세서.</strong> Google은 N2 머신에 서로 다른 세대의 Intel 프로세서를 제공할 수 있습니다. 저희는 각 플랫폼이 어떤 프로세서를 받았는지 고정하거나 기록하지 않았으므로, 차이의 일부는 여기에서 비롯되었을 수 있습니다.',
+		`<strong>다른 프로세서.</strong> 모든 플랫폼 머신의 프로세서는 Intel Ice Lake였습니다. 다른 프로세서에서는 플랫폼 간 차이가 더 크거나 작을 수 있습니다.`,
 		'<strong>두 대 이상의 EDDI 서버.</strong> 이 테스트는 머신 한 대로 진행했습니다. 클러스터와 분리된 데이터베이스는 테스트하지 않았습니다.',
 		'<strong>모든 턴이 저장되었는지 여부.</strong> 테스트는 모든 응답을 검사하지만, 이후의 데이터베이스는 검사하지 않습니다.',
 		'<strong>느린 모델에서의 동작.</strong> 실제 모델을 쓰면 훨씬 더 많은 대화가 동시에 열려 있게 됩니다. 그 경우 EDDI의 메모리 사용량은 측정하지 않았습니다.',
 		'<strong>다른 플랫폼이 낼 수 있는 최대 성능.</strong> 저희 것보다 나은 구성이 있을 수 있습니다.',
-		'<strong>부하 생성기의 부하.</strong> 부하 생성기의 CPU 사용량은 기록하지 않았습니다. 모의 모델은 한계 요인이 아니었습니다. 호출당 평균 약 0.15 ms가 필요했고, 동시에 처리한 호출은 15개를 넘은 적이 없습니다.',
+		`<strong>긴 실행.</strong> 부하는 약 8분간 이어졌고 빈 데이터베이스로 시작했습니다. 몇 시간에 걸친 부하와 큰 데이터베이스는 테스트하지 않았습니다.`,
 	],
 
 	planTitle: '다음에 측정할 계획인 것',
@@ -183,7 +185,7 @@ export const ko: BenchmarkCopy = {
 	planPromise: '각 항목에 대해 정확한 EDDI 및 Java 버전과 설정, 하드웨어, 데이터베이스, 부하 생성기, 기준 구성, 원시 결과를 공개하겠습니다.',
 
 	reproduceTitle: 'EDDI 벤치마크를 재현하는 방법',
-	reproduceIntro: `모든 것이 Apache 2.0 라이선스로 ${ext(REPO, 'labsai/eddi-benchmarks')}에 있습니다. 아래 명령은 이 결과를 만든 바로 그 버전을 사용합니다.`,
+	reproduceIntro: `모든 것이 Apache 2.0 라이선스로 ${ext(REPO, 'labsai/eddi-benchmarks')}에 있습니다. 아래 명령은 이 결과와 함께 공개한 버전을 사용합니다.`,
 	quickTitle: '내 컴퓨터에서 간단히 확인하기',
 	quickIntro: '테스트가 어떻게 작동하는지 보여 주기 위해 EDDI에서 대화 하나를 실행합니다. 성능은 측정하지 않습니다. Bash, Compose v2를 포함한 Docker, Git, curl, OpenSSL이 필요합니다. 포트 7070과 7443이 비어 있어야 합니다.',
 	quickSteps: {
@@ -191,11 +193,11 @@ export const ko: BenchmarkCopy = {
 		start: '모의 모델과 EDDI 시작하기',
 		agent: '테스트 에이전트 만들기',
 		run: '대화 하나 실행하기',
-		clean: '모두 제거하기',
+		clean: '테스트 컨테이너와 데이터 제거하기',
 	},
 	agentNote: '<code>AGENT_ID=</code>로 시작하는 줄이 출력됩니다. 그 값을 다음 단계에서 사용하세요.',
-	quickExpected: '다섯 턴과 각각의 답변이 표시된 다음 <code>SMOKE OK</code>가 나와야 합니다.',
-	quickTested: '이 단계는 2026년 12월 17일에 Docker Desktop을 사용하는 Windows에서 테스트했습니다. Git Bash에서는 먼저 <code>export MSYS_NO_PATHCONV=1</code>을 실행하고 <code>$PWD</code>를 <code>$(pwd -W)</code>로 바꾸세요.',
+	quickExpected: '다섯 턴과 각각의 답변이 표시된 다음 <code>SMOKE ALL OK 1/1</code>이 나와야 합니다.',
+	quickTested: `이 단계는 2026년 12월 21일에 Docker Desktop을 사용하는 Windows에서 테스트했습니다. Git Bash에서는 먼저 <code>export MSYS_NO_PATHCONV=1</code>을 실행하고 <code>$PWD</code>를 <code>$(pwd -W)</code>로 바꾸세요. 설치 중에 <code>jq: command not found</code>가 표시될 수 있지만 문제는 없습니다.`,
 	cloudTitle: 'Google Cloud에서 전체 테스트 실행하기',
 	cloudNeeds: [
 		'Compute Engine API가 활성화된 Google Cloud 프로젝트, 그리고 해당 프로젝트에 로그인된 <code>gcloud</code>.',
@@ -206,21 +208,21 @@ export const ko: BenchmarkCopy = {
 	cloudNeedsTitle: '필요한 것:',
 	cloudIntro: '총 36 vCPU의 머신 세 대를 만들므로, 먼저 N2 및 E2 머신의 할당량을 확인하세요. 부하 테스트 자체는 EDDI의 경우 약 8분이 걸립니다. 마지막 명령으로 머신을 삭제할 때까지 비용이 발생합니다.',
 	cloudNote: '<code>my-project</code>를 본인의 프로젝트로, <code>YOUR_ID</code>를 설정 과정에서 출력되는 <code>AGENT_ID</code>로 바꾸세요. 여기서 EDDI는 접근 제어 없이 실행되므로, 다른 사람이 접근할 수 없는 네트워크를 사용하세요.',
-	cloudExpected: `실행이 끝나면 <code>results in results/my-eddi-run</code>이 출력됩니다. 그런 다음 보고서에서 실패한 턴이 없는지 확인하세요. 보고서에는 부하 수준별 초당 턴 수와 턴당 CPU가 표시됩니다. 이를 ${ext(repoFile('results/eddi-1/eddi-1.md'), '저희의 EDDI 실행 결과')}와 비교해 보세요. 구성마다 한 번만 실행했으므로 신뢰할 수 있는 범위는 아직 제시할 수 없습니다.`,
+	cloudExpected: `실행이 끝나면 <code>results in results/my-eddi-run</code>이 출력됩니다. 그런 다음 보고서에서 실패한 턴이 없는지 확인하세요. 보고서에는 부하 수준별 초당 턴 수와 턴당 CPU가 표시됩니다. 이를 ${ext(repoFile('results/dec17-eddi-6.7.1/dec17-eddi-6.7.1.md'), '저희의 EDDI 실행 결과')}와 비교해 보세요. 결과는 저희 결과와 뚜렷하게 다를 수 있습니다. 저희가 이 버전으로 직접 진행한 두 번의 실행도 26% 차이가 났습니다.`,
 	othersTitle: '다른 플랫폼',
-	othersIntro: `단계는 같고 설정 스크립트만 다릅니다. 각 플랫폼에 필요한 것은 ${ext(repoFile('README.md') + '#running-it', 'README')}에 나와 있습니다.`,
+	othersIntro: `단계는 비슷하고 설정 스크립트가 다릅니다. 각 플랫폼에 필요한 것은 ${ext(repoFile('README.md') + '#running-it', 'README')}에 나와 있습니다. Dify에서는 <code>install.sh</code> 다음에 <code>configure.sh</code>도 실행하세요. 워커 6개인 n8n에서는 <code>N8N_WORKERS=6</code>을 설정하세요. OpenClaw에서는 게이트웨이 8개를 시작하고 run 명령에 <code>BASE_PORTS=18789,18790,18791,18792,18793,18794,18795,18796</code>을 추가하세요.`,
 	othersHeaders: { platform: '플랫폼', script: '설정 스크립트', levels: '부하 수준별 가상 사용자 수' },
 	gapsTitle: '안내에서 알려진 미비점',
 	gaps: [
 		'README에는 EDDI에 대해서만 전체 클라우드 명령이 나와 있습니다.',
-		'Dify의 모델 플러그인은 최신 버전을 설치합니다. 저희는 0.0.89로 테스트했습니다.',
-		'정확한 이미지 다이제스트, Docker 버전, 프로세서 유형, 실제 사용된 Java 설정은 기록하지 않았습니다.',
+		`테스트를 실행할 때 테스트 스크립트에는 아직 커밋되지 않은 변경이 있었습니다. 변경은 이후에 공개했으며, 원시 데이터로는 두 버전이 동일하다는 것을 증명할 수 없습니다.`,
+		`실제 사용된 Java 설정은 기록하지 않았습니다.`,
 	],
 	differentTitle: '다른 결과가 나왔거나 더 나은 구성이 있나요?',
 	different: `결과 폴더를 첨부해 ${ext(`${REPO}/issues`, '이슈를 열거나')}, 더 나은 구성을 풀 리퀘스트로 보내 주세요. 이 플랫폼 중 하나를 개발하고 계신다면 특히 의견을 듣고 싶습니다. 답변은 공개적으로 드리겠습니다.`,
 
 	logTitle: '변경 기록',
-	log: [{ date: '2026년 12월 17일', text: 'EDDI 6.7.1의 결과를 게시했습니다. 이 페이지에 있던 연구 자료는 별도의 페이지로 옮겼고, 측정 계획은 여기에 그대로 두었습니다.' }],
+	log: [{ date: '2026년 12월 21일', text: `EDDI 6.7.1의 결과를 게시했습니다. 이 페이지에 있던 연구 자료는 별도의 페이지로 옮겼고, 측정 계획은 여기에 그대로 두었습니다. 수치는 12월 17일 실행의 결과이며, 12월 15일의 첫 실행을 대체합니다.` }],
 
 	faqTitle: '자주 묻는 질문',
 	faq: [

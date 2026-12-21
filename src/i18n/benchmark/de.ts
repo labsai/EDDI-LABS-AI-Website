@@ -1,5 +1,5 @@
 /** German copy for /benchmarks/. Source: en.ts. */
-import { STORE_FIX_PR, PLAN_COMMIT, REPO, repoFile, type SetupId } from '../../data/eddi-benchmark';
+import { STORE_FIX_PR, PLAN_COMMIT, DEV_RUN, REPO, repoFile, type SetupId } from '../../data/eddi-benchmark';
 import { figures, ext } from './format';
 import type { BenchmarkCopy } from './en';
 
@@ -27,7 +27,9 @@ export const de: BenchmarkCopy = {
 	disclosureLabel: 'Bitte zuerst lesen',
 	disclosure: [
 		'<strong>Wir entwickeln EDDI und haben diesen Test selbst durchgeführt.</strong> EDDI ist Open Source unter der Apache-2.0-Lizenz, der Benchmark ebenfalls. Bisher hat ihn niemand außerhalb unseres Teams reproduziert.',
-		'<strong>Jedes Setup lief einmal.</strong> Wir können noch nicht sagen, wie stark die Ergebnisse von Lauf zu Lauf schwanken oder ob sie für spätere Versionen gelten.',
+		`<strong>Jedes Setup lief auf diesem Prozessortyp einmal.</strong> Ein erster Lauf zwei Tage zuvor, auf Maschinen ohne festgelegten Prozessortyp, ergab für EDDI ${f.firstTps} Turns pro Sekunde und ${f.firstCpu} ms pro Turn. Dazwischen haben wir auch die Testskripte korrigiert. Rechnen Sie auf Ihren Maschinen mit anderen Werten.`,
+		`<strong>Das nächste Release wird wahrscheinlich langsamer.</strong> Ein Entwicklungs-Build von EDDI vom 16. Dezember beantwortete im selben Test 11 bis 13 % weniger Turns pro Sekunde.`,
+		`<strong>Diese Version antwortet, bevor sie den Turn speichert.</strong> Die Turns pro Sekunde zählen Antworten. Wir haben danach nicht geprüft, ob jeder Turn gespeichert wurde.`,
 		'<strong>Das Sprachmodell war simuliert.</strong> Mit einem echten Modell warten Nutzer vor allem auf das Modell, und Antworten dauern Sekunden.',
 		'<strong>EDDI lief ohne Zugriffskontrolle und ohne TLS.</strong> In einem Produktions-Setup kommen die Kosten für beides hinzu.',
 	],
@@ -41,35 +43,35 @@ export const de: BenchmarkCopy = {
 	loadHeaders: { users: 'Simulierte Nutzer', turns: 'Turns pro Sekunde', cpu: 'CPU-Zeit pro Turn', machine: 'Auslastung der Maschine', p50: 'Typische Antwortzeit (Median)', p95: '95 % der Antworten innerhalb von', max: 'Langsamste Antwort' },
 	loadPoints: [
 		'<strong>Der Prozessor ist die Grenze.</strong> Ab 50 Nutzern lasteten EDDI und seine Datenbank die Maschine zu mehr als 90 % aus.',
-		'<strong>Die Kosten pro Turn bleiben konstant.</strong> Sie lagen auf jeder Laststufe zwischen 10,4 und 11,7 ms CPU-Zeit, einschließlich der Datenbank.',
+		'<strong>Die Kosten pro Turn bleiben konstant.</strong> Sie lagen auf jeder Laststufe zwischen 8,1 und 9,2 ms CPU-Zeit, einschließlich der Datenbank.',
 		'<strong>Bis 800 Nutzer führte zu viel Last zu Wartezeit, nicht zu Fehlern.</strong> Oberhalb von 100 Nutzern bleibt der Durchsatz etwa gleich, und die Antworten dauern länger.',
 	],
 	cpuTitle: 'War die Maschine wirklich ausgelastet?',
 	cpuText: 'Ja. Das ist die CPU-Auslastung der gesamten Maschine während des Laufs, gemittelt über jeweils fünf Sekunden. Von 100 Nutzern bis zum Ende war die Maschine nahezu voll ausgelastet, die Ergebnisse zeigen also die Grenze dieser Maschine. Die kurze Spitze am Anfang kommt wahrscheinlich vom Warmlaufen von Java, wir haben das aber nicht untersucht.',
 	cpuCaption: 'Genutzter Anteil aller 16 vCPUs, während die Zahl der simulierten Nutzer stufenweise stieg. Einschließlich EDDI und seiner Datenbank.',
-	cpuAria: 'Liniendiagramm: Die CPU-Auslastung liegt bei etwa 55 bis 60 % mit 10 Nutzern, etwa 92 % mit 50 Nutzern und etwa 96 % von 100 bis 800 Nutzern.',
+	cpuAria: 'Liniendiagramm: Die CPU-Auslastung liegt bei etwa 50 bis 55 % mit 10 Nutzern, etwa 92 % mit 50 Nutzern und etwa 95 % von 100 bis 800 Nutzern.',
 	replyTitle: 'Ab wann werden die Antworten langsam?',
-	replyText: 'Bei bis zu 100 Nutzern kamen 95 % der Antworten innerhalb von 0,1 Sekunden an. Darüber ist die Maschine voll ausgelastet, und Nachrichten stauen sich. Mit 800 Nutzern kam die Hälfte der Antworten noch innerhalb von 0,28 Sekunden an, aber eine von 20 brauchte etwa 1,7 Sekunden oder länger, und die langsamste einzelne Antwort dauerte 6,1 Sekunden.',
+	replyText: 'Bei bis zu 100 Nutzern kamen 95 % der Antworten innerhalb von 0,1 Sekunden an. Darüber ist die Maschine voll ausgelastet, und Nachrichten stauen sich. Mit 800 Nutzern kam die Hälfte der Antworten noch innerhalb von 0,23 Sekunden an, aber eine von 20 brauchte etwa 1,3 Sekunden oder länger, und die langsamste einzelne Antwort dauerte 5,5 Sekunden.',
 	replyLegend: { p50: 'Hälfte aller Antworten innerhalb von', p95: '95 % der Antworten innerhalb von', max: 'Langsamste Antwort' },
 	replyCaption: 'Antwortzeiten nach Zahl der simulierten Nutzer. Jeder Schritt auf der Skala ist zehnmal so groß wie der vorherige. Das simulierte Modell braucht fast keine Zeit, bei einem echten kommen Sekunden hinzu.',
-	replyCaveat: `<strong>Eine wichtige Einschränkung:</strong> Die getestete Version von EDDI sendet zuerst die Antwort und speichert den Turn direkt danach. ${ext(STORE_FIX_PR, 'Eine bereits gemergte Änderung')}, die im nächsten Release kommen soll, wartet, bis der Turn gespeichert ist. Antworten werden dann länger dauern. Wie viel länger, haben wir nicht gemessen. Die Arbeit für das Speichern ist in den CPU-Werten hier schon enthalten. Es hat sich auch kein großer Rückstau gebildet: Die CPU-Auslastung fiel innerhalb von Sekunden nach dem Ende der Last von 96 % auf unter 5 %.`,
+	replyCaveat: `<strong>Eine wichtige Einschränkung:</strong> Die getestete Version von EDDI sendet zuerst die Antwort und speichert den Turn direkt danach. ${ext(STORE_FIX_PR, 'Eine bereits gemergte Änderung')}, die im nächsten Release kommen soll, wartet, bis der Turn gespeichert ist. Antworten werden dann länger dauern. Ein ${ext(DEV_RUN, `Entwicklungs-Build`)}, der diese Änderung bereits enthält, beantwortete in zwei Läufen in der Spitze ${f.devTps[0]} und ${f.devTps[1]} Turns pro Sekunde und brauchte ${f.devCpu[0]} und ${f.devCpu[1]} ms CPU-Zeit pro Turn. Mit 10 Nutzern dauerte eine typische Antwort 10 ms statt 7. Dieser Build enthält auch viele andere Änderungen, deshalb können wir nicht sagen, wie viel davon auf diese eine zurückgeht. Die Arbeit für das Speichern ist in den CPU-Werten hier schon enthalten. Es hat sich auch kein großer Rückstau gebildet: Die CPU-Auslastung fiel innerhalb von Sekunden nach dem Ende der Last von 96 % auf unter 5 %.`,
 	turnsTitle: 'Was kostet ein Tool-Aufruf, und machen längere Konversationen EDDI langsamer?',
-	turnsText: `Turn 3 dauerte etwa doppelt so lange wie die anderen: ${f.toolTurn} ms statt etwa 8 ms. Er braucht zwei Modellaufrufe und die Bestellabfrage. Turn 5 war so schnell wie Turn 1, obwohl EDDI dem Modell zu diesem Zeitpunkt zehn Nachrichten statt zwei schickte. Konversationen mit mehr als fünf Turns wurden nicht getestet.`,
+	turnsText: `Turn 3 dauerte etwa doppelt so lange wie die anderen: ${f.toolTurn} ms statt etwa 7 ms. Er braucht zwei Modellaufrufe und die Bestellabfrage. Turn 5 war so schnell wie Turn 1, obwohl EDDI dem Modell zu diesem Zeitpunkt zehn Nachrichten statt zwei schickte. Konversationen mit mehr als fünf Turns wurden nicht getestet.`,
 	turnsCaption: 'Typische Antwortzeit (Median) für jeden Turn mit 10 simulierten Nutzern.',
 	turnsLabels: ['Begrüßung', 'Bestellnummer', 'Bestellabfrage (Tool-Aufruf)', 'Beschwerde', 'Gutschein'],
 	turnWord: 'Turn',
 	tocTitle: 'Auf dieser Seite',
-	loadRaw: `${ext(repoFile('results/eddi-1/eddi-1.md'), 'Rohergebnisse des EDDI-Laufs')}`,
+	loadRaw: `${ext(repoFile('results/dec17-eddi-6.7.1/dec17-eddi-6.7.1.md'), 'Rohergebnisse des EDDI-Laufs')}`,
 
 	resultsTitle: 'Wie schneidet EDDI im Vergleich mit Rasa, n8n, Dify und OpenClaw ab?',
 	resultsIntro: `Wir haben dieselbe Konversation auf vier anderen Plattformen laufen lassen, jede auf dem gleichen Maschinentyp. EDDI brauchte ${f.ms('eddi')} ms CPU-Zeit pro Turn. Die anderen brauchten zwischen ${f.ms('rasa')} und ${f.ms('openclaw')} ms.`,
 	chartCaption: 'CPU-Zeit pro Konversations-Turn in Millisekunden, weniger ist besser. Gezählt wird die ganze Maschine einschließlich der Datenbanken, auf der Laststufe, auf der das jeweilige Setup die meisten Turns beantwortete. Ein Lauf pro Setup.',
-	tableHeaders: { platform: 'Plattform', setup: 'Setup', cpu: 'CPU-Zeit pro Turn', range: 'Über alle Laststufen', turns: 'Meiste Turns pro Sekunde', machine: 'Auslastung der Maschine', raw: 'Rohdaten' },
+	tableHeaders: { platform: 'Plattform', setup: 'Setup', cpu: 'CPU-Zeit pro Turn', range: 'Über alle Laststufen', first: 'Erster Lauf, 15. Dezember', turns: 'Meiste Turns pro Sekunde', machine: 'Auslastung der Maschine', raw: 'Rohdaten' },
 	rawLabel: 'Dateien',
 	resultsNote: `Die Plattformen gaben insgesamt ${f.totalTurns} Antworten, und jede bestand die oben beschriebenen Prüfungen. Rasa Open Source hat kein Sprachmodell und leistete deshalb weniger Arbeit pro Turn als die anderen.`,
-	rangeNote: 'Das Diagramm verwendet die Laststufe, auf der das jeweilige Setup die meisten Turns beantwortete. Die Tabelle zeigt zusätzlich die Spanne über alle Laststufen. Der höchste Wert von EDDI liegt unter dem niedrigsten Wert jedes anderen Setups. Dify und n8n mit sechs Workern überschneiden sich, ihre Reihenfolge hängt also von der Last ab.',
+	rangeNote: `Das Diagramm verwendet die Laststufe, auf der das jeweilige Setup die meisten Turns beantwortete. Die Tabelle zeigt zusätzlich die Spanne über alle Laststufen. Der höchste Wert von EDDI liegt unter dem niedrigsten Wert jedes anderen Setups. Keine zwei Setups überschneiden sich. Der erste Lauf zeigt die CPU-Zeit pro Turn auf Maschinen ohne festgelegten Prozessortyp. Dort brauchten alle Setups außer n8n mit zwei Workern mehr CPU-Zeit. Das kann am Prozessor liegen, aber wir hatten auch die Testskripte korrigiert, und der Zufall spielt mit. Die Größe der Unterschiede ist also nicht exakt.`,
 	whyCpuTitle: 'Warum die CPU-Zeit pro Turn an erster Stelle steht',
-	whyCpu: `Turns pro Sekunde begünstigen das Setup, das die Maschine auslastet. Hier nutzten EDDI und Dify sie fast vollständig, OpenClaw ließ dagegen etwa ein Fünftel ungenutzt, Rasa etwa ein Drittel und n8n in beiden Setups mehr als ein Drittel. Ihre Turns pro Sekunde könnten mit einer besseren Konfiguration steigen. Die CPU-Zeit pro Turn hängt weniger davon ab und ist deshalb der fairere Vergleich. Perfekt ist auch sie nicht: n8n brauchte mit sechs Workern mehr CPU-Zeit pro Turn als mit zwei.`,
+	whyCpu: `Turns pro Sekunde begünstigen das Setup, das die Maschine auslastet. Hier nutzten EDDI und Dify sie fast vollständig, OpenClaw ließ dagegen etwa ein Fünftel ungenutzt, Rasa etwa ein Drittel und n8n mehr als 40 % mit sechs Workern und etwa zwei Drittel mit zwei. Ihre Turns pro Sekunde könnten mit einer besseren Konfiguration steigen. Die CPU-Zeit pro Turn hängt weniger davon ab und ist deshalb der fairere Vergleich. Perfekt ist auch sie nicht: n8n brauchte mit sechs Workern mehr CPU-Zeit pro Turn als mit zwei.`,
 
 	setupNames: {
 		eddi: 'Wie ausgeliefert',
@@ -100,11 +102,11 @@ export const de: BenchmarkCopy = {
 		'<strong>Die Prüfungen belegen, dass die Arbeit erledigt wurde.</strong> Eine Konversation schlägt bei Turn 3 fehl, wenn ihr Verlauf verloren geht oder der Tool-Aufruf ausgelassen wird.',
 		'<strong>Das Modell ist simuliert.</strong> Ein kleiner Server antwortet sofort mit festem Text. EDDI machte pro Konversation sechs Modellaufrufe und einen Tool-Aufruf.',
 		'<strong>Die Last ist ein geschlossener Kreislauf (Closed Loop).</strong> Jeder simulierte Nutzer sendet die nächste Nachricht, sobald die Antwort da ist. Jede Laststufe lief 60 Sekunden, nach einer Anlaufphase von 15 Sekunden.',
-		'<strong>Die Hardware.</strong> Eine Google-Cloud-Maschine mit 16 vCPU und 32 GB (n2-custom-16-32768, europe-west3-a) für EDDI und seine Datenbank. Das simulierte Modell und der Lastgenerator hatten eigene Maschinen.',
+		`<strong>Die Hardware.</strong> Eine Google-Cloud-Maschine mit 16 vCPU und 32 GB (n2-custom-16-32768, europe-west3-a) für EDDI und seine Datenbank. Das simulierte Modell und der Lastgenerator hatten eigene Maschinen. Jede Plattform-Maschine hatte einen Intel-Ice-Lake-Prozessor. Das simulierte Modell und der Lastgenerator waren nicht die Grenze: Ihre CPU-Auslastung erreichte höchstens 45 % und 23 %. Auf der EDDI-Maschine lief vorher der Entwicklungs-Build, dazwischen wurde alles entfernt.`,
 		`<strong>Das Setup.</strong> Die Docker-Compose-Datei aus dem Release, mit MongoDB 7.0. ${ext(repoFile('platforms/eddi/install.sh'), 'Das Installationsskript')} setzt die Version, Passwörter und die Netzwerkadresse und schaltet die Prüfung auf neue Releases ab. Beim Test-Agent sind die eingebauten Tools von EDDI ausgeschaltet, die Bestellabfrage ist sein einziges Tool.`,
 		'<strong>Audit-Einträge waren eingeschaltet, aber nicht signiert.</strong> EDDI zeichnet standardmäßig jeden Turn auf. Signiert werden diese Einträge nur, wenn ein Vault-Schlüssel oder ein Audit-Schlüssel gesetzt ist. In diesem Test gab es keinen von beiden. Wir haben auch nicht geprüft, ob EDDI unter Last Audit-Einträge verworfen hat.',
-		'<strong>Java.</strong> Das EDDI-Image verwendet Java 25 mit dem Garbage Collector G1 und erlaubt Java, bis zu 75 % des Arbeitsspeichers der Maschine zu nutzen. Garbage Collection und Speichernutzung wurden nicht aufgezeichnet.',
-		`<strong>Eine Systemeinstellung wurde geändert.</strong> Der Benchmark erhöht auf jeder Maschine die Linux-Grenzwerte für Netzwerk und offene Dateien, damit Tausende Verbindungen Platz haben. Alle Plattformen bekamen dasselbe. ${ext(repoFile('cloud/gcp/startup.sh'), 'Zum Skript')}.`,
+		`<strong>Java.</strong> Das EDDI-Image verwendet Java 25 mit dem Garbage Collector G1 und erlaubt Java, bis zu 75 % des Arbeitsspeichers der Maschine zu nutzen. Während des Laufs von etwa 8 Minuten belegte EDDI bis zu 3,6 GB Arbeitsspeicher und MongoDB bis zu 6,3 GB, ohne den Datei-Cache. Bei MongoDB stieg der Wert am Ende noch. Die Garbage Collection wurde nicht aufgezeichnet.`,
+		`<strong>Einige Systemgrenzwerte wurden erhöht.</strong> Der Benchmark erhöht auf jeder Maschine die Linux-Grenzwerte für Netzwerk und offene Dateien, damit Tausende Verbindungen Platz haben. Alle Plattformen bekamen dasselbe. ${ext(repoFile('cloud/gcp/startup.sh'), 'Zum Skript')}.`,
 		`<strong>So wird die CPU-Zeit pro Turn berechnet.</strong> Durchschnittliche CPU-Nutzung über alle 16 vCPUs während einer Laststufe, geteilt durch die pro Sekunde beantworteten Turns. ${ext(repoFile('tools/report.py'), 'Das Skript ist öffentlich')}.`,
 	],
 
@@ -137,12 +139,12 @@ export const de: BenchmarkCopy = {
 	limits: [
 		'<strong>Die Qualität der Antworten.</strong> Das Modell ist simuliert, die Antworten sind also absichtlich immer gleich.',
 		'<strong>Antwortzeiten im Vergleich.</strong> Wir zeigen sie nur für EDDI. Ein Vergleich würde EDDI schmeicheln, weil die getestete Version antwortet, bevor sie den Turn speichert.',
-		'<strong>Den genauen Prozessor.</strong> Google kann N2-Maschinen mit verschiedenen Intel-Prozessorgenerationen bereitstellen. Wir haben weder festgelegt noch aufgezeichnet, welche jede Plattform bekam. Ein Teil der Unterschiede kann also daher kommen.',
+		`<strong>Andere Prozessoren.</strong> Jede Plattform-Maschine hatte einen Intel-Ice-Lake-Prozessor. Auf anderen können die Unterschiede zwischen den Plattformen größer oder kleiner sein.`,
 		'<strong>Mehr als einen EDDI-Server.</strong> Das war eine einzelne Maschine. Cluster und separate Datenbanken wurden nicht getestet.',
 		'<strong>Ob jeder Turn gespeichert wurde.</strong> Der Test prüft jede Antwort, nicht aber anschließend die Datenbanken.',
 		'<strong>Das Verhalten mit einem langsamen Modell.</strong> Ein echtes Modell hält viel mehr Konversationen gleichzeitig offen. Wie viel Speicher EDDI dann braucht, wurde nicht gemessen.',
 		'<strong>Das Maximum, das die anderen Plattformen leisten können.</strong> Es kann bessere Setups als unsere geben.',
-		'<strong>Die Last auf dem Lastgenerator.</strong> Wir haben seine CPU-Auslastung nicht aufgezeichnet. Das simulierte Modell war nicht die Grenze: Es brauchte im Durchschnitt etwa 0,15 ms pro Aufruf und bearbeitete nie mehr als 15 Aufrufe gleichzeitig.',
+		`<strong>Lange Läufe.</strong> Die Last dauerte etwa 8 Minuten und begann mit einer leeren Datenbank. Stundenlange Last und große Datenbanken wurden nicht getestet.`,
 	],
 
 	planTitle: 'Was wir als Nächstes messen wollen',
@@ -183,7 +185,7 @@ export const de: BenchmarkCopy = {
 	planPromise: 'Zu jeder dieser Messungen werden wir die genauen Versionen und Einstellungen von EDDI und Java, die Hardware, die Datenbank, den Lastgenerator, das Vergleichs-Setup und die Rohergebnisse veröffentlichen.',
 
 	reproduceTitle: 'So reproduzieren Sie den EDDI-Benchmark',
-	reproduceIntro: `Alles liegt in ${ext(REPO, 'labsai/eddi-benchmarks')} unter der Apache-2.0-Lizenz. Die Befehle unten verwenden genau die Version, mit der diese Ergebnisse entstanden sind.`,
+	reproduceIntro: `Alles liegt in ${ext(REPO, 'labsai/eddi-benchmarks')} unter der Apache-2.0-Lizenz. Die Befehle unten verwenden die Version, die wir mit diesen Ergebnissen veröffentlicht haben.`,
 	quickTitle: 'Schnelltest auf dem eigenen Rechner',
 	quickIntro: 'Hier läuft eine einzelne Konversation gegen EDDI, um zu zeigen, wie der Test funktioniert. Die Performance wird dabei nicht gemessen. Sie brauchen Bash, Docker mit Compose v2, Git, curl und OpenSSL. Die Ports 7070 und 7443 müssen frei sein.',
 	quickSteps: {
@@ -191,11 +193,11 @@ export const de: BenchmarkCopy = {
 		start: 'Simuliertes Modell und EDDI starten',
 		agent: 'Test-Agent erstellen',
 		run: 'Eine Konversation ausführen',
-		clean: 'Alles wieder entfernen',
+		clean: 'Testcontainer und Testdaten entfernen',
 	},
 	agentNote: 'Das gibt eine Zeile aus, die mit <code>AGENT_ID=</code> beginnt. Verwenden Sie diesen Wert im nächsten Schritt.',
-	quickExpected: 'Sie sollten fünf Turns mit ihren Antworten sehen, danach <code>SMOKE OK</code>.',
-	quickTested: 'Wir haben diese Schritte am 17. Dezember 2026 unter Windows mit Docker Desktop getestet. Führen Sie in Git Bash zuerst <code>export MSYS_NO_PATHCONV=1</code> aus und ersetzen Sie <code>$PWD</code> durch <code>$(pwd -W)</code>.',
+	quickExpected: 'Sie sollten fünf Turns mit ihren Antworten sehen, danach <code>SMOKE ALL OK 1/1</code>.',
+	quickTested: `Wir haben diese Schritte am 21. Dezember 2026 unter Windows mit Docker Desktop getestet. Führen Sie in Git Bash zuerst <code>export MSYS_NO_PATHCONV=1</code> aus und ersetzen Sie <code>$PWD</code> durch <code>$(pwd -W)</code>. Bei der Installation kann <code>jq: command not found</code> erscheinen. Das ist unproblematisch.`,
 	cloudTitle: 'Vollständiger Test auf Google Cloud',
 	cloudNeeds: [
 		'Ein Google-Cloud-Projekt mit aktivierter Compute Engine API, bei dem Sie mit <code>gcloud</code> angemeldet sind.',
@@ -206,21 +208,21 @@ export const de: BenchmarkCopy = {
 	cloudNeedsTitle: 'Was Sie brauchen:',
 	cloudIntro: 'Hier entstehen drei Maschinen mit zusammen 36 vCPU, prüfen Sie also zuerst Ihr Kontingent für N2- und E2-Maschinen. Die Last selbst dauert für EDDI etwa 8 Minuten. Die Maschinen kosten Geld, bis Sie sie mit dem letzten Befehl löschen.',
 	cloudNote: 'Ersetzen Sie <code>my-project</code> durch Ihr Projekt und <code>YOUR_ID</code> durch die <code>AGENT_ID</code>, die das Setup ausgibt. EDDI läuft hier ohne Zugriffskontrolle, verwenden Sie also ein Netzwerk, das sonst niemand erreichen kann.',
-	cloudExpected: `Am Ende des Laufs erscheint <code>results in results/my-eddi-run</code>. Prüfen Sie dann im Bericht, dass keine Turns fehlgeschlagen sind. Er zeigt außerdem die Turns pro Sekunde und die CPU-Zeit pro Turn für jede Laststufe. Vergleichen Sie sie mit ${ext(repoFile('results/eddi-1/eddi-1.md'), 'unserem EDDI-Lauf')}. Mit nur einem Lauf pro Setup können wir Ihnen noch keine verlässliche Spanne nennen.`,
+	cloudExpected: `Am Ende des Laufs erscheint <code>results in results/my-eddi-run</code>. Prüfen Sie dann im Bericht, dass keine Turns fehlgeschlagen sind. Er zeigt außerdem die Turns pro Sekunde und die CPU-Zeit pro Turn für jede Laststufe. Vergleichen Sie sie mit ${ext(repoFile('results/dec17-eddi-6.7.1/dec17-eddi-6.7.1.md'), 'unserem EDDI-Lauf')}. Ihre Ergebnisse können deutlich von unseren abweichen: Unsere eigenen zwei Läufe dieser Version lagen 26 % auseinander.`,
 	othersTitle: 'Die anderen Plattformen',
-	othersIntro: `Die Schritte sind dieselben, nur mit einem anderen Setup-Skript. ${ext(repoFile('README.md') + '#running-it', 'Das README')} führt auf, was jede Plattform braucht.`,
+	othersIntro: `Die Schritte sind ähnlich, nur mit einem anderen Setup-Skript. ${ext(repoFile('README.md') + '#running-it', 'Das README')} führt auf, was jede Plattform braucht. Führen Sie bei Dify nach <code>install.sh</code> auch <code>configure.sh</code> aus. Setzen Sie für n8n mit sechs Workern <code>N8N_WORKERS=6</code>. Starten Sie für OpenClaw 8 Gateways und ergänzen Sie den run-Befehl um <code>BASE_PORTS=18789,18790,18791,18792,18793,18794,18795,18796</code>.`,
 	othersHeaders: { platform: 'Plattform', script: 'Setup-Skript', levels: 'Simulierte Nutzer pro Stufe' },
 	gapsTitle: 'Bekannte Lücken in der Anleitung',
 	gaps: [
 		'Das README enthält vollständige Cloud-Befehle nur für EDDI.',
-		'Das Modell-Plugin von Dify installiert seine neueste Version. Wir haben mit 0.0.89 getestet.',
-		'Die genauen Image-Digests, die Docker-Version, der Prozessortyp und die verwendeten Java-Einstellungen wurden nicht aufgezeichnet.',
+		`Die Testskripte enthielten Änderungen, die zum Zeitpunkt der Tests noch nicht committet waren. Sie wurden danach veröffentlicht, und die Rohdaten können nicht belegen, dass beide Fassungen identisch sind.`,
+		`Die verwendeten Java-Einstellungen wurden nicht aufgezeichnet.`,
 	],
 	differentTitle: 'Anderes Ergebnis oder ein besseres Setup?',
 	different: `${ext(`${REPO}/issues`, 'Eröffnen Sie ein Issue')} mit Ihrem Ergebnisordner, oder schicken Sie einen Pull Request mit einer besseren Konfiguration. Wenn Sie an einer dieser Plattformen arbeiten, würden wir besonders gern von Ihnen hören. Wir antworten öffentlich.`,
 
 	logTitle: 'Änderungsprotokoll',
-	log: [{ date: '17. Dezember 2026', text: 'Ergebnisse für EDDI 6.7.1 veröffentlicht. Die Forschungsübersicht, die auf dieser Seite stand, hat jetzt eine eigene Seite, der Messplan blieb hier.' }],
+	log: [{ date: '21. Dezember 2026', text: `Ergebnisse für EDDI 6.7.1 veröffentlicht. Die Forschungsübersicht, die auf dieser Seite stand, hat jetzt eine eigene Seite, der Messplan blieb hier. Die Werte stammen aus dem Lauf vom 17. Dezember, der einen ersten Lauf vom 15. Dezember ersetzt.` }],
 
 	faqTitle: 'Häufig gestellte Fragen',
 	faq: [
