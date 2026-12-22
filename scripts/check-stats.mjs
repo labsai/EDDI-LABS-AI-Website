@@ -53,8 +53,8 @@ const FORBIDDEN = [
 	{ pattern: /(?<![\d.])12\b.{0,30}LLM|LLM.{0,30}(?<![\d.])12(?![\d.])/, reason: 'stale LLM provider count (6.4.0), use LLM_PROVIDERS (19)' },
 	// Embedding providers were 7 until Gemini embeddings; now 8.
 	{ pattern: /(?<!\d)7 (embedding|Embedding)/, reason: 'stale embedding provider count, use EMBEDDING_PROVIDERS (8)' },
-	// The cascade saving had no source. Cite the /benchmarks/ range instead.
-	{ pattern: /60\s?[-–]\s?80\s?%/, reason: 'unsourced cascade saving, cite the /benchmarks/ range instead' },
+	// The cascade saving had no source. Cite the /benchmarks/research/ range instead.
+	{ pattern: /60\s?[-–]\s?80\s?%/, reason: 'unsourced cascade saving, cite the /benchmarks/research/ range instead' },
 	// Hybrid search is a RAG "future enhancement" in EDDI's docs, not a shipped feature.
 	{ pattern: /Hybrid Search/, reason: 'hybrid search is not shipped (EDDI docs/rag.md, Future Enhancements)' },
 	// ZAP was removed from EDDI's CI; there is deliberately no DAST job.
@@ -95,7 +95,7 @@ const localeFiles = collect(join(ROOT, 'src', 'i18n', 'locales'), ['.ts']);
 // English-only page copy that lives outside the i18n system (src/data/comparisons.ts).
 // It carries the same marketing claims, so it gets the same stale-stat and
 // em-dash guards as the locale files.
-const dataFiles = collect(join(ROOT, 'src', 'data'), ['.ts']);
+const dataFiles = [...collect(join(ROOT, 'src', 'data'), ['.ts']), ...collect(join(ROOT, 'src', 'i18n', 'benchmark'), ['.ts'])];
 // Guide markdown in src/content: user-facing prose carrying the same claims,
 // so it gets the same stale-stat and em-dash guards.
 const contentFiles = collect(join(ROOT, 'src', 'content'), ['.md']);
@@ -117,6 +117,8 @@ const violations = [];
 for (const file of targets) {
 	const lines = readFileSync(file, 'utf8').split(/\r?\n/);
 	lines.forEach((line, index) => {
+		// Raw measurement series may contain any number. Mark such a line, never alter the data.
+		if (line.includes('check-stats-ignore')) return;
 		for (const { pattern, reason } of FORBIDDEN) {
 			const match = line.match(pattern);
 			if (match) {

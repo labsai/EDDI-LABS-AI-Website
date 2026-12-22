@@ -4,6 +4,39 @@ All notable changes to the EDDI website will be documented in this file.
 
 ## [Unreleased]
 
+### ⬆️ Dependencies
+
+- Astro 7.4.13 to 7.5.3, `@astrojs/sitemap` 3.7.8, `sharp` 0.35.6, Outfit and JetBrains Mono fonts 5.3.1, plus indirect updates (`semver` security fix). All built pages were compared before and after: only the minified inline scripts differ.
+- TypeScript stays on 6: `@astrojs/check` does not support 7 yet. Four moderate `npm audit` reports remain (`css-what` through `svgo` in Astro). There is no fixed Astro version yet, and they concern the build only.
+
+### 📊 EDDI Performance Benchmark (11 locales)
+
+- `feat(website)`: `/benchmarks/` is now the EDDI performance benchmark, with the results of EDDI 6.7.1 from the public `labsai/eddi-benchmarks` run of 2026-12-17 (commit `970cb34e`): turns per second, CPU per turn and reply times at 10 to 800 simulated users. The comparison with Rasa Open Source, n8n, Dify and OpenClaw is one section further down. It states that we build EDDI and that each setup ran once, and covers what favours EDDI, what was not tried, known gaps in the instructions, and how to reproduce the test.
+- Graphics: throughput by load, CPU use over the whole run, reply times by load (including where they get slow), reply time per turn (what a tool call costs), the test setup, and the CPU comparison. The raised Linux network limits of the benchmark machines are disclosed. After an independent review the page also says that audit records were on but not signed (no vault key), and which Java setup the 6.7.1 image uses; reply times include the slowest reply, and the comparison table shows CPU per turn over all load levels.
+- Figures live only in `src/data/eddi-benchmark.ts`, copy in `src/i18n/benchmark/en.ts` (also scanned by `check-stats`). Every figure in the results table was compared with `report.json` in the benchmark repository, and the quick-check commands were run as printed on the page.
+- Reply times are shown for EDDI only, with a note that 6.7.1 replies before the turn is stored (EDDI #1478). Left out on purpose: reply times of the other platforms, "N times" ratios (one run per setup), and the capacity, audit and scaling figures whose raw data is not public.
+- SEO: own title and description, TechArticle dates, and a `Dataset` node through the new `extraJsonLd` prop of `BaseLayout`. The page has its own link preview, `public/og-benchmark.png`, drawn by `scripts/render-benchmark-og.mjs` from the same data file (new `ogImage` prop of `BaseLayout`). It shows EDDI's result, CPU per turn next to Rasa, n8n (its better setup) and Dify, and the test conditions. OpenClaw is left out.
+- The independent research that was at `/benchmarks/` moved to `/benchmarks/research/`, and every evidence link in all 11 locales follows it (link target only, no text changed). The measurement plan moved to the numbers page unchanged; its six measurements are still open and marked so. `llms.txt` and `llms-full.txt` no longer say that EDDI has no benchmark numbers. `llms.txt` also no longer quotes the withdrawn 60 to 80% cascade saving.
+- Removed from the English copy, README and `llms-full.txt` as unsupported: "millions" of threads and conversations, "sub-millisecond internal pipeline overhead", "half the memory footprint" and "sub-second boot times".
+
+**Languages**
+- `/{locale}/benchmarks/` for all 10 other languages: copy in `src/i18n/benchmark/{locale}.ts`, shared figures and number formats in `format.ts`, page in `EddiBenchmarkPage.astro`. Western digits and the Gregorian calendar everywhere. The English test messages stay in English, because they are what was sent. Each translation was checked against the English string by string (keys, figures, links, tags) and then reviewed by a second, independent pass.
+- The unsupported "millions" and "sub-second" claims are removed from the other 10 locales too.
+- `/benchmarks/research/` and the link preview image stay English.
+- Final review by five independent reviewers (evidence, code, three language groups). Corrected: how to recognise a failed cloud run, when audit records are signed, the claim about overload (tested up to 800 users), the note on tuning, unmeasured wording about the next release. Old section links such as `/benchmarks/#cascade` go to the research page.
+
+**Moved to the rerun of 17 December 2026**
+- The benchmark repository replaced the first run (15 December) with a rerun: corrected harness, fixed processor type (Intel Ice Lake), CPU and memory per container, image digests. All figures, charts and raw data links now use it, recomputed from the raw logs.
+- The page shows the first run next to the new one, and says that a development build with EDDI #1478 answered 11 to 13% fewer turns per second than 6.7.1.
+- Statements that no longer hold were replaced: processor, memory and load generator not recorded, Dify plugin version not pinned, overlap between Dify and n8n. New known gap: the test scripts had uncommitted changes when the tests ran.
+- Two independent reviews (raw data, translations). Corrected: the gap between the two runs is no longer blamed on the processor alone, "Read this first" says that 6.7.1 replies before it saves the turn, memory use was still growing at the end of the run, how idle n8n was, and what the Dify, n8n and OpenClaw runs need beyond the README.
+- Compared with the published article on Medium (22 December). Aligned: 372.5 conversations per second, the load generator peak during the measurement (17%; the 23% was one second before it), the total with the development build (2,307,490), and why the benchmark repository shows 345.7 ms for OpenClaw. Published date set to 22 December.
+- Added a link to the Medium article and a trademark line for the four other platforms.
+- Link preview image: larger text for feeds, "755,315 turns, none failed" and the page address added.
+- n8n licence read: the free version has no benchmark clause; the paid contracts do, and we have none.
+
+**Next steps:** have the comparative-advertising rules checked if in doubt; set `PUBLISHED_ON` and the change log date to the day of the merge. Seen on the way and not changed: "true OS-level parallelism" in two comparison tables (all locales), and comparison tables that are still English in zh, hi and th.
+
 ### 🏅 Recognition Row in the Homepage Hero (11 locales)
 
 - New logo strip across the bottom of the hero: UNIDO ("UNIDO-recognized solution", links to the UNIDO page), Red Hat ("Red Hat Certified Container", links to the Red Hat docs page) and OpenSSF (Best Practices: Gold, links to the badge).

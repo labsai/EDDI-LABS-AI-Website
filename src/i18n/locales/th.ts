@@ -28,7 +28,7 @@ const th: TranslationSchema = {
 		securityFirst: 'ความปลอดภัยก่อน',
 		securityFirstDesc: 'Vault, Audit Trails, ไม่มี eval()',
 		performance: 'ประสิทธิภาพ',
-		performanceDesc: 'ล้านเธรดพร้อมกัน',
+		performanceDesc: 'Java 25 Virtual Threads',
 		multiAgent: 'มัลติเอเจนต์',
 		multiAgentDesc: 'การทำงานร่วมกันแบบกลุ่มและ Intent Routing',
 		observability: 'Observability',
@@ -199,7 +199,7 @@ const th: TranslationSchema = {
 		sol4Title: 'Observability',
 		sol4Desc: 'ทุกขั้นตอน pipeline ถูกบันทึกใน <strong>immutable audit trail</strong> tokens, costs, timing, tool calls',
 		sol5Title: 'Enterprise Concurrency',
-		sol5Desc: 'Java 25 Virtual Threads บน Quarkus <strong>ล้านๆ lightweight threads</strong> สำหรับ I/O-bound LLM workloads',
+		sol5Desc: 'Java 25 บน Quarkus ใช้ <strong>virtual threads ที่มีน้ำหนักเบา</strong> สำหรับ I/O-bound LLM workloads',
 		sol6Title: 'Multi-Agent Orchestration',
 		sol6Desc:
 			'Intent-based agent discovery, managed conversations และ<strong>การทำงานร่วมกันแบบกลุ่ม</strong>: เอเจนต์ปรึกษาหารือใน 7 รูปแบบ ลงคะแนน ร่วมกันแก้ไขผลงานที่ใช้ร่วมกัน และเปิดที่นั่งให้มนุษย์ร่วมวง',
@@ -415,7 +415,7 @@ const th: TranslationSchema = {
 		securityCardTitle: '🔐 ความปลอดภัยก่อน',
 		securityCardDesc: 'ไม่มี <code>eval()</code>, การผสานรวม Vault, การป้องกัน path traversal, OIDC/Keycloak, พื้นที่ทำงานรายผู้ใช้, <strong>cryptographic audit trails</strong>',
 		perfCardTitle: '🚀 ประสิทธิภาพ',
-		perfCardDesc: 'Java 25 Virtual Threads บน Quarkus <strong>ล้านๆ lightweight threads</strong> สำหรับ I/O-bound LLM workloads',
+		perfCardDesc: 'Java 25 บน Quarkus ใช้ <strong>virtual threads ที่มีน้ำหนักเบา</strong> สำหรับ I/O-bound LLM workloads',
 		multiCardTitle: '🤖 มัลติเอเจนต์',
 		multiCardDesc: 'Intent-based discovery, managed conversations และ<strong>การทำงานร่วมกันแบบกลุ่ม</strong> พร้อมการลงคะแนน, artifacts ที่ใช้ร่วมกัน และมนุษย์ในฐานะสมาชิก',
 
@@ -430,7 +430,7 @@ const th: TranslationSchema = {
 			`ครอลเว็บไซต์หรืออัปโหลดไฟล์ PDF, Word, Excel และ PowerPoint เข้าสู่ฐานความรู้ที่รีเฟรชตามกำหนดเวลา ${EMBEDDING_PROVIDERS} ผู้ให้บริการ embedding, ${VECTOR_STORES} vector stores <strong>การดึงข้อมูลความรู้ระดับองค์กร</strong>พร้อมใช้งาน`,
 		cascadingCardTitle: '📈 การเรียงซ้อนโมเดล',
 		cascadingCardDesc:
-			'การกำหนดเส้นทางหลายโมเดลที่ปรับต้นทุนด้วยกลยุทธ์ความเชื่อมั่น การใช้งานจริงของรูปแบบนี้ที่เผยแพร่แล้วรายงาน<strong>ต้นทุน inference ลดลง 31 ถึง 58%</strong> โดยคุณภาพคงเดิม (<a href="/benchmarks/">หลักฐาน</a>)',
+			'การกำหนดเส้นทางหลายโมเดลที่ปรับต้นทุนด้วยกลยุทธ์ความเชื่อมั่น การใช้งานจริงของรูปแบบนี้ที่เผยแพร่แล้วรายงาน<strong>ต้นทุน inference ลดลง 31 ถึง 58%</strong> โดยคุณภาพคงเดิม (<a href="/benchmarks/research/">หลักฐาน</a>)',
 		modelsCardTitle: `🧭 ผู้ให้บริการ LLM ${LLM_PROVIDERS} ราย`,
 		modelsCardDesc:
 			'Claude, GPT, Gemini, Grok, DeepSeek, Kimi, Qwen, GLM, Mistral, Llama และอื่นๆ ทั้งแบบโฮสต์และแบบรันในเครื่อง <strong>แคตตาล็อกโมเดล</strong>แสดงว่าแต่ละโมเดลเก่งด้านใดและรันอย่างไร',
@@ -727,7 +727,7 @@ const th: TranslationSchema = {
 			],
 			evidenceTitle: 'ทำไมกฎจึงควรอยู่นอกโมเดล',
 			evidencePara:
-				'Prompt injection คือการโจมตีที่สำคัญที่สุดสำหรับเอเจนต์ที่ใช้เครื่องมือ ในเบนช์มาร์กหนึ่งของเอเจนต์ที่ใช้เครื่องมือ คำสั่งที่ซ่อนอยู่ในทิกเก็ตและ log ทำให้เอเจนต์ทำการที่ไม่ปลอดภัยถึง 82.5% ของครั้งเมื่อไม่มีการป้องกัน การป้องกันระดับ prompt ยังเหลือกรณีไม่ปลอดภัย 10 ถึง 26% มีเพียง policy gate ที่บังคับใช้ ณ จุดเรียกเครื่องมือเท่านั้นที่ลดลงเหลือศูนย์ โดยยังปล่อยการเปลี่ยนแปลงที่ได้รับอนุมัติผ่านไปได้ นี่คือเหตุผลที่ EDDI บังคับใช้กฎในเอนจิน ที่ขอบเขตของเครื่องมือ ซึ่งข้อความที่ถูกแทรกเข้ามาไม่สามารถโน้มน้าวให้ผ่านไปได้ <a href="/benchmarks/">หน้าหลักฐาน</a>รวบรวมงานวิจัยไว้',
+				'Prompt injection คือการโจมตีที่สำคัญที่สุดสำหรับเอเจนต์ที่ใช้เครื่องมือ ในเบนช์มาร์กหนึ่งของเอเจนต์ที่ใช้เครื่องมือ คำสั่งที่ซ่อนอยู่ในทิกเก็ตและ log ทำให้เอเจนต์ทำการที่ไม่ปลอดภัยถึง 82.5% ของครั้งเมื่อไม่มีการป้องกัน การป้องกันระดับ prompt ยังเหลือกรณีไม่ปลอดภัย 10 ถึง 26% มีเพียง policy gate ที่บังคับใช้ ณ จุดเรียกเครื่องมือเท่านั้นที่ลดลงเหลือศูนย์ โดยยังปล่อยการเปลี่ยนแปลงที่ได้รับอนุมัติผ่านไปได้ นี่คือเหตุผลที่ EDDI บังคับใช้กฎในเอนจิน ที่ขอบเขตของเครื่องมือ ซึ่งข้อความที่ถูกแทรกเข้ามาไม่สามารถโน้มน้าวให้ผ่านไปได้ <a href="/benchmarks/research/">หน้าหลักฐาน</a>รวบรวมงานวิจัยไว้',
 			hardeningTitle: 'บันทึกการเสริมความแข็งแกร่ง',
 			hardeningPara: 'งานด้านความปลอดภัยดำเนินไปอย่างต่อเนื่อง และเราเผยแพร่สิ่งที่พบ รอบล่าสุด:',
 			hardeningItems: [
@@ -752,7 +752,7 @@ const th: TranslationSchema = {
 			vtPara2: 'Java Virtual Threads แก้ปัญหานี้ได้อย่างงดงาม',
 			heading2: 'จุดเด่นด้านประสิทธิภาพ',
 			items: [
-				'<strong>Virtual Threads</strong> ล้านๆ lightweight threads',
+				'<strong>Virtual Threads</strong> เธรดน้ำหนักเบาสำหรับการเรียก LLM พร้อมกัน แต่ละเธรดคืนทรัพยากรให้งานอื่นระหว่างรอ I/O',
 				'<strong>Quarkus Runtime</strong> Java แบบ cloud-native พร้อม hot reload ในโหมด dev ปรับแต่งสำหรับคอนเทนเนอร์ ให้ throughput สูงกว่าและเริ่มต้นเร็วกว่าสแต็ก JVM รุ่นเก่าอย่างชัดเจน พร้อมใช้หน่วยความจำน้อยกว่า',
 				'<strong>Connection Pool ที่รองรับ Loom</strong> Agroal connection pooling หลีกเลี่ยงปัญหา ThreadLocal bottleneck ที่อาจส่งผลต่อ pool แบบดั้งเดิมภายใต้โหลด virtual thread',
 				'<strong>NATS JetStream</strong> horizontal scaling',
@@ -763,7 +763,7 @@ const th: TranslationSchema = {
 			],
 			benchTitle: 'ประสิทธิภาพในบริบท',
 			benchPara: 'ไม่มี runtime ใดชนะในทุกสถานการณ์ Node.js อาจทำได้ดีกว่า Java ในสถานการณ์ routing แบบ pure-I/O ที่เฉพาะเจาะจงมาก ขณะที่ Java นำหน้าอย่างสม่ำเสมอในเวิร์กโหลดที่มีงานใช้ CPU หนัก ซึ่งเป็นสิ่งที่ AI agents ต้องการอย่างแท้จริง เอเจนต์สมัยใหม่ทำงานแบบผสมผสานระหว่าง <strong>I/O ปริมาณมหาศาล</strong> (การเรียก LLM API, การคิวรีเวกเตอร์) กับ<strong>การประมวลผลเข้มข้น</strong> (การแปลงข้อมูล, ลอจิกการเราท์, การประมวลผล embedding, การประเมินความเชื่อมั่น) โปรไฟล์เวิร์กโหลดแบบผสมนี้คือจุดที่ virtual threads บน Quarkus ให้ข้อได้เปรียบสูงสุด',
-			benchPara2: 'สถาปัตยกรรมของ EDDI ได้รับการปรับแต่งโดยเจตนาสำหรับความเป็นจริงนี้: Quarkus กับ virtual threads สำหรับเลเยอร์การจัดการเอเจนต์ที่หนัก I/O รวมกับ connection pools ที่เข้ากันกับ Loom (Agroal) ซึ่งหลีกเลี่ยงปัญหาการแย่งชิง ThreadLocal ที่พบในไลบรารี pooling แบบดั้งเดิมภายใต้ virtual thread concurrency สูง',
+			benchPara2: 'สถาปัตยกรรมของ EDDI ได้รับการปรับแต่งโดยเจตนาสำหรับความเป็นจริงนี้: Quarkus กับ virtual threads สำหรับเลเยอร์การจัดการเอเจนต์ที่หนัก I/O รวมกับ connection pools ที่เข้ากันกับ Loom (Agroal) ซึ่งหลีกเลี่ยงปัญหาการแย่งชิง ThreadLocal ที่พบในไลบรารี pooling แบบดั้งเดิมภายใต้ virtual thread concurrency สูง ดูตัวเลขที่วัดได้จริงใน<a href="/th/benchmarks/">เบนช์มาร์กประสิทธิภาพ EDDI</a>',
 		},
 		multiAgent: {
 			title: 'Multi-Agent Orchestration',
@@ -780,7 +780,7 @@ const th: TranslationSchema = {
 			],
 			heading3: 'การสนทนากลุ่มและการประสานงานขั้นสูง',
 			evidencePara:
-				'ทำไมต้องลงคะแนน ไม่ใช่แค่ถกเถียง? งานวิจัยเรื่องการถกเถียงแบบหลายเอเจนต์พบว่าการลงคะแนนเสียงข้างมากคือที่มาของผลลัพธ์ที่วัดได้ส่วนใหญ่ และเอเจนต์ที่มั่นใจและโน้มน้าวเก่งเพียงตัวเดียวก็ดึงทั้งกลุ่มไปสู่คำตอบที่ผิดได้ การลงคะแนนใน EDDI เป็นอิสระต่อกัน บันทึกความเห็นแย้งของฝ่ายที่แพ้ และสมาชิกแต่ละคนรันบนโมเดลต่างกันได้ <a href="/benchmarks/">หน้าหลักฐาน</a>มีงานวิจัยเหล่านี้',
+				'ทำไมต้องลงคะแนน ไม่ใช่แค่ถกเถียง? งานวิจัยเรื่องการถกเถียงแบบหลายเอเจนต์พบว่าการลงคะแนนเสียงข้างมากคือที่มาของผลลัพธ์ที่วัดได้ส่วนใหญ่ และเอเจนต์ที่มั่นใจและโน้มน้าวเก่งเพียงตัวเดียวก็ดึงทั้งกลุ่มไปสู่คำตอบที่ผิดได้ การลงคะแนนใน EDDI เป็นอิสระต่อกัน บันทึกความเห็นแย้งของฝ่ายที่แพ้ และสมาชิกแต่ละคนรันบนโมเดลต่างกันได้ <a href="/benchmarks/research/">หน้าหลักฐาน</a>มีงานวิจัยเหล่านี้',
 			para2: 'EDDI รองรับ<strong>การสนทนากลุ่มของหลายเอเจนต์</strong>พร้อมรูปแบบการสนทนาในตัว 7 แบบ, การลงคะแนนอย่างชัดเจน, ผลงานที่ใช้ร่วมกัน, ทีมถาวร, การสร้างเอเจนต์แบบไดนามิก, โครงสร้างกลุ่มซ้อน และ meta-agent ที่ควบคุมแพลตฟอร์มเอง:',
 			items2: [
 				'<strong>7 รูปแบบการสนทนา</strong> Round Table, Peer Review, Devil\'s Advocate, Delphi, Debate, <strong>Task Force</strong> (PLAN → EXECUTE → VERIFY → SYNTHESIS) และ <strong>Negotiation</strong> (ข้อเสนอ, การยอมผ่อนปรน และผู้ชี้ขาด)',
@@ -915,7 +915,7 @@ const th: TranslationSchema = {
 			],
 			heading3: 'วิธีการทำงาน',
 			para2:
-				'กำหนดค่า cascade chain ของโมเดลเรียงตามต้นทุน สำหรับแต่ละข้อความผู้ใช้ EDDI จะลองโมเดลถูกที่สุดก่อนและประเมินความเชื่อมั่น หากความเชื่อมั่นต่ำกว่าเกณฑ์จะเพิ่มระดับไปยังโมเดลถัดไปใน chain โดยอัตโนมัติ การใช้งานจริงของรูปแบบนี้ที่เผยแพร่แล้วรายงาน<strong>ต้นทุน inference ลดลง 31% (เวิร์กโหลดโปรดักชัน 75,000 คำถาม) ถึง 58% (โครงการนำร่องในองค์กร 8 สัปดาห์)</strong> โดยคุณภาพคงเดิม คุณจะประหยัดได้เท่าไรขึ้นอยู่กับสัดส่วนคำถามง่ายของคุณ และราคาของแต่ละชั้นห่างกันเท่าใด: ดู<a href="/benchmarks/">หลักฐานและข้อจำกัด</a>',
+				'กำหนดค่า cascade chain ของโมเดลเรียงตามต้นทุน สำหรับแต่ละข้อความผู้ใช้ EDDI จะลองโมเดลถูกที่สุดก่อนและประเมินความเชื่อมั่น หากความเชื่อมั่นต่ำกว่าเกณฑ์จะเพิ่มระดับไปยังโมเดลถัดไปใน chain โดยอัตโนมัติ การใช้งานจริงของรูปแบบนี้ที่เผยแพร่แล้วรายงาน<strong>ต้นทุน inference ลดลง 31% (เวิร์กโหลดโปรดักชัน 75,000 คำถาม) ถึง 58% (โครงการนำร่องในองค์กร 8 สัปดาห์)</strong> โดยคุณภาพคงเดิม คุณจะประหยัดได้เท่าไรขึ้นอยู่กับสัดส่วนคำถามง่ายของคุณ และราคาของแต่ละชั้นห่างกันเท่าใด: ดู<a href="/benchmarks/research/">หลักฐานและข้อจำกัด</a>',
 		},
 		humanInTheLoop: {
 			title: `การกำกับดูแลแบบมีมนุษย์ร่วมตัดสินใจ`,
@@ -932,7 +932,7 @@ const th: TranslationSchema = {
 			],
 			evidenceTitle: 'ด่านน้อย แต่วางถูกที่',
 			evidencePara:
-				'ด่านอนุมัติโดยมนุษย์ได้ผล: ในการศึกษาแบบควบคุมหนึ่ง ด่านตัดสินใจโดยมนุษย์ที่มีผลผูกพันสามด่านลดความล้มเหลวร้ายแรงในงานวิจัยที่ใช้ AI ช่วยจาก 72% เหลือ 16% แต่ความใส่ใจของผู้ตรวจมีจำกัด และเมื่อเกินจุดหนึ่ง การยกระดับมากขึ้นทำให้ระบบปลอดภัยน้อยลง ไม่ใช่มากขึ้น นี่คือเหตุผลที่ EDDI กำหนดระดับความเข้มงวดของการอนุมัติแยกตาม endpoint และตามเครื่องมือ ด้วยรายการอนุญาตและรายการยกเว้นแบบ glob เพื่อให้คนเห็นเฉพาะการตัดสินใจที่ต้องใช้มนุษย์จริงๆ <a href="/benchmarks/">หน้าหลักฐาน</a>มีงานวิจัยเหล่านี้',
+				'ด่านอนุมัติโดยมนุษย์ได้ผล: ในการศึกษาแบบควบคุมหนึ่ง ด่านตัดสินใจโดยมนุษย์ที่มีผลผูกพันสามด่านลดความล้มเหลวร้ายแรงในงานวิจัยที่ใช้ AI ช่วยจาก 72% เหลือ 16% แต่ความใส่ใจของผู้ตรวจมีจำกัด และเมื่อเกินจุดหนึ่ง การยกระดับมากขึ้นทำให้ระบบปลอดภัยน้อยลง ไม่ใช่มากขึ้น นี่คือเหตุผลที่ EDDI กำหนดระดับความเข้มงวดของการอนุมัติแยกตาม endpoint และตามเครื่องมือ ด้วยรายการอนุญาตและรายการยกเว้นแบบ glob เพื่อให้คนเห็นเฉพาะการตัดสินใจที่ต้องใช้มนุษย์จริงๆ <a href="/benchmarks/research/">หน้าหลักฐาน</a>มีงานวิจัยเหล่านี้',
 			timeoutTitle: `นโยบายหมดเวลา`,
 			timeoutPara: `มนุษย์ไม่ใช่บริการที่พร้อมใช้งานตลอดเวลา ทุกจุดอนุมัติจึงต้องประกาศว่าจะเกิดอะไรขึ้นเมื่อไม่มีใครตอบทันเวลา:`,
 			timeoutItems: [
@@ -1025,7 +1025,7 @@ const th: TranslationSchema = {
 			rfpDesc: 'เมื่อประเมินแพลตฟอร์มการจัดการ AI Agent คำถามเหล่านี้คือสิ่งที่แยกโครงสร้างพื้นฐานระดับ production ออกจากโปรโตไทป์ที่เปราะบาง:',
 			rfpItems: [
 				{ category: 'Architecture', question: 'Does the platform execute user-supplied code at runtime?', eddiAnswer: 'No. EDDI uses declarative JSON configuration only.' },
-				{ category: 'Performance', question: 'How does the platform handle thousands of concurrent agent conversations?', eddiAnswer: 'Java 25 virtual threads provide true OS-level parallelism.' },
+				{ category: 'Performance', question: 'How does the platform handle thousands of concurrent agent conversations?', eddiAnswer: 'Java 25 virtual threads let many conversations wait for models and tools at the same time, without an operating system thread for each.' },
 				{ category: 'Integration', question: 'Can agents consume external tools and services through open standards?', eddiAnswer: '108 MCP tools, A2A protocol, OpenAPI 3.1 generation/consumption, and OAuth 2.0/OIDC, all open standards, plus an OpenAI-compatible API for any OpenAI client.' },
 				{ category: 'Data Privacy', question: 'How are data subject rights implemented?', eddiAnswer: 'Unified REST API cascades across all 5 data stores. 15+ frameworks.' },
 				{ category: 'Security', question: 'What is the platform\'s architectural security posture?', eddiAnswer: 'No dynamic code execution. OIDC/Keycloak, AES-256-GCM vault, HMAC-SHA256 audit trails.' },
@@ -1055,7 +1055,7 @@ const th: TranslationSchema = {
 			],
 			roiTitle: 'กรณีทางธุรกิจ',
 			roiPara:
-				'คุณค่าของ EDDI วัดจาก<strong>สิ่งที่ทีมไม่ต้องสร้างเอง</strong>: REST APIs, ระบบยืนยันตัวตน, โครงสร้างพื้นฐานการตรวจสอบ, UI จัดการ และเครื่องมือ compliance ที่มิฉะนั้นจะกินเวลาวิศวกรรมหลายเดือน model cascading ยังลดค่าใช้จ่าย LLM ลงได้อีกด้วยการเราท์คำถามง่ายไปยังโมเดลที่ถูกกว่า และยกระดับเฉพาะเมื่อความเชื่อมั่นต่ำ: การใช้งานจริงของรูปแบบนี้ที่เผยแพร่แล้วรายงานต้นทุน inference ลดลง 31 ถึง 58% โดยคุณภาพคงเดิม (<a href="/benchmarks/">หลักฐาน</a>)',
+				'คุณค่าของ EDDI วัดจาก<strong>สิ่งที่ทีมไม่ต้องสร้างเอง</strong>: REST APIs, ระบบยืนยันตัวตน, โครงสร้างพื้นฐานการตรวจสอบ, UI จัดการ และเครื่องมือ compliance ที่มิฉะนั้นจะกินเวลาวิศวกรรมหลายเดือน model cascading ยังลดค่าใช้จ่าย LLM ลงได้อีกด้วยการเราท์คำถามง่ายไปยังโมเดลที่ถูกกว่า และยกระดับเฉพาะเมื่อความเชื่อมั่นต่ำ: การใช้งานจริงของรูปแบบนี้ที่เผยแพร่แล้วรายงานต้นทุน inference ลดลง 31 ถึง 58% โดยคุณภาพคงเดิม (<a href="/benchmarks/research/">หลักฐาน</a>)',
 			roiPara2: 'สำหรับอุตสาหกรรมที่มีการกำกับดูแล สมการต้นทุนยิ่งชัดเจนกว่า: ทางเลือกอื่นคือการนำระบบปฏิบัติตามข้อกำหนดแบบกำหนดเองที่ครอบคลุมกรอบกฎระเบียบ 15+ กรอบ',
 		},
 		vsAlternatives: {
@@ -1081,7 +1081,7 @@ const th: TranslationSchema = {
 			builderComparisonTitle: 'Architecture Comparison',
 			builderComparisonHeaders: { dimension: 'Dimension', builders: 'Visual Node Builders', eddi: 'EDDI' },
 			builderComparisonRows: [
-			{ dimension: 'Runtime', builders: 'Node.js single-threaded event loop', eddi: 'JVM with millions of virtual threads' },
+			{ dimension: 'Runtime', builders: 'Node.js single-threaded event loop', eddi: 'JVM with virtual threads' },
 			{ dimension: 'Concurrency Model', builders: 'Async callbacks, blocks on CPU-intensive tasks', eddi: 'True OS-level parallelism, virtual threads yield during I/O waits' },
 			{ dimension: 'Code Execution', builders: 'Dynamic eval() / code blocks', eddi: 'Zero eval() declarative JSON only' },
 			{ dimension: 'Security Posture', builders: 'Publicly documented critical CVEs across major platforms', eddi: 'No dynamic code execution by design' },
