@@ -22,6 +22,58 @@ const lang = Astro.props.lang ?? getLocaleFromUrl(Astro.url);
 const { localized = true } = Astro.props;
 const t = await getTranslations(lang);
 const compareCopy = await getCompareCopy(lang);
+
+const n = t.nav;
+const to = (path: string) => localePath(lang, path);
+
+/** One menu for desktop and mobile. Benchmarks, models and integrations are plain links. */
+interface MenuItem { href: string; icon: string; label: string; desc: string; external?: boolean }
+const features: MenuItem[] = [
+	{ href: to('/features/manager/'), icon: '🖥️', label: n.eddiManager, desc: n.eddiManagerDesc },
+	{ href: to('/features/mcp-server/'), icon: '🔌', label: n.mcpServer, desc: n.mcpServerDesc },
+	{ href: to('/features/config-as-code/'), icon: '⚙️', label: n.configAsCode, desc: n.configAsCodeDesc },
+	{ href: to('/features/security/'), icon: '🔐', label: n.securityFirst, desc: n.securityFirstDesc },
+	{ href: to('/features/human-in-the-loop/'), icon: '✋', label: n.humanInTheLoop, desc: n.humanInTheLoopDesc },
+	{ href: to('/features/multi-agent/'), icon: '🤖', label: n.multiAgent, desc: n.multiAgentDesc },
+	{ href: to('/features/memory/'), icon: '🧠', label: n.memory, desc: n.memoryDesc },
+	{ href: to('/features/rag/'), icon: '📚', label: n.rag, desc: n.ragDesc },
+	{ href: to('/features/model-cascading/'), icon: '📈', label: n.modelCascading, desc: n.modelCascadingDesc },
+	{ href: to('/features/scheduling/'), icon: '⏰', label: n.scheduling, desc: n.schedulingDesc },
+	{ href: to('/features/performance/'), icon: '🚀', label: n.performance, desc: n.performanceDesc },
+	{ href: to('/features/observability/'), icon: '📊', label: n.observability, desc: n.observabilityDesc },
+	{ href: to('/features/code-quality/'), icon: '🧪', label: n.codeQuality, desc: n.codeQualityDesc },
+	{ href: to('/features/ai-ready/'), icon: '🧩', label: n.aiReady, desc: n.aiReadyDesc },
+];
+const enterprise: MenuItem[] = [
+	{ href: to('/enterprise/why-eddi/'), icon: '💡', label: n.whyEddi, desc: n.whyEddiDesc },
+	{ href: to('/use-cases/'), icon: '📋', label: n.useCases, desc: n.useCasesDesc },
+	{ href: to('/enterprise/vs-alternatives/'), icon: '⚖️', label: n.vsAlternatives, desc: n.vsAlternativesDesc },
+	{ href: to('/compare/'), icon: '🆚', label: compareCopy.ui.navLabel, desc: compareCopy.ui.navDesc },
+	{ href: to('/enterprise/compliance/'), icon: '🏛️', label: n.euAiAct, desc: n.euAiActDesc },
+	{ href: to('/enterprise/trust/'), icon: '📜', label: n.trackRecord, desc: n.trackRecordDesc },
+];
+const docs: MenuItem[] = [
+	{ href: 'https://docs.labs.ai', icon: '📖', label: n.documentation, desc: n.documentationDesc, external: true },
+	// Guides are English-only, so this path is deliberately not locale-prefixed
+	{ href: '/guides/', icon: '🧭', label: n.guides, desc: n.guidesDesc },
+	{ href: to('/whats-new/'), icon: '🆕', label: n.whatsNew, desc: n.whatsNewDesc },
+];
+const links = [
+	{ href: to('/models/'), label: n.models },
+	{ href: to('/integrations/'), label: n.integrations },
+	{ href: to('/benchmarks/'), label: n.benchmarks },
+];
+const groups = [
+	{ id: 'features', label: n.features, items: features, active: isIn(to('/features/')) },
+	{ id: 'enterprise', label: n.solutions, items: enterprise, active: isIn(to('/enterprise/'), ...enterprise.map((i) => i.href)) },
+];
+const docsGroup = { id: 'docs', label: n.docs, items: docs, active: isIn(...docs.map((i) => i.href)) };
+
+function isIn(...prefixes: string[]) {
+	return prefixes.some((prefix) => Astro.url.pathname.startsWith(prefix));
+}
+const current = (href: string) => (Astro.url.pathname === href ? 'page' : undefined);
+const blank = (external?: boolean) => (external ? { target: '_blank', rel: 'noopener' } : {});
 ---
 
 <AnnouncementBanner />
@@ -37,172 +89,52 @@ const compareCopy = await getCompareCopy(lang);
 
 		<!-- Desktop Navigation -->
 		<nav class="eddi-nav desktop-only" aria-label="Main navigation">
+			{groups.map((group) => (
+				<div class="eddi-nav-item has-dropdown">
+					<button class:list={['eddi-nav-link', { 'eddi-nav-active': group.active }]} aria-expanded="false" aria-haspopup="true">
+						{group.label} <svg aria-hidden="true" class="eddi-chevron" viewBox="0 0 20 20" fill="currentColor" width="12" height="12"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+					</button>
+					<div class={`eddi-dropdown ${group.id}-dropdown`}>
+						<div class="eddi-dropdown-grid">
+							{group.items.map((item) => (
+								<a href={item.href} class="eddi-dropdown-item" aria-current={current(item.href)} {...blank(item.external)}>
+									<span class="eddi-dropdown-icon" aria-hidden="true">{item.icon}</span>
+									<div>
+										<strong>{item.label}</strong>
+										<span>{item.desc}</span>
+									</div>
+								</a>
+							))}
+						</div>
+						{group.id === 'features' && (
+							<div class="eddi-dropdown-footer">
+								<a href={to('/features/overview/')}>{n.viewAllFeatures}</a>
+							</div>
+						)}
+					</div>
+				</div>
+			))}
+			{links.map((link) => (
+				<a href={link.href} class:list={['eddi-nav-link', { 'eddi-nav-active': isIn(link.href) }]} aria-current={current(link.href)}>{link.label}</a>
+			))}
 			<div class="eddi-nav-item has-dropdown">
-				<button class="eddi-nav-link" aria-expanded="false" aria-haspopup="true">
-					{t.nav.features} <svg class="eddi-chevron" viewBox="0 0 20 20" fill="currentColor" width="12" height="12"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+				<button class:list={['eddi-nav-link', { 'eddi-nav-active': docsGroup.active }]} aria-expanded="false" aria-haspopup="true">
+					{docsGroup.label} <svg aria-hidden="true" class="eddi-chevron" viewBox="0 0 20 20" fill="currentColor" width="12" height="12"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
 				</button>
-				<div class="eddi-dropdown features-dropdown">
+				<div class={`eddi-dropdown ${docsGroup.id}-dropdown`}>
 					<div class="eddi-dropdown-grid">
-						<a href={localePath(lang, '/features/manager/')} class="eddi-dropdown-item">
-							<span class="eddi-dropdown-icon">🖥️</span>
-							<div>
-								<strong>{t.nav.eddiManager}</strong>
-								<span>{t.nav.eddiManagerDesc}</span>
-							</div>
-						</a>
-						<a href={localePath(lang, '/features/mcp-server/')} class="eddi-dropdown-item">
-							<span class="eddi-dropdown-icon">🔌</span>
-							<div>
-								<strong>{t.nav.mcpServer}</strong>
-								<span>{t.nav.mcpServerDesc}</span>
-							</div>
-						</a>
-						<a href={localePath(lang, '/features/config-as-code/')} class="eddi-dropdown-item">
-							<span class="eddi-dropdown-icon">⚙️</span>
-							<div>
-								<strong>{t.nav.configAsCode}</strong>
-								<span>{t.nav.configAsCodeDesc}</span>
-							</div>
-						</a>
-						<a href={localePath(lang, '/features/security/')} class="eddi-dropdown-item">
-							<span class="eddi-dropdown-icon">🔐</span>
-							<div>
-								<strong>{t.nav.securityFirst}</strong>
-								<span>{t.nav.securityFirstDesc}</span>
-							</div>
-						</a>
-						<a href={localePath(lang, '/features/human-in-the-loop/')} class="eddi-dropdown-item">
-							<span class="eddi-dropdown-icon">✋</span>
-							<div>
-								<strong>{t.nav.humanInTheLoop}</strong>
-								<span>{t.nav.humanInTheLoopDesc}</span>
-							</div>
-						</a>
-						<a href={localePath(lang, '/features/performance/')} class="eddi-dropdown-item">
-							<span class="eddi-dropdown-icon">🚀</span>
-							<div>
-								<strong>{t.nav.performance}</strong>
-								<span>{t.nav.performanceDesc}</span>
-							</div>
-						</a>
-						<a href={localePath(lang, '/features/multi-agent/')} class="eddi-dropdown-item">
-							<span class="eddi-dropdown-icon">🤖</span>
-							<div>
-								<strong>{t.nav.multiAgent}</strong>
-								<span>{t.nav.multiAgentDesc}</span>
-							</div>
-						</a>
-						<a href={localePath(lang, '/features/observability/')} class="eddi-dropdown-item">
-							<span class="eddi-dropdown-icon">📊</span>
-							<div>
-								<strong>{t.nav.observability}</strong>
-								<span>{t.nav.observabilityDesc}</span>
-							</div>
-						</a>
-						<a href={localePath(lang, '/features/code-quality/')} class="eddi-dropdown-item">
-							<span class="eddi-dropdown-icon">🧪</span>
-							<div>
-								<strong>{t.nav.codeQuality}</strong>
-								<span>{t.nav.codeQualityDesc}</span>
-							</div>
-						</a>
-						<a href={localePath(lang, '/features/ai-ready/')} class="eddi-dropdown-item">
-							<span class="eddi-dropdown-icon">🧩</span>
-							<div>
-								<strong>{t.nav.aiReady}</strong>
-								<span>{t.nav.aiReadyDesc}</span>
-							</div>
-						</a>
-						<a href={localePath(lang, '/features/memory/')} class="eddi-dropdown-item">
-							<span class="eddi-dropdown-icon">🧠</span>
-							<div>
-								<strong>{t.nav.memory}</strong>
-								<span>{t.nav.memoryDesc}</span>
-							</div>
-						</a>
-						<a href={localePath(lang, '/features/rag/')} class="eddi-dropdown-item">
-							<span class="eddi-dropdown-icon">📚</span>
-							<div>
-								<strong>{t.nav.rag}</strong>
-								<span>{t.nav.ragDesc}</span>
-							</div>
-						</a>
-						<a href={localePath(lang, '/features/model-cascading/')} class="eddi-dropdown-item">
-							<span class="eddi-dropdown-icon">📈</span>
-							<div>
-								<strong>{t.nav.modelCascading}</strong>
-								<span>{t.nav.modelCascadingDesc}</span>
-							</div>
-						</a>
-						<a href={localePath(lang, '/features/scheduling/')} class="eddi-dropdown-item">
-							<span class="eddi-dropdown-icon">⏰</span>
-							<div>
-								<strong>{t.nav.scheduling}</strong>
-								<span>{t.nav.schedulingDesc}</span>
-							</div>
-						</a>
-					</div>
-					<div class="eddi-dropdown-footer">
-						<a href={localePath(lang, '/features/overview/')}>{t.nav.viewAllFeatures}</a>
+						{docsGroup.items.map((item) => (
+							<a href={item.href} class="eddi-dropdown-item" aria-current={current(item.href)} {...blank(item.external)}>
+								<span class="eddi-dropdown-icon" aria-hidden="true">{item.icon}</span>
+								<div>
+									<strong>{item.label}</strong>
+									<span>{item.desc}</span>
+								</div>
+							</a>
+						))}
 					</div>
 				</div>
 			</div>
-
-			<div class="eddi-nav-item has-dropdown">
-				<button class="eddi-nav-link" aria-expanded="false" aria-haspopup="true">
-					{t.nav.solutions} <svg class="eddi-chevron" viewBox="0 0 20 20" fill="currentColor" width="12" height="12"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
-				</button>
-				<div class="eddi-dropdown solutions-dropdown">
-					<a href={localePath(lang, '/enterprise/why-eddi/')} class="eddi-dropdown-item">
-						<span class="eddi-dropdown-icon">💡</span>
-						<div>
-							<strong>{t.nav.whyEddi}</strong>
-							<span>{t.nav.whyEddiDesc}</span>
-						</div>
-					</a>
-					<a href={localePath(lang, '/enterprise/vs-alternatives/')} class="eddi-dropdown-item">
-						<span class="eddi-dropdown-icon">⚖️</span>
-						<div>
-							<strong>{t.nav.vsAlternatives}</strong>
-							<span>{t.nav.vsAlternativesDesc}</span>
-						</div>
-					</a>
-					<a href={localePath(lang, '/compare/')} class="eddi-dropdown-item">
-						<span class="eddi-dropdown-icon">🆚</span>
-						<div>
-							<strong>{compareCopy.ui.navLabel}</strong>
-							<span>{compareCopy.ui.navDesc}</span>
-						</div>
-					</a>
-					<a href={localePath(lang, '/enterprise/compliance/')} class="eddi-dropdown-item">
-						<span class="eddi-dropdown-icon">🏛️</span>
-						<div>
-							<strong>{t.nav.euAiAct}</strong>
-							<span>{t.nav.euAiActDesc}</span>
-						</div>
-					</a>
-					<a href={localePath(lang, '/enterprise/trust/')} class="eddi-dropdown-item">
-						<span class="eddi-dropdown-icon">📜</span>
-						<div>
-							<strong>{t.nav.trackRecord}</strong>
-							<span>{t.nav.trackRecordDesc}</span>
-						</div>
-					</a>
-					<a href={localePath(lang, '/use-cases/')} class="eddi-dropdown-item">
-						<span class="eddi-dropdown-icon">📋</span>
-						<div>
-							<strong>{t.nav.useCases}</strong>
-							<span>{t.nav.useCasesDesc}</span>
-						</div>
-					</a>
-				</div>
-			</div>
-
-			<!-- Guides are English-only, so this path is deliberately not locale-prefixed -->
-			<a href={localePath(lang, '/models/')} class="eddi-nav-link">{t.nav.models}</a>
-			<a href={localePath(lang, '/integrations/')} class="eddi-nav-link">{t.nav.integrations}</a>
-			<a href="/guides/" class="eddi-nav-link">{t.nav.guides}</a>
-			<a href="https://docs.labs.ai" class="eddi-nav-link" target="_blank" rel="noopener">{t.nav.docs} <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="margin-inline-start:2px;opacity:0.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
 		</nav>
 
 		<!-- Right side -->
@@ -233,49 +165,34 @@ const compareCopy = await getCompareCopy(lang);
 <!-- Mobile menu overlay -->
 <div class="eddi-mobile-menu" id="eddi-mobile-menu" aria-hidden="true" role="navigation" aria-label="Mobile navigation">
 	<div class="eddi-mobile-inner">
+		{groups.map((group) => (
+			<details class="eddi-mobile-section" open={group.active}>
+				<summary>{group.label} <svg aria-hidden="true" class="eddi-chevron" viewBox="0 0 20 20" fill="currentColor" width="12" height="12"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></summary>
+				{group.id === 'features' && (
+					<a href={to('/features/overview/')} aria-current={current(to('/features/overview/'))}><span class="eddi-mobile-icon" aria-hidden="true">✨</span> {n.allFeatures}</a>
+				)}
+				{group.items.map((item) => (
+					<a href={item.href} aria-current={current(item.href)} {...blank(item.external)}><span class="eddi-mobile-icon" aria-hidden="true">{item.icon}</span> {item.label}</a>
+				))}
+			</details>
+		))}
 		<div class="eddi-mobile-section">
-			<h3>{t.nav.features}</h3>
-			<a href={localePath(lang, '/features/overview/')}><span class="eddi-mobile-icon">✨</span> {t.nav.allFeatures}</a>
-			<a href={localePath(lang, '/features/manager/')}><span class="eddi-mobile-icon">🖥️</span> {t.nav.eddiManager}</a>
-			<a href={localePath(lang, '/features/mcp-server/')}><span class="eddi-mobile-icon">🔌</span> {t.nav.mcpServerMobile}</a>
-			<a href={localePath(lang, '/features/config-as-code/')}><span class="eddi-mobile-icon">⚙️</span> {t.nav.configAsCode}</a>
-			<a href={localePath(lang, '/features/security/')}><span class="eddi-mobile-icon">🔐</span> {t.nav.securityFirst}</a>
-			<a href={localePath(lang, '/features/human-in-the-loop/')}><span class="eddi-mobile-icon">✋</span> {t.nav.humanInTheLoop}</a>
-			<a href={localePath(lang, '/features/performance/')}><span class="eddi-mobile-icon">🚀</span> {t.nav.performance}</a>
-			<a href={localePath(lang, '/features/multi-agent/')}><span class="eddi-mobile-icon">🤖</span> {t.nav.multiAgent}</a>
-			<a href={localePath(lang, '/features/observability/')}><span class="eddi-mobile-icon">📊</span> {t.nav.observability}</a>
-			<a href={localePath(lang, '/features/code-quality/')}><span class="eddi-mobile-icon">🧪</span> {t.nav.codeQuality}</a>
-			<a href={localePath(lang, '/features/ai-ready/')}><span class="eddi-mobile-icon">🧩</span> {t.nav.aiReady}</a>
-			<a href={localePath(lang, '/features/memory/')}><span class="eddi-mobile-icon">🧠</span> {t.nav.memory}</a>
-			<a href={localePath(lang, '/features/rag/')}><span class="eddi-mobile-icon">📚</span> {t.nav.rag}</a>
-			<a href={localePath(lang, '/features/model-cascading/')}><span class="eddi-mobile-icon">📈</span> {t.nav.modelCascading}</a>
-			<a href={localePath(lang, '/features/scheduling/')}><span class="eddi-mobile-icon">⏰</span> {t.nav.scheduling}</a>
+			{links.map((link) => (
+				<a href={link.href} class="eddi-mobile-top" aria-current={current(link.href)}>{link.label}</a>
+			))}
 		</div>
-		<div class="eddi-mobile-section">
-			<h3>{t.nav.solutions}</h3>
-			<a href={localePath(lang, '/enterprise/why-eddi/')}><span class="eddi-mobile-icon">💡</span> {t.nav.whyEddi}</a>
-			<a href={localePath(lang, '/enterprise/vs-alternatives/')}><span class="eddi-mobile-icon">⚖️</span> {t.nav.vsAlternatives}</a>
-			<a href={localePath(lang, '/enterprise/compliance/')}><span class="eddi-mobile-icon">🏛️</span> {t.nav.euAiAct}</a>
-			<a href={localePath(lang, '/enterprise/trust/')}><span class="eddi-mobile-icon">📜</span> {t.nav.trackRecord}</a>
-			<a href={localePath(lang, '/use-cases/')}><span class="eddi-mobile-icon">📋</span> {t.nav.useCases}</a>
-		</div>
+		<details class="eddi-mobile-section" open={docsGroup.active}>
+			<summary>{docsGroup.label} <svg aria-hidden="true" class="eddi-chevron" viewBox="0 0 20 20" fill="currentColor" width="12" height="12"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></summary>
+			{docsGroup.items.map((item) => (
+				<a href={item.href} aria-current={current(item.href)} {...blank(item.external)}><span class="eddi-mobile-icon" aria-hidden="true">{item.icon}</span> {item.label}</a>
+			))}
+			<a href="https://github.com/labsai/EDDI" target="_blank" rel="noopener"><span class="eddi-mobile-icon" aria-hidden="true">🐙</span> {n.github}</a>
+		</details>
 		{SOLUTIONS_LIVE && (
 			<div class="eddi-mobile-section">
-				<h3>{t.footer.solutionsSite}</h3>
-				<a href={solutionsUrl(lang)} target="_blank" rel="noopener" class="eddi-mobile-commercial"><span class="eddi-mobile-icon">☁️</span> {t.nav.managedCloud} ↗</a>
+				<a href={solutionsUrl(lang)} target="_blank" rel="noopener" class="eddi-mobile-commercial" aria-label={t.footer.solutionsSite}>{n.managedCloud} ↗</a>
 			</div>
 		)}
-		<div class="eddi-mobile-section">
-			<h3>{t.nav.resources}</h3>
-			<a href={localePath(lang, '/models/')}><span class="eddi-mobile-icon">🔀</span> {t.nav.models}</a>
-			<a href={localePath(lang, '/integrations/')}><span class="eddi-mobile-icon">🔌</span> {t.nav.integrations}</a>
-			<a href={localePath(lang, '/compare/')}><span class="eddi-mobile-icon">⚖️</span> {compareCopy.ui.navLabel}</a>
-			<a href={localePath(lang, '/whats-new/')}><span class="eddi-mobile-icon">🆕</span> {t.nav.whatsNew}</a>
-			<a href="/guides/"><span class="eddi-mobile-icon">🧭</span> {t.nav.guides}</a>
-			<a href={localePath(lang, '/benchmarks/')}><span class="eddi-mobile-icon">📊</span> {t.nav.benchmarks}</a>
-			<a href="https://docs.labs.ai" target="_blank" rel="noopener"><span class="eddi-mobile-icon">📖</span> {t.nav.documentation}</a>
-			<a href="https://github.com/labsai/EDDI" target="_blank" rel="noopener"><span class="eddi-mobile-icon">🐙</span> {t.nav.github}</a>
-		</div>
 		<div class="eddi-mobile-cta">
 			<a href={localePath(lang, '/getting-started/')} class="eddi-cta">{t.nav.getStarted}</a>
 		</div>
@@ -417,7 +334,8 @@ const compareCopy = await getCompareCopy(lang);
 	.eddi-dropdown {
 		position: absolute;
 		top: calc(100% + 0.5rem);
-		inset-inline-start: 50%;
+		/* Physical on purpose: translateX is physical too, so this centres in RTL as well */
+		left: 50%;
 		transform: translateX(-50%) translateY(4px);
 		background: var(--color-bg-elevated);
 		border: 1px solid var(--color-border);
@@ -435,12 +353,29 @@ const compareCopy = await getCompareCopy(lang);
 		min-width: 34rem;
 	}
 
+	.enterprise-dropdown,
+	.docs-dropdown {
+		min-width: 20rem;
+	}
+
+	.enterprise-dropdown .eddi-dropdown-grid,
+	.docs-dropdown .eddi-dropdown-grid {
+		grid-template-columns: 1fr;
+	}
+
 	.has-dropdown:hover .eddi-dropdown,
 	.has-dropdown:focus-within .eddi-dropdown,
 	.has-dropdown .eddi-nav-link[aria-expanded="true"] + .eddi-dropdown {
 		opacity: 1;
 		visibility: visible;
 		transform: translateX(-50%) translateY(0);
+	}
+
+	/* Wide and first in the row: centred, it would run off the window */
+	.eddi-dropdown.features-dropdown {
+		left: auto;
+		inset-inline-start: 0;
+		transform: none !important;
 	}
 
 	.has-dropdown:hover .eddi-chevron,
@@ -658,17 +593,39 @@ const compareCopy = await getCompareCopy(lang);
 		padding: 1rem 1.25rem;
 	}
 
-	.eddi-mobile-section {
-		margin-bottom: 1.25rem;
+	/* Out-ranks the site-wide card style for details elements */
+	.eddi-mobile-menu .eddi-mobile-section,
+	.eddi-mobile-menu .eddi-mobile-section[open] {
+		margin: 0 0 0.25rem;
+		padding: 0;
+		background: none;
+		border: 0;
+		border-radius: 0;
+		box-shadow: none;
 	}
 
-	.eddi-mobile-section h3 {
-		font-size: 0.6875rem;
-		font-weight: 800;
-		text-transform: uppercase;
-		letter-spacing: 0.08em;
-		color: var(--color-accent-text);
-		margin: 0; margin-block-end: 0.5rem; margin-inline-start: 0.625rem;
+	.eddi-mobile-section summary,
+	.eddi-mobile-section .eddi-mobile-top,
+	.eddi-mobile-section .eddi-mobile-commercial {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		min-height: 3rem;
+		padding: 0.625rem 0.75rem;
+		font-size: 1.0625rem;
+		font-weight: 600;
+		color: var(--color-text);
+		border-radius: 0.375rem;
+		cursor: pointer;
+		list-style: none;
+	}
+
+	.eddi-mobile-section summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.eddi-mobile-section[open] summary .eddi-chevron {
+		transform: rotate(180deg);
 	}
 
 	.eddi-mobile-section a {
@@ -744,13 +701,17 @@ const compareCopy = await getCompareCopy(lang);
 	html[data-theme='light'] .eddi-theme-label-light { display: inline; }
 
 	/* ===== MOBILE ACTIVE PAGE ===== */
-	.eddi-mobile-section a.eddi-mobile-active {
+	.eddi-mobile-section a[aria-current="page"] {
 		color: var(--color-accent-text);
 		background: color-mix(in srgb, var(--color-accent) 8%, transparent);
 		font-weight: 600;
 	}
 
 	/* ===== DESKTOP NAV ACTIVE ===== */
+	.eddi-dropdown-item[aria-current='page'] {
+		background: var(--color-surface);
+	}
+
 	.eddi-nav-active {
 		color: var(--color-text) !important;
 	}
@@ -761,6 +722,13 @@ const compareCopy = await getCompareCopy(lang);
 	}
 	.mobile-only {
 		display: none !important;
+	}
+
+	/* Small laptops: the longer languages need the room. The link is also in the footer. */
+	@media (max-width: 75rem) {
+		.eddi-cta-secondary {
+			display: none !important;
+		}
 	}
 
 	@media (max-width: 64rem) {
@@ -792,7 +760,7 @@ const compareCopy = await getCompareCopy(lang);
 		const { signal } = eddiDropdownAC;
 
 		// Keyboard navigation for dropdowns
-		const dropdownToggles = document.querySelectorAll('.eddi-nav-link');
+		const dropdownToggles = document.querySelectorAll('button.eddi-nav-link');
 
 		dropdownToggles.forEach(toggle => {
 			toggle.addEventListener('click', () => {
@@ -837,7 +805,7 @@ const compareCopy = await getCompareCopy(lang);
 
 		function setMobileMenuFocusability(menu: HTMLElement, focusable: boolean) {
 			const tabVal = focusable ? null : '-1';
-			menu.querySelectorAll<HTMLElement>('a, button').forEach(el => {
+			menu.querySelectorAll<HTMLElement>('a, button, summary').forEach(el => {
 				if (tabVal) el.setAttribute('tabindex', tabVal);
 				else el.removeAttribute('tabindex');
 			});
@@ -873,31 +841,6 @@ const compareCopy = await getCompareCopy(lang);
 				document.documentElement.setAttribute('data-theme', next);
 				localStorage.setItem('eddi-theme', next);
 			});
-		});
-
-		// === Highlight active section (desktop) ===
-		const path = window.location.pathname;
-		document.querySelectorAll('.eddi-nav > .eddi-nav-link, .eddi-nav > .eddi-nav-item > .eddi-nav-link').forEach(el => {
-			const link = el as HTMLElement;
-			const href = link.getAttribute('href') || '';
-			const parent = link.closest('.eddi-nav-item');
-			const firstDropdownHref = parent?.querySelector('.eddi-dropdown-item')?.getAttribute('href') || '';
-
-			const checkHref = href || firstDropdownHref;
-			if (
-				(checkHref.includes('/features/') && path.includes('/features/')) ||
-				((checkHref.includes('/enterprise/') || checkHref.includes('/use-cases/')) && (path.includes('/enterprise/') || path.includes('/use-cases/')))
-			) {
-				link.classList.add('eddi-nav-active');
-			}
-		});
-
-		// === Highlight active page (mobile) ===
-		document.querySelectorAll('.eddi-mobile-section a').forEach(link => {
-			const href = link.getAttribute('href') || '';
-			if (href && !href.startsWith('http') && path === href) {
-				link.classList.add('eddi-mobile-active');
-			}
 		});
 	}
 

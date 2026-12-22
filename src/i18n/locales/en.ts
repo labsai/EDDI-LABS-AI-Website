@@ -68,9 +68,10 @@ const en = {
 		useCasesDesc: 'Deployment patterns for regulated industries',
 		// Mobile
 		allFeatures: 'All Features',
-		mcpServerMobile: `MCP Server (${MCP_TOOLS} Tools)`,
-		resources: 'Resources',
 		documentation: 'Documentation ↗',
+		documentationDesc: 'Setup, configuration and API reference',
+		guidesDesc: 'Docker, Kubernetes, migration and more',
+		whatsNewDesc: 'What the latest release brings',
 		github: 'GitHub ↗',
 		// Theme
 		switchToLightMode: 'Switch to Light Mode',

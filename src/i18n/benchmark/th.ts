@@ -1,5 +1,5 @@
 /** Thai copy for /benchmarks/. Source: en.ts. */
-import { ARTICLE, STORE_FIX_PR, PLAN_COMMIT, DEV_RUN, REPO, repoFile, type SetupId } from '../../data/eddi-benchmark';
+import { ARTICLE, STORE_FIX_PR, DEV_RUN, REPO, repoFile, type SetupId } from '../../data/eddi-benchmark';
 import { figures, ext } from './format';
 import type { BenchmarkCopy } from './en';
 
@@ -150,7 +150,7 @@ export const th: BenchmarkCopy = {
 	],
 
 	planTitle: 'สิ่งที่เราวางแผนจะวัดต่อไป',
-	planIntro: `เรา${ext(PLAN_COMMIT, 'เผยแพร่แผนนี้')}ก่อนผลลัพธ์ข้างต้น เพื่อให้ใครก็ตามเห็นได้หากเราเปลี่ยนวิธีการในภายหลัง การวัดทั้งหกรายการนี้ยังไม่มีรายการใดเสร็จสิ้น ผลลัพธ์ข้างต้นไม่ได้เป็นส่วนหนึ่งของแผน และตอบได้เพียงส่วนเล็ก ๆ ของแผนเท่านั้น`,
+	planIntro: 'การวัดทั้งหกรายการนี้ยังไม่มีรายการใดเสร็จสิ้น ผลลัพธ์ข้างต้นไม่ได้เป็นส่วนหนึ่งของแผน และตอบได้เพียงส่วนเล็ก ๆ ของแผนเท่านั้น',
 	planHeaders: { topic: 'หัวข้อ', metric: 'สิ่งที่เราจะวัด', why: 'เหตุผล' },
 	plan: [
 		{

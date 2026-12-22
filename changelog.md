@@ -4,6 +4,19 @@ All notable changes to the EDDI website will be documented in this file.
 
 ## [Unreleased]
 
+### 🧭 Main Menu Reworked (11 locales)
+
+- Benchmarks is now a main menu entry. Docs is a dropdown with the documentation, the guides and What's New, which the desktop menu did not link before.
+- Desktop and phone menus come from one list in `Header.astro`. On phones, Features, Enterprise and Docs fold away, so every entry is visible without scrolling past 15 features.
+- The current section is marked for every entry, also for screen readers (`aria-current`).
+- Fixed: in Arabic the dropdowns opened far from their button. In Portuguese the header was wider than the window on small laptops. Below 1200 px the Managed Cloud button is hidden, the footer keeps the link.
+- Fixed: the Korean and Thai menus called EDDI the only visual AI middleware on the JVM. They now say the same as the other languages.
+- **Needs a native check:** the new non-English menu descriptions.
+
+### 🩹 Benchmark Page
+
+- Removed the link to a website commit above the measurement plan, and the sentence around it. The table is unchanged.
+
 ### ⬆️ Dependencies
 
 - Astro 7.4.13 to 7.5.3, `@astrojs/sitemap` 3.7.8, `sharp` 0.35.6, Outfit and JetBrains Mono fonts 5.3.1, plus indirect updates (`semver` security fix). All built pages were compared before and after: only the minified inline scripts differ.

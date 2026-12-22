@@ -1,5 +1,5 @@
 /** Korean copy for /benchmarks/. Source: en.ts. */
-import { ARTICLE, STORE_FIX_PR, PLAN_COMMIT, DEV_RUN, REPO, repoFile, type SetupId } from '../../data/eddi-benchmark';
+import { ARTICLE, STORE_FIX_PR, DEV_RUN, REPO, repoFile, type SetupId } from '../../data/eddi-benchmark';
 import { figures, ext } from './format';
 import type { BenchmarkCopy } from './en';
 
@@ -150,7 +150,7 @@ export const ko: BenchmarkCopy = {
 	],
 
 	planTitle: '다음에 측정할 계획인 것',
-	planIntro: `위의 결과보다 먼저 ${ext(PLAN_COMMIT, '이 계획을 공개했으므로')}, 나중에 저희가 방법을 바꾸면 누구나 알 수 있습니다. 이 여섯 가지 측정 중 완료된 것은 아직 없습니다. 위의 결과는 계획에 포함된 것이 아니며, 계획의 작은 일부에만 답합니다.`,
+	planIntro: '이 여섯 가지 측정 중 완료된 것은 아직 없습니다. 위의 결과는 계획에 포함된 것이 아니며, 계획의 작은 일부에만 답합니다.',
 	planHeaders: { topic: '주제', metric: '측정할 내용', why: '이유' },
 	plan: [
 		{

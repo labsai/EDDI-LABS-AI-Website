@@ -7,7 +7,7 @@
  * The \u200F marks stop a figure that follows a Latin name ("n8n 56") from joining the name
  * as one left-to-right run, which would separate it from its unit.
  */
-import { ARTICLE, STORE_FIX_PR, PLAN_COMMIT, DEV_RUN, REPO, repoFile, type SetupId } from '../../data/eddi-benchmark';
+import { ARTICLE, STORE_FIX_PR, DEV_RUN, REPO, repoFile, type SetupId } from '../../data/eddi-benchmark';
 import { figures, ext } from './format';
 import type { BenchmarkCopy } from './en';
 
@@ -158,7 +158,7 @@ export const ar: BenchmarkCopy = {
 	],
 
 	planTitle: 'ما نخطط لقياسه لاحقاً',
-	planIntro: `${ext(PLAN_COMMIT, 'نشرنا هذه الخطة')} قبل النتائج الواردة أعلاه، كي يتمكن أي شخص من معرفة ما إذا غيّرنا المنهجية لاحقاً. لم يكتمل أي من هذه القياسات الستة. والنتائج أعلاه لم تكن جزءاً من الخطة، ولا تجيب إلا عن جزء صغير منها.`,
+	planIntro: 'لم يكتمل أي من هذه القياسات الستة. والنتائج أعلاه لم تكن جزءاً من الخطة، ولا تجيب إلا عن جزء صغير منها.',
 	planHeaders: { topic: 'الموضوع', metric: 'ما سنقيسه', why: 'السبب' },
 	plan: [
 		{

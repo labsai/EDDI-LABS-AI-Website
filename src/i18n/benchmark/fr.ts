@@ -1,5 +1,5 @@
 /** French copy for /benchmarks/. Source: en.ts. */
-import { ARTICLE, STORE_FIX_PR, PLAN_COMMIT, DEV_RUN, REPO, repoFile, type SetupId } from '../../data/eddi-benchmark';
+import { ARTICLE, STORE_FIX_PR, DEV_RUN, REPO, repoFile, type SetupId } from '../../data/eddi-benchmark';
 import { figures, ext } from './format';
 import type { BenchmarkCopy } from './en';
 
@@ -150,7 +150,7 @@ export const fr: BenchmarkCopy = {
 	],
 
 	planTitle: 'Ce que nous prévoyons de mesurer ensuite',
-	planIntro: `Nous avons ${ext(PLAN_COMMIT, 'publié ce plan')} avant les résultats ci-dessus, afin que chacun puisse voir si nous modifions la méthode par la suite. Aucune de ces six mesures n'est terminée. Les résultats ci-dessus ne faisaient pas partie du plan et n'y répondent que pour une petite part.`,
+	planIntro: 'Aucune de ces six mesures n\'est terminée. Les résultats ci-dessus ne faisaient pas partie du plan et n\'y répondent que pour une petite part.',
 	planHeaders: { topic: 'Sujet', metric: 'Ce que nous mesurerons', why: 'Pourquoi' },
 	plan: [
 		{

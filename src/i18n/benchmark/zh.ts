@@ -1,5 +1,5 @@
 /** Simplified Chinese copy for /benchmarks/. Source: en.ts. */
-import { ARTICLE, STORE_FIX_PR, PLAN_COMMIT, DEV_RUN, REPO, repoFile, type SetupId } from '../../data/eddi-benchmark';
+import { ARTICLE, STORE_FIX_PR, DEV_RUN, REPO, repoFile, type SetupId } from '../../data/eddi-benchmark';
 import { figures, ext } from './format';
 import type { BenchmarkCopy } from './en';
 
@@ -150,7 +150,7 @@ export const zh: BenchmarkCopy = {
 	],
 
 	planTitle: '我们接下来计划测量什么',
-	planIntro: `我们在得出上述结果之前就${ext(PLAN_COMMIT, '发布了这份计划')}，因此如果我们以后更改方法，任何人都能看出来。这6项测量目前都没有完成。上述结果不属于该计划，只回答了其中的一小部分。`,
+	planIntro: '这6项测量目前都没有完成。上述结果不属于该计划，只回答了其中的一小部分。',
 	planHeaders: { topic: '主题', metric: '我们将测量什么', why: '原因' },
 	plan: [
 		{

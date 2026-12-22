@@ -1,5 +1,5 @@
 /** Japanese copy for /benchmarks/. Source: en.ts. */
-import { ARTICLE, STORE_FIX_PR, PLAN_COMMIT, DEV_RUN, REPO, repoFile, type SetupId } from '../../data/eddi-benchmark';
+import { ARTICLE, STORE_FIX_PR, DEV_RUN, REPO, repoFile, type SetupId } from '../../data/eddi-benchmark';
 import { figures, ext } from './format';
 import type { BenchmarkCopy } from './en';
 
@@ -150,7 +150,7 @@ export const ja: BenchmarkCopy = {
 	],
 
 	planTitle: '次に測定する予定のもの',
-	planIntro: `上記の結果が出る前に${ext(PLAN_COMMIT, 'この計画を公開しました')}。そのため、後から方法を変更すれば、誰でもそれを確認できます。この6つの測定は、いずれもまだ完了していません。上記の結果はこの計画に含まれていたものではなく、計画のごく一部にしか答えていません。`,
+	planIntro: 'この6つの測定は、いずれもまだ完了していません。上記の結果はこの計画に含まれていたものではなく、計画のごく一部にしか答えていません。',
 	planHeaders: { topic: 'テーマ', metric: '測定する内容', why: '理由' },
 	plan: [
 		{

@@ -7,7 +7,7 @@
  * the title, the comparison table, the setup headings, the search description and the first
  * FAQ answer.
  */
-import { ARTICLE, STORE_FIX_PR, PLAN_COMMIT, DEV_RUN, REPO, repoFile, type SetupId } from '../../data/eddi-benchmark';
+import { ARTICLE, STORE_FIX_PR, DEV_RUN, REPO, repoFile, type SetupId } from '../../data/eddi-benchmark';
 import { figures, ext } from './format';
 
 const f = figures('en');
@@ -157,7 +157,7 @@ export const en = {
 	],
 
 	planTitle: 'What we plan to measure next',
-	planIntro: `We ${ext(PLAN_COMMIT, 'published this plan')} before the results above, so anyone can see if we change the method later. None of these six measurements is finished. The results above were not part of the plan and answer only a small part of it.`,
+	planIntro: 'None of these six measurements is finished. The results above were not part of the plan and answer only a small part of it.',
 	planHeaders: { topic: 'Topic', metric: 'What we will measure', why: 'Why' },
 	plan: [
 		{
