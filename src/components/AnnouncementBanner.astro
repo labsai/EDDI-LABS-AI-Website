@@ -6,21 +6,43 @@
  */
 import { getLocaleFromUrl, getTranslations, localePath } from '../i18n';
 import { EDDI_LATEST_VERSION } from '../i18n/version';
+import { BENCHMARK_COPY } from '../i18n/benchmark';
+import { EDDI_TESTED, MEASURED_ON } from '../data/eddi-benchmark';
+
+/** Since 22 December 2026, for a few weeks. Set to false to announce the latest release again. */
+const ANNOUNCE_BENCHMARK = true;
 
 const lang = getLocaleFromUrl(Astro.url);
 const t = await getTranslations(lang);
-// The What's New page summarises the release and links to the GitHub release notes.
-const whatsNewUrl = localePath(lang, '/whats-new/');
-// Keyed per release, so a visitor who dismissed an earlier announcement still sees the next one.
-const dismissKey = `eddi-banner-dismissed-${EDDI_LATEST_VERSION}`;
+const benchmarkUrl = localePath(lang, '/benchmarks/');
+// The benchmark page itself keeps the release news: a link to the page you are on is no use.
+const banner =
+	ANNOUNCE_BENCHMARK && Astro.url.pathname !== benchmarkUrl
+		? {
+				badge: `📊 EDDI ${EDDI_TESTED}`,
+				text: BENCHMARK_COPY[lang].bannerText,
+				link: BENCHMARK_COPY[lang].bannerLink,
+				href: benchmarkUrl,
+				id: `benchmark-${MEASURED_ON}`,
+			}
+		: {
+				badge: t.common.bannerBadge,
+				text: t.common.bannerText,
+				link: t.common.bannerLink,
+				// The What's New page summarises the release and links to the GitHub release notes.
+				href: localePath(lang, '/whats-new/'),
+				id: EDDI_LATEST_VERSION,
+			};
+// Keyed per announcement, so a visitor who dismissed an earlier one still sees the next.
+const dismissKey = `eddi-banner-dismissed-${banner.id}`;
 ---
 <div id="eddi-announcement-banner" class="announcement-banner" data-dismiss-key={dismissKey}>
 	<div class="announcement-content">
-		<span class="announcement-badge">{t.common.bannerBadge}</span>
+		<span class="announcement-badge">{banner.badge}</span>
 		<p class="announcement-text">
-			{t.common.bannerText}
-			<a href={whatsNewUrl} class="announcement-link">
-				{t.common.bannerLink} <span class="announcement-arrow" aria-hidden="true">&rarr;</span>
+			{banner.text}
+			<a href={banner.href} class="announcement-link">
+				{banner.link} <span class="announcement-arrow" aria-hidden="true">&rarr;</span>
 			</a>
 		</p>
 		<button id="eddi-dismiss-banner" aria-label="Dismiss banner" class="announcement-close" title="Dismiss">

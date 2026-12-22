@@ -10,6 +10,8 @@ export const de: BenchmarkCopy = {
 	metaTitle: `EDDI-Performance-Benchmark: ${f.tps('eddi')} Turns pro Sekunde`,
 	description: `EDDI 6.7.1 schaffte ${f.tps('eddi')} Turns pro Sekunde auf 16 vCPU, mit simuliertem, sofort antwortendem Modell und je ${f.ms('eddi')} ms CPU-Zeit. Rohdaten und Grenzen.`,
 	ogAlt: `EDDI-Performance-Benchmark: ${f.tps('eddi')} Konversations-Turns pro Sekunde auf einer Maschine mit 16 vCPU, ${f.ms('eddi')} ms CPU-Zeit pro Turn. Im selben Test brauchte Rasa ${f.ms('rasa')} ms ohne Sprachmodell, n8n ${f.ms('n8n2')} ms und Dify ${f.ms('dify')} ms. Simuliertes Modell, je ein Lauf, Dezember 2026, getestet vom EDDI-Team. EDDI beantwortete ${f.eddiTurns} Turns, keiner fiel bei einer Prüfung durch.`,
+	bannerText: `${f.tps('eddi')} Konversations-Turns pro Sekunde auf einer Maschine mit 16 vCPU, mit simuliertem Sprachmodell`,
+	bannerLink: 'Zum Benchmark',
 	badge: 'EDDI 6.7.1',
 	publishedLabel: 'Veröffentlicht am',
 	updatedLabel: 'Aktualisiert am',

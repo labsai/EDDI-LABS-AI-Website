@@ -17,6 +17,9 @@ export const en = {
 	metaTitle: `EDDI Performance Benchmark: ${f.tps('eddi')} Turns per Second`,
 	description: `EDDI 6.7.1 answered ${f.tps('eddi')} turns per second on a 16 vCPU machine with an instant, simulated model, at ${f.ms('eddi')} ms of CPU each. Raw data and limits.`,
 	ogAlt: `EDDI performance benchmark: ${f.tps('eddi')} conversation turns per second on one 16 vCPU machine, ${f.ms('eddi')} ms of CPU per turn. In the same test, Rasa used ${f.ms('rasa')} ms without a language model, n8n ${f.ms('n8n2')} ms and Dify ${f.ms('dify')} ms. Simulated model, one run each, December 2026, tested by the EDDI team. EDDI answered ${f.eddiTurns} turns, and none failed a check.`,
+	/** Site-wide banner, see AnnouncementBanner.astro. The badge in front of it says "EDDI 6.7.1". */
+	bannerText: `${f.tps('eddi')} conversation turns per second on one 16 vCPU machine, with a simulated language model`,
+	bannerLink: 'See the benchmark',
 	badge: 'EDDI 6.7.1',
 	publishedLabel: 'Published',
 	updatedLabel: 'Updated',

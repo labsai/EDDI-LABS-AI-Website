@@ -13,6 +13,11 @@ All notable changes to the EDDI website will be documented in this file.
 - Fixed: the Korean and Thai menus called EDDI the only visual AI middleware on the JVM. They now say the same as the other languages.
 - **Needs a native check:** the new non-English menu descriptions.
 
+### 📣 Banner: Benchmark (11 locales)
+
+- The site-wide banner announces the benchmark for a few weeks. To return to the release announcement, set `ANNOUNCE_BENCHMARK` to false in `AnnouncementBanner.astro`. The benchmark page itself keeps the release announcement with the Java4Shell fix.
+- **Needs a native check:** the new non-English banner texts.
+
 ### 🩹 404 Page
 
 - The language picker led to more missing pages (`/de/404/`). It now goes to the homepage of the chosen language and shows the visitor's language as current.

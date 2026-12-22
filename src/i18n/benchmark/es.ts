@@ -10,6 +10,8 @@ export const es: BenchmarkCopy = {
 	metaTitle: `Benchmark de rendimiento de EDDI: ${f.tps('eddi')} turnos por segundo`,
 	description: `EDDI 6.7.1 respondió a ${f.tps('eddi')} turnos por segundo en 16 vCPU con un modelo simulado e instantáneo, a ${f.ms('eddi')} ms de CPU por turno. Datos brutos y límites.`,
 	ogAlt: `Benchmark de rendimiento de EDDI: ${f.tps('eddi')} turnos de conversación por segundo en una sola máquina de 16 vCPU, ${f.ms('eddi')} ms de CPU por turno. En la misma prueba, Rasa usó ${f.ms('rasa')} ms sin modelo de lenguaje, n8n ${f.ms('n8n2')} ms y Dify ${f.ms('dify')} ms. Modelo simulado, una ejecución de cada uno, diciembre de 2026, prueba realizada por el equipo de EDDI. EDDI respondió ${f.eddiTurns} turnos y ninguno falló una comprobación.`,
+	bannerText: `${f.tps('eddi')} turnos de conversación por segundo en una sola máquina de 16 vCPU, con un modelo de lenguaje simulado`,
+	bannerLink: 'Ver el benchmark',
 	badge: 'EDDI 6.7.1',
 	publishedLabel: 'Publicado el',
 	updatedLabel: 'Actualizado el',
