@@ -13,6 +13,11 @@ All notable changes to the EDDI website will be documented in this file.
 - Fixed: the Korean and Thai menus called EDDI the only visual AI middleware on the JVM. They now say the same as the other languages.
 - **Needs a native check:** the new non-English menu descriptions.
 
+### 🩹 404 Page
+
+- The language picker led to more missing pages (`/de/404/`). It now goes to the homepage of the chosen language and shows the visitor's language as current.
+- The page is `noindex` and no longer has a canonical URL, language alternates or structured data for an address that does not exist.
+
 ### 🩹 Benchmark Page
 
 - Removed the link to a website commit above the measurement plan, and the sentence around it. The table is unchanged.
