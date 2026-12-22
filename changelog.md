@@ -4,6 +4,11 @@ All notable changes to the EDDI website will be documented in this file.
 
 ## [Unreleased]
 
+### ⬆️ Dependencies
+
+- Astro 7.4.13 to 7.5.3, `@astrojs/sitemap` 3.7.8, `sharp` 0.35.6, Outfit and JetBrains Mono fonts 5.3.1, plus indirect updates (`semver` security fix). All built pages were compared before and after: only the minified inline scripts differ.
+- TypeScript stays on 6: `@astrojs/check` does not support 7 yet. Four moderate `npm audit` reports remain (`css-what` through `svgo` in Astro). There is no fixed Astro version yet, and they concern the build only.
+
 ### 📊 EDDI Performance Benchmark (11 locales)
 
 - `feat(website)`: `/benchmarks/` is now the EDDI performance benchmark, with the results of EDDI 6.7.1 from the public `labsai/eddi-benchmarks` run of 2026-12-17 (commit `970cb34e`): turns per second, CPU per turn and reply times at 10 to 800 simulated users. The comparison with Rasa Open Source, n8n, Dify and OpenClaw is one section further down. It states that we build EDDI and that each setup ran once, and covers what favours EDDI, what was not tried, known gaps in the instructions, and how to reproduce the test.
