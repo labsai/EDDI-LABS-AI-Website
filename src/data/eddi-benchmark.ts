@@ -64,7 +64,7 @@ export interface LoadLevel {
 /** EDDI's whole run (results/dec17-eddi-6.7.1). No turn failed at any level. */
 export const EDDI_LEVELS: LoadLevel[] = [
 	{ users: 10, turnsPerSecond: 909.1, cpuMs: 9.2, machinePercent: 52, p50: 7, p95: 14, max: 104 },
-	{ users: 50, turnsPerSecond: 1770.9, cpuMs: 8.3, machinePercent: 92, p50: 18, p95: 39, max: 164 },
+	{ users: 50, turnsPerSecond: 1770.9, cpuMs: 8.3, machinePercent: 92, p50: 18, p95: 39, max: 163 },
 	{ users: 100, turnsPerSecond: 1862.48, cpuMs: 8.1, machinePercent: 95, p50: 37, p95: 76, max: 341 },
 	{ users: 200, turnsPerSecond: 1862.17, cpuMs: 8.2, machinePercent: 96, p50: 77, p95: 180, max: 589 }, // check-stats-ignore: measured values
 	{ users: 400, turnsPerSecond: 1804.1, cpuMs: 8.4, machinePercent: 94, p50: 127, p95: 555, max: 2268 },
