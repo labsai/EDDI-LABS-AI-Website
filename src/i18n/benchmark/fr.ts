@@ -1,5 +1,5 @@
 /** French copy for /benchmarks/. Source: en.ts. */
-import { STORE_FIX_PR, PLAN_COMMIT, DEV_RUN, REPO, repoFile, type SetupId } from '../../data/eddi-benchmark';
+import { ARTICLE, STORE_FIX_PR, PLAN_COMMIT, DEV_RUN, REPO, repoFile, type SetupId } from '../../data/eddi-benchmark';
 import { figures, ext } from './format';
 import type { BenchmarkCopy } from './en';
 
@@ -84,6 +84,7 @@ export const fr: BenchmarkCopy = {
 
 	testTitle: "Ce qu'EDDI devait faire",
 	testIntro: "La conversation de test est en anglais. Un client s'informe sur une commande en retard. Chaque conversation a son propre numéro de commande, que le client donne une seule fois, au tour 2.",
+	article: `Roland Pickl, de l'équipe de développement d'EDDI, a réalisé le test et décrit sa conception dans ${ext(ARTICLE, 'un article sur Medium')} (en anglais).`,
 	conversationHeaders: { turn: 'Tour', customer: 'Le client écrit', check: 'La réponse doit contenir' },
 	conversation: [
 		{ customer: 'Hello, I need help with one of my orders.', check: "Le marqueur de l'étape 1" },
@@ -119,6 +120,7 @@ export const fr: BenchmarkCopy = {
 		openclaw: { config: "8 passerelles, chacune avec son propre état, car OpenClaw monte en charge par ajout de passerelles. L'outil intégré de récupération web appelle la recherche de commande. OpenClaw envoie au modèle des requêtes bien plus longues que les autres : 9 à 11 Ko au lieu de moins de 2 Ko, en grande partie ses propres instructions.", untried: "Les outils connectés via MCP. OpenClaw est un agent personnel, servir de nombreux utilisateurs à la fois n'est donc pas son but principal.", dir: 'platforms/openclaw' },
 	},
 	platformLabels: { config: 'Configuration', untried: 'Non testé', files: 'Fichiers de configuration' },
+	trademarks: `Rasa, n8n, Dify et OpenClaw sont des marques de leurs propriétaires respectifs. Nous n'avons aucun lien avec eux.`,
 
 	fairnessTitle: "Où la comparaison avantage EDDI, et où elle ne l'avantage pas",
 	favoursTitle: 'Ce qui avantage EDDI',

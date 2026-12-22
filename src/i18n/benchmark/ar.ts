@@ -7,7 +7,7 @@
  * The \u200F marks stop a figure that follows a Latin name ("n8n 56") from joining the name
  * as one left-to-right run, which would separate it from its unit.
  */
-import { STORE_FIX_PR, PLAN_COMMIT, DEV_RUN, REPO, repoFile, type SetupId } from '../../data/eddi-benchmark';
+import { ARTICLE, STORE_FIX_PR, PLAN_COMMIT, DEV_RUN, REPO, repoFile, type SetupId } from '../../data/eddi-benchmark';
 import { figures, ext } from './format';
 import type { BenchmarkCopy } from './en';
 
@@ -92,6 +92,7 @@ export const ar: BenchmarkCopy = {
 
 	testTitle: 'ما كان على EDDI أن يفعله',
 	testIntro: 'محادثة الاختبار باللغة الإنجليزية. يسأل عميل عن طلب متأخر. ولكل محادثة رقم طلب خاص بها، يذكره العميل مرة واحدة في الدورة 2.',
+	article: `أجرى الاختبارَ Roland Pickl من فريق تطوير EDDI، ويرد وصف طريقة بنائه في ${ext(ARTICLE, 'مقال على Medium')} (بالإنجليزية).`,
 	conversationHeaders: { turn: 'الدورة', customer: 'يكتب العميل', check: 'يجب أن تتضمن الإجابة' },
 	conversation: [
 		{ customer: 'Hello, I need help with one of my orders.', check: 'وسم الخطوة 1' },
@@ -127,6 +128,7 @@ export const ar: BenchmarkCopy = {
 		openclaw: { config: '8 بوابات (gateways) لكل منها حالتها الخاصة، لأن OpenClaw يتوسّع بإضافة بوابات. وتستدعي أداة جلب الويب المدمجة خدمة البحث عن الطلب. ويرسل OpenClaw إلى النموذج طلبات أطول بكثير من غيره: من 9 إلى 11 كيلوبايت بدلاً من أقل من 2 كيلوبايت، ومعظمها تعليماته الخاصة.', untried: 'الأدوات المتصلة عبر MCP. إن OpenClaw وكيل شخصي، لذا فإن خدمة مستخدمين كثيرين في وقت واحد ليست غرضه الرئيسي.', dir: 'platforms/openclaw' },
 	},
 	platformLabels: { config: 'الإعداد', untried: 'لم يُجرَّب', files: 'ملفات الإعداد' },
+	trademarks: `Rasa وn8n وDify وOpenClaw علامات تجارية مملوكة لأصحابها. ولا تربطنا بهم أي علاقة.`,
 
 	fairnessTitle: 'أين تميل المقارنة لصالح EDDI، وأين لا تميل',
 	favoursTitle: 'لصالح EDDI',

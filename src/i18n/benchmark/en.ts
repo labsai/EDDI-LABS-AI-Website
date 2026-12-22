@@ -7,7 +7,7 @@
  * the title, the comparison table, the setup headings, the search description and the first
  * FAQ answer.
  */
-import { STORE_FIX_PR, PLAN_COMMIT, DEV_RUN, REPO, repoFile, type SetupId } from '../../data/eddi-benchmark';
+import { ARTICLE, STORE_FIX_PR, PLAN_COMMIT, DEV_RUN, REPO, repoFile, type SetupId } from '../../data/eddi-benchmark';
 import { figures, ext } from './format';
 
 const f = figures('en');
@@ -91,6 +91,7 @@ export const en = {
 
 	testTitle: 'What EDDI had to do',
 	testIntro: 'The test conversation is in English. A customer asks about a late order. Each conversation has its own order number, which the customer gives once, in turn 2.',
+	article: `Roland Pickl, an EDDI developer, ran the test and describes how it was built in ${ext(ARTICLE, 'an article on Medium')}.`,
 	conversationHeaders: { turn: 'Turn', customer: 'The customer writes', check: 'The answer must contain' },
 	conversation: [
 		{ customer: 'Hello, I need help with one of my orders.', check: 'The tag for step 1' },
@@ -126,6 +127,7 @@ export const en = {
 		openclaw: { config: '8 gateways, each with its own state, because OpenClaw scales by adding gateways. The built-in web fetch tool calls the order lookup. OpenClaw sends the model much longer requests than the others: 9 to 11 KB instead of less than 2 KB, mostly its own instructions.', untried: 'Tools connected through MCP. OpenClaw is a personal agent, so serving many users at once is not its main purpose.', dir: 'platforms/openclaw' },
 	},
 	platformLabels: { config: 'Setup', untried: 'Not tried', files: 'Setup files' },
+	trademarks: `Rasa, n8n, Dify and OpenClaw are trademarks of their respective owners. We are not affiliated with them.`,
 
 	fairnessTitle: 'Where the comparison favours EDDI, and where it does not',
 	favoursTitle: 'Favours EDDI',

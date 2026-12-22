@@ -237,6 +237,7 @@ const platformIds = Object.keys(platformNames) as (keyof typeof platformNames)[]
 	<section aria-labelledby="test">
 		<h2 id="test">{c.testTitle}</h2>
 		<p>{c.testIntro}</p>
+		<p set:html={c.article} />
 		<div class="pb-scroll" tabindex="0" role="region" aria-labelledby="test">
 			<table>
 				<thead><tr><th scope="col">{c.conversationHeaders.turn}</th><th scope="col">{c.conversationHeaders.customer}</th><th scope="col">{c.conversationHeaders.check}</th></tr></thead>
@@ -316,6 +317,7 @@ const platformIds = Object.keys(platformNames) as (keyof typeof platformNames)[]
 				</dl>
 			</div>
 		))}
+		<p>{c.trademarks}</p>
 	</section>
 
 	<section aria-labelledby="fairness">

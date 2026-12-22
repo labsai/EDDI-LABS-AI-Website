@@ -1,5 +1,5 @@
 /** Korean copy for /benchmarks/. Source: en.ts. */
-import { STORE_FIX_PR, PLAN_COMMIT, DEV_RUN, REPO, repoFile, type SetupId } from '../../data/eddi-benchmark';
+import { ARTICLE, STORE_FIX_PR, PLAN_COMMIT, DEV_RUN, REPO, repoFile, type SetupId } from '../../data/eddi-benchmark';
 import { figures, ext } from './format';
 import type { BenchmarkCopy } from './en';
 
@@ -84,6 +84,7 @@ export const ko: BenchmarkCopy = {
 
 	testTitle: 'EDDI가 해야 했던 일',
 	testIntro: '테스트 대화는 영어로 되어 있습니다. 고객이 늦어지는 주문에 대해 문의합니다. 대화마다 고유한 주문 번호가 있으며, 고객은 턴 2에서 그 번호를 한 번만 알려 줍니다.',
+	article: `EDDI 개발팀의 Roland Pickl이 이 테스트를 실행했으며, 테스트를 어떻게 만들었는지 ${ext(ARTICLE, 'Medium 글')}(영어)에서 설명합니다.`,
 	conversationHeaders: { turn: '턴', customer: '고객이 쓰는 메시지', check: '답변에 반드시 포함되어야 하는 것' },
 	conversation: [
 		{ customer: 'Hello, I need help with one of my orders.', check: '1단계 태그' },
@@ -119,6 +120,7 @@ export const ko: BenchmarkCopy = {
 		openclaw: { config: '각각 자체 상태를 가진 게이트웨이 8개. OpenClaw는 게이트웨이를 추가하는 방식으로 확장하기 때문입니다. 내장 웹 가져오기 도구가 주문 조회를 호출합니다. OpenClaw가 모델에 보내는 요청은 다른 플랫폼보다 훨씬 깁니다. 다른 플랫폼은 2 KB 미만인데 OpenClaw는 9~11 KB이며, 대부분 자체 지시문입니다.', untried: 'MCP로 연결한 도구. OpenClaw는 개인용 에이전트이므로 많은 사용자를 동시에 처리하는 것이 주된 목적은 아닙니다.', dir: 'platforms/openclaw' },
 	},
 	platformLabels: { config: '구성', untried: '시도하지 않은 것', files: '구성 파일' },
+	trademarks: `Rasa, n8n, Dify, OpenClaw는 각 소유자의 상표입니다. 저희는 이들과 제휴 관계가 없습니다.`,
 
 	fairnessTitle: '이 비교가 EDDI에 유리한 부분과 그렇지 않은 부분',
 	favoursTitle: 'EDDI에 유리한 점',

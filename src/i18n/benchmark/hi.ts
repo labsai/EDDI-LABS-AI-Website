@@ -1,5 +1,5 @@
 /** Hindi copy for /benchmarks/. Source: en.ts. */
-import { STORE_FIX_PR, PLAN_COMMIT, DEV_RUN, REPO, repoFile, type SetupId } from '../../data/eddi-benchmark';
+import { ARTICLE, STORE_FIX_PR, PLAN_COMMIT, DEV_RUN, REPO, repoFile, type SetupId } from '../../data/eddi-benchmark';
 import { figures, ext } from './format';
 import type { BenchmarkCopy } from './en';
 
@@ -84,6 +84,7 @@ export const hi: BenchmarkCopy = {
 
 	testTitle: 'EDDI को क्या करना था',
 	testIntro: 'टेस्ट की बातचीत अंग्रेज़ी में है। एक ग्राहक देर से आ रहे ऑर्डर के बारे में पूछता है। हर बातचीत का अपना ऑर्डर नंबर होता है, जिसे ग्राहक केवल एक बार, टर्न 2 में, बताता है।',
+	article: `EDDI की डेवलपमेंट टीम के Roland Pickl ने यह टेस्ट चलाया। इसे कैसे बनाया गया, इसका विवरण ${ext(ARTICLE, 'Medium के एक लेख')} (अंग्रेज़ी में) में है।`,
 	conversationHeaders: { turn: 'टर्न', customer: 'ग्राहक लिखता है', check: 'जवाब में यह होना चाहिए' },
 	conversation: [
 		{ customer: 'Hello, I need help with one of my orders.', check: 'चरण 1 का टैग' },
@@ -119,6 +120,7 @@ export const hi: BenchmarkCopy = {
 		openclaw: { config: '8 गेटवे, हर एक की अपनी स्टेट, क्योंकि OpenClaw गेटवे जोड़कर स्केल होता है। बिल्ट-इन web fetch टूल ऑर्डर लुकअप को कॉल करता है। OpenClaw मॉडल को बाकी की तुलना में बहुत लंबे अनुरोध भेजता है: 2 KB से कम के बजाय 9 से 11 KB, जिनमें ज़्यादातर उसके अपने निर्देश होते हैं।', untried: 'MCP के ज़रिए जुड़े टूल्स। OpenClaw एक निजी एजेंट है, इसलिए एक साथ कई उपयोगकर्ताओं को सेवा देना उसका मुख्य उद्देश्य नहीं है।', dir: 'platforms/openclaw' },
 	},
 	platformLabels: { config: 'सेटअप', untried: 'आज़माया नहीं गया', files: 'सेटअप फ़ाइलें' },
+	trademarks: `Rasa, n8n, Dify और OpenClaw अपने-अपने मालिकों के ट्रेडमार्क हैं। हमारा उनसे कोई संबंध नहीं है।`,
 
 	fairnessTitle: 'तुलना कहाँ EDDI के पक्ष में है, और कहाँ नहीं',
 	favoursTitle: 'EDDI के पक्ष में',

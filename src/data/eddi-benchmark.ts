@@ -18,6 +18,8 @@ export const MEASURED_ON = '2026-12-17';
 export const PUBLISHED_ON = new Date('2026-12-22');
 export const UPDATED_ON = new Date('2026-12-22');
 export const EDDI_TESTED = '6.7.1';
+/** How the test was built, by the EDDI developer who ran it (English). */
+export const ARTICLE = 'https://medium.com/@roland.pickl/is-eddi-fast-enough-for-the-enterprise-i-load-tested-it-against-dify-n8n-rasa-and-openclaw-242cf148ec42';
 /** EDDI answers only after the turn is stored: merged 2026-12-05, not in 6.7.1. */
 export const STORE_FIX_PR = 'https://github.com/labsai/EDDI/pull/1478';
 

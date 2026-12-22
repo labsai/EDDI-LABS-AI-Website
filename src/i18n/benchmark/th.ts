@@ -1,5 +1,5 @@
 /** Thai copy for /benchmarks/. Source: en.ts. */
-import { STORE_FIX_PR, PLAN_COMMIT, DEV_RUN, REPO, repoFile, type SetupId } from '../../data/eddi-benchmark';
+import { ARTICLE, STORE_FIX_PR, PLAN_COMMIT, DEV_RUN, REPO, repoFile, type SetupId } from '../../data/eddi-benchmark';
 import { figures, ext } from './format';
 import type { BenchmarkCopy } from './en';
 
@@ -84,6 +84,7 @@ export const th: BenchmarkCopy = {
 
 	testTitle: 'สิ่งที่ EDDI ต้องทำ',
 	testIntro: 'บทสนทนาทดสอบเป็นภาษาอังกฤษ ลูกค้าสอบถามเรื่องคำสั่งซื้อที่ล่าช้า แต่ละบทสนทนามีหมายเลขคำสั่งซื้อของตัวเอง ซึ่งลูกค้าแจ้งเพียงครั้งเดียวในเทิร์นที่ 2',
+	article: `Roland Pickl จากทีมพัฒนา EDDI เป็นผู้รันการทดสอบนี้ และอธิบายวิธีสร้างการทดสอบไว้ใน${ext(ARTICLE, 'บทความบน Medium')} (ภาษาอังกฤษ)`,
 	conversationHeaders: { turn: 'เทิร์น', customer: 'ลูกค้าเขียนว่า', check: 'คำตอบต้องมี' },
 	conversation: [
 		{ customer: 'Hello, I need help with one of my orders.', check: 'แท็กของขั้นที่ 1' },
@@ -119,6 +120,7 @@ export const th: BenchmarkCopy = {
 		openclaw: { config: '8 gateway แต่ละตัวมีสถานะของตัวเอง เพราะ OpenClaw ขยายขนาดด้วยการเพิ่ม gateway เครื่องมือดึงข้อมูลเว็บในตัวเป็นตัวเรียกการค้นหาคำสั่งซื้อ OpenClaw ส่งคำขอไปยังโมเดลยาวกว่าแพลตฟอร์มอื่นมาก คือ 9 ถึง 11 KB แทนที่จะน้อยกว่า 2 KB ส่วนใหญ่เป็นคำสั่งของ OpenClaw เอง', untried: 'เครื่องมือที่เชื่อมต่อผ่าน MCP ทั้งนี้ OpenClaw เป็นเอเจนต์ส่วนบุคคล การให้บริการผู้ใช้จำนวนมากพร้อมกันจึงไม่ใช่จุดประสงค์หลัก', dir: 'platforms/openclaw' },
 	},
 	platformLabels: { config: 'การตั้งค่า', untried: 'สิ่งที่ไม่ได้ลอง', files: 'ไฟล์การตั้งค่า' },
+	trademarks: `Rasa, n8n, Dify และ OpenClaw เป็นเครื่องหมายการค้าของเจ้าของแต่ละราย เราไม่มีความเกี่ยวข้องกับเจ้าของเหล่านั้น`,
 
 	fairnessTitle: 'จุดที่การเปรียบเทียบเอื้อประโยชน์ให้ EDDI และจุดที่ไม่เอื้อ',
 	favoursTitle: 'เอื้อประโยชน์ให้ EDDI',

@@ -1,5 +1,5 @@
 /** Simplified Chinese copy for /benchmarks/. Source: en.ts. */
-import { STORE_FIX_PR, PLAN_COMMIT, DEV_RUN, REPO, repoFile, type SetupId } from '../../data/eddi-benchmark';
+import { ARTICLE, STORE_FIX_PR, PLAN_COMMIT, DEV_RUN, REPO, repoFile, type SetupId } from '../../data/eddi-benchmark';
 import { figures, ext } from './format';
 import type { BenchmarkCopy } from './en';
 
@@ -84,6 +84,7 @@ export const zh: BenchmarkCopy = {
 
 	testTitle: 'EDDI需要完成的任务',
 	testIntro: '测试对话使用英语。一位客户询问一个延迟的订单。每个对话都有自己的订单号，客户只在第2个回合中提供一次。',
+	article: `EDDI开发团队的Roland Pickl执行了这项测试，并在${ext(ARTICLE, 'Medium上的一篇文章')}（英文）中介绍了测试的构建方式。`,
 	conversationHeaders: { turn: '回合', customer: '客户写道', check: '回答必须包含' },
 	conversation: [
 		{ customer: 'Hello, I need help with one of my orders.', check: '步骤1的标记' },
@@ -119,6 +120,7 @@ export const zh: BenchmarkCopy = {
 		openclaw: { config: '8个网关，每个都有自己的状态，因为OpenClaw通过增加网关来扩展。由内置的网页抓取工具调用订单查询。OpenClaw发送给模型的请求比其他平台长得多：9到11 KB，而其他平台不到2 KB，其中大部分是它自己的指令。', untried: '通过MCP连接的工具。OpenClaw是个人代理，因此同时服务大量用户并不是它的主要用途。', dir: 'platforms/openclaw' },
 	},
 	platformLabels: { config: '配置', untried: '未尝试', files: '配置文件' },
+	trademarks: `Rasa、n8n、Dify和OpenClaw是其各自所有者的商标。我们与它们没有任何关联。`,
 
 	fairnessTitle: '这项比较在哪些方面对EDDI有利，在哪些方面不利',
 	favoursTitle: '对EDDI有利',

@@ -1,5 +1,5 @@
 /** Brazilian Portuguese copy for /benchmarks/. Source: en.ts. */
-import { STORE_FIX_PR, PLAN_COMMIT, DEV_RUN, REPO, repoFile, type SetupId } from '../../data/eddi-benchmark';
+import { ARTICLE, STORE_FIX_PR, PLAN_COMMIT, DEV_RUN, REPO, repoFile, type SetupId } from '../../data/eddi-benchmark';
 import { figures, ext } from './format';
 import type { BenchmarkCopy } from './en';
 
@@ -84,6 +84,7 @@ export const pt: BenchmarkCopy = {
 
 	testTitle: 'O que o EDDI teve que fazer',
 	testIntro: 'A conversa de teste é em inglês. Um cliente pergunta sobre um pedido atrasado. Cada conversa tem seu próprio número de pedido, que o cliente informa uma única vez, no turno 2.',
+	article: `Roland Pickl, da equipe de desenvolvimento do EDDI, executou o teste e descreve como ele foi construído em ${ext(ARTICLE, 'um artigo no Medium')} (em inglês).`,
 	conversationHeaders: { turn: 'Turno', customer: 'O cliente escreve', check: 'A resposta deve conter' },
 	conversation: [
 		{ customer: 'Hello, I need help with one of my orders.', check: 'A etiqueta da etapa 1' },
@@ -119,6 +120,7 @@ export const pt: BenchmarkCopy = {
 		openclaw: { config: '8 gateways, cada um com seu próprio estado, porque o OpenClaw escala com a adição de gateways. A ferramenta web fetch integrada chama a consulta do pedido. O OpenClaw envia ao modelo requisições muito mais longas que as outras: de 9 a 11 KB em vez de menos de 2 KB, em sua maior parte instruções próprias.', untried: 'Ferramentas conectadas via MCP. O OpenClaw é um agente pessoal, então atender muitos usuários ao mesmo tempo não é sua finalidade principal.', dir: 'platforms/openclaw' },
 	},
 	platformLabels: { config: 'Configuração', untried: 'Não testado', files: 'Arquivos de configuração' },
+	trademarks: `Rasa, n8n, Dify e OpenClaw são marcas de seus respectivos proprietários. Não temos nenhum vínculo com eles.`,
 
 	fairnessTitle: 'Onde a comparação favorece o EDDI e onde não favorece',
 	favoursTitle: 'Favorece o EDDI',
