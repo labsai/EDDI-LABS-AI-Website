@@ -6,7 +6,7 @@
  *   node scripts/render-benchmark-og.mjs          (CHROME=/path/to/chrome if not found)
  *
  * The image is shared without the page around it, so the test conditions and the sender are
- * part of it. n8n is shown with its better (lower) result. OpenClaw is left out: it is a
+ * part of it. Feeds show it at about half size, so no text is smaller than 25px. n8n is shown with its better (lower) result. OpenClaw is left out: it is a
  * personal agent, and its bar would make every other difference look small.
  */
 import { execFileSync } from 'node:child_process';
@@ -48,32 +48,34 @@ body { width: 1200px; height: 630px; overflow: hidden; color: #fff; font-family:
 	background: radial-gradient(circle at 100% 100%, #f59e0b38, transparent 45%), linear-gradient(#ffffff0a 1px, transparent 1px) 0 0/42px 42px, linear-gradient(90deg, #ffffff0a 1px, transparent 1px) 0 0/42px 42px, #0c0b0a; }
 header { display: flex; align-items: center; justify-content: space-between; }
 header svg { height: 48px; width: auto; display: block; }
-header p { font-size: 30px; font-weight: 600; color: #fbb024; }
+header p { font-size: 32px; font-weight: 600; color: #fbb024; }
 main { display: grid; grid-template-columns: 380px 1fr; gap: 44px; align-items: center; }
 .big { font-size: 150px; font-weight: 700; line-height: 0.9; letter-spacing: -5px; margin-left: -6px; color: #fbb024; text-shadow: 0 0 60px #f59e0b66; }
-.what { font-size: 37px; font-weight: 600; line-height: 1.2; margin-top: 22px; }
-.panel { background: #1c1917; border: 1px solid #ffffff26; border-radius: 22px; padding: 22px 30px 24px; }
+.what { font-size: 37px; font-weight: 600; line-height: 1.2; margin-top: 20px; }
+.ok { font-size: 28px; font-weight: 500; color: #e7e5e4; margin-top: 18px; white-space: nowrap; }
+.panel { background: #1c1917; border: 1px solid #ffffff26; border-radius: 22px; padding: 20px 28px 22px; }
 .panel h2 { font-size: 32px; font-weight: 600; display: flex; justify-content: space-between; align-items: baseline; }
-.panel h2 span { font-size: 23px; font-weight: 400; color: #a8a29e; }
-.row { display: grid; grid-template-columns: 178px 1fr; gap: 14px; align-items: center; margin-top: 14px; }
-.row b { display: block; font-size: 31px; font-weight: 600; line-height: 1.1; }
-.row small { font-size: 20px; color: #a8a29e; white-space: nowrap; }
+.panel h2 span { font-size: 25px; font-weight: 400; color: #d6d3d1; }
+.row { display: grid; grid-template-columns: 212px 1fr; gap: 20px; align-items: center; margin-top: 13px; }
+.row b { display: block; font-size: 33px; font-weight: 600; line-height: 1.1; }
+.row small { font-size: 25px; line-height: 1.15; color: #d6d3d1; white-space: nowrap; }
 .bar { display: flex; align-items: center; gap: 14px; }
 .bar i { display: block; height: 42px; border-radius: 0 8px 8px 0; background: #78716c; flex: none; }
-.bar em { font-style: normal; font-size: 31px; font-weight: 600; white-space: nowrap; }
+.bar em { font-style: normal; font-size: 34px; font-weight: 600; white-space: nowrap; }
 .own b, .own em { color: #fbb024; }
 .own .bar i { background: #f59e0b; box-shadow: 0 0 32px #f59e0b99; }
-.own .bar em { font-size: 40px; font-weight: 700; }
-footer { font-size: 24px; white-space: nowrap; color: #d6d3d1; }
+.own .bar em { font-size: 46px; font-weight: 700; }
+footer { font-size: 26px; white-space: nowrap; color: #e7e5e4; display: flex; justify-content: space-between; }
+footer b { font-weight: 600; color: #fbb024; }
 </style>
 <header>${logo}<p>EDDI ${EDDI_TESTED} performance benchmark</p></header>
 <main>
-	<div><p class="big">${n(RESULT.eddi.turnsPerSecond)}</p><p class="what">conversation turns per second on one 16 vCPU machine</p></div>
+	<div><p class="big">${n(RESULT.eddi.turnsPerSecond)}</p><p class="what">conversation turns per second on one 16 vCPU machine</p><p class="ok">${n(RESULT.eddi.turns)} turns, none failed</p></div>
 	<div class="panel"><h2>CPU per conversation turn <span>lower is better</span></h2>
-		${rows.map(({ r, name, note }, i) => `<div class="row${i === 0 ? ' own' : ''}"><div><b>${name ?? r.name}</b><small>${note}</small></div><div class="bar"><i style="width:${((r.cpuMs / top) * 270).toFixed(0)}px"></i><em>${n(r.cpuMs)} ms</em></div></div>`).join('')}
+		${rows.map(({ r, name, note }, i) => `<div class="row${i === 0 ? ' own' : ''}"><div><b>${name ?? r.name}</b><small>${note}</small></div><div class="bar"><i style="width:${((r.cpuMs / top) * 224).toFixed(0)}px"></i><em>${n(r.cpuMs)} ms</em></div></div>`).join('')}
 	</div>
 </main>
-<footer>Same conversation and machine type, simulated model, one run each. Our own test, ${month}.</footer>`;
+<footer><span>Simulated model, one run each. Our test, ${month}.</span><b>eddi.technology/benchmarks</b></footer>`;
 
 const dir = mkdtempSync(join(tmpdir(), 'eddi-og-'));
 try {
