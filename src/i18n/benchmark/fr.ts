@@ -9,7 +9,7 @@ export const fr: BenchmarkCopy = {
 	title: "Benchmark de performance d'EDDI",
 	metaTitle: `Benchmark EDDI : ${f.tps('eddi')} tours de conversation par seconde`,
 	description: `EDDI 6.7.1 : ${f.tps('eddi')} tours de conversation par seconde sur 16 vCPU, avec un modèle simulé instantané, à ${f.ms('eddi')} ms de CPU par tour. Données brutes et limites.`,
-	ogAlt: `Benchmark de performance d'EDDI : ${f.tps('eddi')} tours de conversation par seconde sur une machine de 16 vCPU, ${f.ms('eddi')} ms de CPU par tour. Dans le même test, Rasa a utilisé ${f.ms('rasa')} ms sans modèle de langage, n8n ${f.ms('n8n2')} ms et Dify ${f.ms('dify')} ms. Modèle simulé, une seule exécution chacun, décembre 2026, test réalisé par l'équipe d'EDDI.`,
+	ogAlt: `Benchmark de performance d'EDDI : ${f.tps('eddi')} tours de conversation par seconde sur une machine de 16 vCPU, ${f.ms('eddi')} ms de CPU par tour. Dans le même test, Rasa a utilisé ${f.ms('rasa')} ms sans modèle de langage, n8n ${f.ms('n8n2')} ms et Dify ${f.ms('dify')} ms. Modèle simulé, une seule exécution chacun, décembre 2026, test réalisé par l'équipe d'EDDI. EDDI a traité ${f.eddiTurns} tours, et aucun n'a échoué à une vérification.`,
 	badge: 'EDDI 6.7.1',
 	publishedLabel: 'Publié le',
 	updatedLabel: 'Mis à jour le',

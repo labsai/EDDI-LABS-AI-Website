@@ -9,7 +9,7 @@ export const ja: BenchmarkCopy = {
 	title: 'EDDI性能ベンチマーク',
 	metaTitle: `EDDI性能ベンチマーク：毎秒${f.tps('eddi')}ターン`,
 	description: `EDDI 6.7.1は16 vCPUのマシンで毎秒${f.tps('eddi')}ターンに応答。CPU時間は1ターン${f.ms('eddi')} ms。即答する模擬モデルを使用。生データと限界も掲載。`,
-	ogAlt: `EDDI性能ベンチマーク：16 vCPUのマシン1台で毎秒${f.tps('eddi')}会話ターン、1ターンあたりのCPU時間は${f.ms('eddi')} ms。同じテストで、Rasaは言語モデルなしで${f.ms('rasa')} ms、n8nは${f.ms('n8n2')} ms、Difyは${f.ms('dify')} msを使用。模擬モデル、各1回の実行、2026年12月、EDDIチームがテスト。`,
+	ogAlt: `EDDI性能ベンチマーク：16 vCPUのマシン1台で毎秒${f.tps('eddi')}会話ターン、1ターンあたりのCPU時間は${f.ms('eddi')} ms。同じテストで、Rasaは言語モデルなしで${f.ms('rasa')} ms、n8nは${f.ms('n8n2')} ms、Difyは${f.ms('dify')} msを使用。模擬モデル、各1回の実行、2026年12月、EDDIチームがテスト。EDDIは${f.eddiTurns}ターンに応答し、チェックの不合格は0件。`,
 	badge: 'EDDI 6.7.1',
 	publishedLabel: '公開日',
 	updatedLabel: '更新日',

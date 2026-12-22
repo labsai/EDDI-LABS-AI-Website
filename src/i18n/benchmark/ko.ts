@@ -9,7 +9,7 @@ export const ko: BenchmarkCopy = {
 	title: 'EDDI 성능 벤치마크',
 	metaTitle: `EDDI 성능 벤치마크: 초당 ${f.tps('eddi')}턴`,
 	description: `EDDI 6.7.1은 즉답하는 모의 모델로 16 vCPU 머신에서 초당 ${f.tps('eddi')}턴(턴당 CPU ${f.ms('eddi')} ms)에 응답했습니다. 원시 데이터와 한계.`,
-	ogAlt: `EDDI 성능 벤치마크: 16 vCPU 머신 한 대에서 초당 대화 턴 ${f.tps('eddi')}개, 턴당 CPU ${f.ms('eddi')} ms. 같은 테스트에서 Rasa는 언어 모델 없이 ${f.ms('rasa')} ms, n8n은 ${f.ms('n8n2')} ms, Dify는 ${f.ms('dify')} ms를 사용했습니다. 모의 모델, 각 1회 실행, 2026년 12월, EDDI 팀이 테스트.`,
+	ogAlt: `EDDI 성능 벤치마크: 16 vCPU 머신 한 대에서 초당 대화 턴 ${f.tps('eddi')}개, 턴당 CPU ${f.ms('eddi')} ms. 같은 테스트에서 Rasa는 언어 모델 없이 ${f.ms('rasa')} ms, n8n은 ${f.ms('n8n2')} ms, Dify는 ${f.ms('dify')} ms를 사용했습니다. 모의 모델, 각 1회 실행, 2026년 12월, EDDI 팀이 테스트. EDDI는 턴 ${f.eddiTurns}개에 응답했으며, 검사에 실패한 턴은 없습니다.`,
 	badge: 'EDDI 6.7.1',
 	publishedLabel: '게시일',
 	updatedLabel: '업데이트일',

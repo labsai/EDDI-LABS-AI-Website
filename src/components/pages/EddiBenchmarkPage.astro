@@ -42,7 +42,7 @@ const dataset = {
 	fullWidth={true}
 	faqItems={c.faq}
 	article={{ datePublished: PUBLISHED_ON, dateModified: UPDATED_ON, section: 'Benchmarks', keywords: ['EDDI benchmark', 'EDDI performance', 'AI agent platform benchmark', 'load test', 'Rasa', 'n8n', 'Dify', 'OpenClaw'] }}
-	ogImage={{ path: '/og-benchmark.png', alt: `${c.ogAlt} ${c.tiles[2].value} ${c.tiles[2].label}.` }}
+	ogImage={{ path: '/og-benchmark.png', alt: c.ogAlt }}
 	extraJsonLd={[dataset]}
 >
 	<EddiBenchmarkContent c={c} lang={lang} />
