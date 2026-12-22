@@ -1,5 +1,5 @@
 /** Thai copy for /benchmarks/. Source: en.ts. */
-import { ARTICLE, STORE_FIX_PR, PLAN_COMMIT, DEV_RUN, REPO, repoFile, type SetupId } from '../../data/eddi-benchmark';
+import { ARTICLE, STORE_FIX_PR, DEV_RUN, REPO, repoFile, type SetupId } from '../../data/eddi-benchmark';
 import { figures, ext } from './format';
 import type { BenchmarkCopy } from './en';
 
@@ -10,6 +10,8 @@ export const th: BenchmarkCopy = {
 	metaTitle: `เบนช์มาร์กประสิทธิภาพ EDDI: ${f.tps('eddi')} เทิร์นต่อวินาที`,
 	description: `EDDI 6.7.1 ตอบได้ ${f.tps('eddi')} เทิร์นต่อวินาทีบนเครื่อง 16 vCPU กับโมเดลจำลองที่ตอบทันที ใช้ CPU เทิร์นละ ${f.ms('eddi')} ms พร้อมข้อมูลดิบและข้อจำกัด`,
 	ogAlt: `เบนช์มาร์กประสิทธิภาพ EDDI: ${f.tps('eddi')} เทิร์นบทสนทนาต่อวินาทีบนเครื่อง 16 vCPU หนึ่งเครื่อง ใช้ CPU ${f.ms('eddi')} ms ต่อเทิร์น ในการทดสอบเดียวกัน Rasa ใช้ ${f.ms('rasa')} ms โดยไม่มีโมเดลภาษา n8n ใช้ ${f.ms('n8n2')} ms และ Dify ใช้ ${f.ms('dify')} ms โมเดลจำลอง รันอย่างละหนึ่งครั้ง ธันวาคม 2026 ทดสอบโดยทีม EDDI EDDI ตอบ ${f.eddiTurns} เทิร์น และไม่มีเทิร์นใดไม่ผ่านการตรวจสอบ`,
+	bannerText: `${f.tps('eddi')} เทิร์นบทสนทนาต่อวินาทีบนเครื่อง 16 vCPU หนึ่งเครื่อง โดยใช้โมเดลภาษาจำลอง`,
+	bannerLink: 'ดูเบนช์มาร์ก',
 	badge: 'EDDI 6.7.1',
 	publishedLabel: 'เผยแพร่',
 	updatedLabel: 'อัปเดต',
@@ -150,7 +152,7 @@ export const th: BenchmarkCopy = {
 	],
 
 	planTitle: 'สิ่งที่เราวางแผนจะวัดต่อไป',
-	planIntro: `เรา${ext(PLAN_COMMIT, 'เผยแพร่แผนนี้')}ก่อนผลลัพธ์ข้างต้น เพื่อให้ใครก็ตามเห็นได้หากเราเปลี่ยนวิธีการในภายหลัง การวัดทั้งหกรายการนี้ยังไม่มีรายการใดเสร็จสิ้น ผลลัพธ์ข้างต้นไม่ได้เป็นส่วนหนึ่งของแผน และตอบได้เพียงส่วนเล็ก ๆ ของแผนเท่านั้น`,
+	planIntro: 'การวัดทั้งหกรายการนี้ยังไม่มีรายการใดเสร็จสิ้น ผลลัพธ์ข้างต้นไม่ได้เป็นส่วนหนึ่งของแผน และตอบได้เพียงส่วนเล็ก ๆ ของแผนเท่านั้น',
 	planHeaders: { topic: 'หัวข้อ', metric: 'สิ่งที่เราจะวัด', why: 'เหตุผล' },
 	plan: [
 		{

@@ -1,5 +1,5 @@
 /** Korean copy for /benchmarks/. Source: en.ts. */
-import { ARTICLE, STORE_FIX_PR, PLAN_COMMIT, DEV_RUN, REPO, repoFile, type SetupId } from '../../data/eddi-benchmark';
+import { ARTICLE, STORE_FIX_PR, DEV_RUN, REPO, repoFile, type SetupId } from '../../data/eddi-benchmark';
 import { figures, ext } from './format';
 import type { BenchmarkCopy } from './en';
 
@@ -10,6 +10,8 @@ export const ko: BenchmarkCopy = {
 	metaTitle: `EDDI 성능 벤치마크: 초당 ${f.tps('eddi')}턴`,
 	description: `EDDI 6.7.1은 즉답하는 모의 모델로 16 vCPU 머신에서 초당 ${f.tps('eddi')}턴(턴당 CPU ${f.ms('eddi')} ms)에 응답했습니다. 원시 데이터와 한계.`,
 	ogAlt: `EDDI 성능 벤치마크: 16 vCPU 머신 한 대에서 초당 대화 턴 ${f.tps('eddi')}개, 턴당 CPU ${f.ms('eddi')} ms. 같은 테스트에서 Rasa는 언어 모델 없이 ${f.ms('rasa')} ms, n8n은 ${f.ms('n8n2')} ms, Dify는 ${f.ms('dify')} ms를 사용했습니다. 모의 모델, 각 1회 실행, 2026년 12월, EDDI 팀이 테스트. EDDI는 턴 ${f.eddiTurns}개에 응답했으며, 검사에 실패한 턴은 없습니다.`,
+	bannerText: `16 vCPU 머신 한 대에서 초당 대화 턴 ${f.tps('eddi')}개(모의 언어 모델 사용)`,
+	bannerLink: '벤치마크 보기',
 	badge: 'EDDI 6.7.1',
 	publishedLabel: '게시일',
 	updatedLabel: '업데이트일',
@@ -150,7 +152,7 @@ export const ko: BenchmarkCopy = {
 	],
 
 	planTitle: '다음에 측정할 계획인 것',
-	planIntro: `위의 결과보다 먼저 ${ext(PLAN_COMMIT, '이 계획을 공개했으므로')}, 나중에 저희가 방법을 바꾸면 누구나 알 수 있습니다. 이 여섯 가지 측정 중 완료된 것은 아직 없습니다. 위의 결과는 계획에 포함된 것이 아니며, 계획의 작은 일부에만 답합니다.`,
+	planIntro: '이 여섯 가지 측정 중 완료된 것은 아직 없습니다. 위의 결과는 계획에 포함된 것이 아니며, 계획의 작은 일부에만 답합니다.',
 	planHeaders: { topic: '주제', metric: '측정할 내용', why: '이유' },
 	plan: [
 		{

@@ -23,9 +23,6 @@ export const ARTICLE = 'https://medium.com/@roland.pickl/is-eddi-fast-enough-for
 /** EDDI answers only after the turn is stored: merged 2026-12-05, not in 6.7.1. */
 export const STORE_FIX_PR = 'https://github.com/labsai/EDDI/pull/1478';
 
-/** The measurement plan as first published, before any results. */
-export const PLAN_COMMIT = 'https://github.com/labsai/EDDI-LABS-AI-Website/commit/c799817';
-
 export const repoFile = (path: string) => `${REPO}/blob/${COMMIT}/${path}`;
 export const repoDir = (path: string) => `${REPO}/tree/${COMMIT}/${path}`;
 

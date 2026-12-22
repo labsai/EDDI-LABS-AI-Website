@@ -1,5 +1,5 @@
 /** Hindi copy for /benchmarks/. Source: en.ts. */
-import { ARTICLE, STORE_FIX_PR, PLAN_COMMIT, DEV_RUN, REPO, repoFile, type SetupId } from '../../data/eddi-benchmark';
+import { ARTICLE, STORE_FIX_PR, DEV_RUN, REPO, repoFile, type SetupId } from '../../data/eddi-benchmark';
 import { figures, ext } from './format';
 import type { BenchmarkCopy } from './en';
 
@@ -10,6 +10,8 @@ export const hi: BenchmarkCopy = {
 	metaTitle: `EDDI प्रदर्शन बेंचमार्क: ${f.tps('eddi')} टर्न प्रति सेकंड`,
 	description: `EDDI 6.7.1 ने 16 vCPU मशीन पर, तुरंत जवाब देने वाले सिम्युलेटेड मॉडल के साथ, प्रति सेकंड ${f.tps('eddi')} टर्न के जवाब दिए, हर टर्न पर ${f.ms('eddi')} ms CPU। कच्चा डेटा और सीमाएँ।`,
 	ogAlt: `EDDI प्रदर्शन बेंचमार्क: 16 vCPU वाली एक मशीन पर प्रति सेकंड बातचीत के ${f.tps('eddi')} टर्न, प्रति टर्न ${f.ms('eddi')} ms CPU। उसी टेस्ट में Rasa ने भाषा मॉडल के बिना ${f.ms('rasa')} ms, n8n ने ${f.ms('n8n2')} ms और Dify ने ${f.ms('dify')} ms लिए। सिम्युलेटेड मॉडल, हर सेटअप का एक रन, दिसंबर 2026, टेस्ट EDDI टीम ने किया। EDDI ने ${f.eddiTurns} टर्न के जवाब दिए और कोई भी जाँच में विफल नहीं हुआ।`,
+	bannerText: `16 vCPU वाली एक मशीन पर प्रति सेकंड बातचीत के ${f.tps('eddi')} टर्न, सिम्युलेटेड भाषा मॉडल के साथ`,
+	bannerLink: 'बेंचमार्क देखें',
 	badge: 'EDDI 6.7.1',
 	publishedLabel: 'प्रकाशित:',
 	updatedLabel: 'अपडेट:',
@@ -150,7 +152,7 @@ export const hi: BenchmarkCopy = {
 	],
 
 	planTitle: 'आगे हम क्या मापने की योजना बना रहे हैं',
-	planIntro: `हमने ऊपर के परिणामों से पहले ${ext(PLAN_COMMIT, 'यह योजना प्रकाशित की')}, ताकि अगर हम बाद में पद्धति बदलें, तो कोई भी यह देख सके। इन छह मापों में से कोई भी पूरा नहीं हुआ है। ऊपर के परिणाम इस योजना का हिस्सा नहीं थे और इसके केवल एक छोटे हिस्से का उत्तर देते हैं।`,
+	planIntro: 'इन छह मापों में से कोई भी पूरा नहीं हुआ है। ऊपर के परिणाम इस योजना का हिस्सा नहीं थे और इसके केवल एक छोटे हिस्से का उत्तर देते हैं।',
 	planHeaders: { topic: 'विषय', metric: 'हम क्या मापेंगे', why: 'क्यों' },
 	plan: [
 		{

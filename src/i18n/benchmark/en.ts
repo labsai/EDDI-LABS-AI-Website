@@ -7,7 +7,7 @@
  * the title, the comparison table, the setup headings, the search description and the first
  * FAQ answer.
  */
-import { ARTICLE, STORE_FIX_PR, PLAN_COMMIT, DEV_RUN, REPO, repoFile, type SetupId } from '../../data/eddi-benchmark';
+import { ARTICLE, STORE_FIX_PR, DEV_RUN, REPO, repoFile, type SetupId } from '../../data/eddi-benchmark';
 import { figures, ext } from './format';
 
 const f = figures('en');
@@ -17,6 +17,9 @@ export const en = {
 	metaTitle: `EDDI Performance Benchmark: ${f.tps('eddi')} Turns per Second`,
 	description: `EDDI 6.7.1 answered ${f.tps('eddi')} turns per second on a 16 vCPU machine with an instant, simulated model, at ${f.ms('eddi')} ms of CPU each. Raw data and limits.`,
 	ogAlt: `EDDI performance benchmark: ${f.tps('eddi')} conversation turns per second on one 16 vCPU machine, ${f.ms('eddi')} ms of CPU per turn. In the same test, Rasa used ${f.ms('rasa')} ms without a language model, n8n ${f.ms('n8n2')} ms and Dify ${f.ms('dify')} ms. Simulated model, one run each, December 2026, tested by the EDDI team. EDDI answered ${f.eddiTurns} turns, and none failed a check.`,
+	/** Site-wide banner, see AnnouncementBanner.astro. The badge in front of it says "EDDI 6.7.1". */
+	bannerText: `${f.tps('eddi')} conversation turns per second on one 16 vCPU machine, with a simulated language model`,
+	bannerLink: 'See the benchmark',
 	badge: 'EDDI 6.7.1',
 	publishedLabel: 'Published',
 	updatedLabel: 'Updated',
@@ -157,7 +160,7 @@ export const en = {
 	],
 
 	planTitle: 'What we plan to measure next',
-	planIntro: `We ${ext(PLAN_COMMIT, 'published this plan')} before the results above, so anyone can see if we change the method later. None of these six measurements is finished. The results above were not part of the plan and answer only a small part of it.`,
+	planIntro: 'None of these six measurements is finished. The results above were not part of the plan and answer only a small part of it.',
 	planHeaders: { topic: 'Topic', metric: 'What we will measure', why: 'Why' },
 	plan: [
 		{

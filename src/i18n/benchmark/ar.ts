@@ -7,7 +7,7 @@
  * The \u200F marks stop a figure that follows a Latin name ("n8n 56") from joining the name
  * as one left-to-right run, which would separate it from its unit.
  */
-import { ARTICLE, STORE_FIX_PR, PLAN_COMMIT, DEV_RUN, REPO, repoFile, type SetupId } from '../../data/eddi-benchmark';
+import { ARTICLE, STORE_FIX_PR, DEV_RUN, REPO, repoFile, type SetupId } from '../../data/eddi-benchmark';
 import { figures, ext } from './format';
 import type { BenchmarkCopy } from './en';
 
@@ -18,6 +18,8 @@ export const ar: BenchmarkCopy = {
 	metaTitle: `اختبار أداء EDDI: \u200F${f.tps('eddi')} دورة محادثة في الثانية`,
 	description: `أجاب EDDI 6.7.1 عن ${f.tps('eddi')} دورة في الثانية على جهاز 16 vCPU مع نموذج مُحاكى فوري الرد، بمعدل ${f.ms('eddi')} مللي ثانية من وقت CPU لكل دورة. مع البيانات الخام وحدود الاختبار.`,
 	ogAlt: `اختبار أداء EDDI: \u200F${f.tps('eddi')} دورة محادثة في الثانية على جهاز واحد بقدرة 16 vCPU، و${f.ms('eddi')} مللي ثانية من وقت CPU لكل دورة. في الاختبار نفسه استهلك Rasa \u200F${f.ms('rasa')} مللي ثانية من دون نموذج لغوي، وn8n \u200F${f.ms('n8n2')} مللي ثانية، وDify \u200F${f.ms('dify')} مللي ثانية. نموذج مُحاكى، وتشغيل واحد لكل إعداد، ديسمبر 2026، أجرى الاختبار فريق EDDI. أجاب EDDI عن \u200F${f.eddiTurns} دورة، ولم تفشل أي منها في الفحص.`,
+	bannerText: `\u200F${f.tps('eddi')} دورة محادثة في الثانية على جهاز واحد بقدرة 16 vCPU، مع نموذج لغوي مُحاكى`,
+	bannerLink: 'اطّلع على اختبار الأداء',
 	badge: 'EDDI 6.7.1',
 	publishedLabel: 'تاريخ النشر:',
 	updatedLabel: 'تاريخ التحديث:',
@@ -158,7 +160,7 @@ export const ar: BenchmarkCopy = {
 	],
 
 	planTitle: 'ما نخطط لقياسه لاحقاً',
-	planIntro: `${ext(PLAN_COMMIT, 'نشرنا هذه الخطة')} قبل النتائج الواردة أعلاه، كي يتمكن أي شخص من معرفة ما إذا غيّرنا المنهجية لاحقاً. لم يكتمل أي من هذه القياسات الستة. والنتائج أعلاه لم تكن جزءاً من الخطة، ولا تجيب إلا عن جزء صغير منها.`,
+	planIntro: 'لم يكتمل أي من هذه القياسات الستة. والنتائج أعلاه لم تكن جزءاً من الخطة، ولا تجيب إلا عن جزء صغير منها.',
 	planHeaders: { topic: 'الموضوع', metric: 'ما سنقيسه', why: 'السبب' },
 	plan: [
 		{

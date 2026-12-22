@@ -1,5 +1,5 @@
 /** French copy for /benchmarks/. Source: en.ts. */
-import { ARTICLE, STORE_FIX_PR, PLAN_COMMIT, DEV_RUN, REPO, repoFile, type SetupId } from '../../data/eddi-benchmark';
+import { ARTICLE, STORE_FIX_PR, DEV_RUN, REPO, repoFile, type SetupId } from '../../data/eddi-benchmark';
 import { figures, ext } from './format';
 import type { BenchmarkCopy } from './en';
 
@@ -10,6 +10,8 @@ export const fr: BenchmarkCopy = {
 	metaTitle: `Benchmark EDDI : ${f.tps('eddi')} tours de conversation par seconde`,
 	description: `EDDI 6.7.1 : ${f.tps('eddi')} tours de conversation par seconde sur 16 vCPU, avec un modèle simulé instantané, à ${f.ms('eddi')} ms de CPU par tour. Données brutes et limites.`,
 	ogAlt: `Benchmark de performance d'EDDI : ${f.tps('eddi')} tours de conversation par seconde sur une machine de 16 vCPU, ${f.ms('eddi')} ms de CPU par tour. Dans le même test, Rasa a utilisé ${f.ms('rasa')} ms sans modèle de langage, n8n ${f.ms('n8n2')} ms et Dify ${f.ms('dify')} ms. Modèle simulé, une seule exécution chacun, décembre 2026, test réalisé par l'équipe d'EDDI. EDDI a traité ${f.eddiTurns} tours, et aucun n'a échoué à une vérification.`,
+	bannerText: `${f.tps('eddi')} tours de conversation par seconde sur une seule machine de 16 vCPU, avec un modèle de langage simulé`,
+	bannerLink: 'Voir le benchmark',
 	badge: 'EDDI 6.7.1',
 	publishedLabel: 'Publié le',
 	updatedLabel: 'Mis à jour le',
@@ -150,7 +152,7 @@ export const fr: BenchmarkCopy = {
 	],
 
 	planTitle: 'Ce que nous prévoyons de mesurer ensuite',
-	planIntro: `Nous avons ${ext(PLAN_COMMIT, 'publié ce plan')} avant les résultats ci-dessus, afin que chacun puisse voir si nous modifions la méthode par la suite. Aucune de ces six mesures n'est terminée. Les résultats ci-dessus ne faisaient pas partie du plan et n'y répondent que pour une petite part.`,
+	planIntro: 'Aucune de ces six mesures n\'est terminée. Les résultats ci-dessus ne faisaient pas partie du plan et n\'y répondent que pour une petite part.',
 	planHeaders: { topic: 'Sujet', metric: 'Ce que nous mesurerons', why: 'Pourquoi' },
 	plan: [
 		{

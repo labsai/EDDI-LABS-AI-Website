@@ -35,7 +35,7 @@ const notFoundByLocale = Object.fromEntries(
 );
 ---
 
-<BaseLayout title="404: Not Found">
+<BaseLayout title="404: Not Found" localized={false} noindex>
 	<div class="not-found-container">
 		<div class="not-found-content">
 			<h1 class="error-code">404</h1>
@@ -76,6 +76,15 @@ const notFoundByLocale = Object.fromEntries(
 				if (cta) cta.textContent = strings.cta;
 				var home = document.querySelector('[data-nf-home]');
 				if (home) home.setAttribute('href', '/' + seg + '/');
+				// The language picker is server-rendered with English as current.
+				var code = document.querySelector('.lang-code');
+				if (code) code.textContent = seg.toUpperCase();
+				document.querySelectorAll('.lang-dropdown-item').forEach(function (item) {
+					var current = item.getAttribute('data-locale') === seg;
+					item.classList.toggle('active', current);
+					if (current) item.setAttribute('aria-current', 'page');
+					else item.removeAttribute('aria-current');
+				});
 			}
 			localize();
 			document.addEventListener('astro:page-load', localize);
