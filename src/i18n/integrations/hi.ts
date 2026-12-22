@@ -540,7 +540,7 @@ const copy: IntegrationsCopy = {
 		openshift: {
 			summary: 'EDDI UBI 10 पर बनी Red Hat प्रमाणित कंटेनर इमेज देता है जो OpenShift 4.12 या नए संस्करण पर नॉन-रूट चलती है, साथ में OperatorHub के लिए एक Operator।',
 			gets: [
-				'Red Hat Ecosystem Catalog में सूचीबद्ध, Red Hat प्रमाणित इमेज',
+				'Red Hat प्रमाणित इमेज',
 				'OpenJDK 25 के साथ UBI 10 बेस पर UID 185 के रूप में नॉन-रूट निष्पादन',
 				'एक Operator जो कस्टम रिसोर्स से EDDI इंस्टेंस और रूट बनाता है',
 				'CI में Red Hat preflight से जाँचा गया प्रमाणन',

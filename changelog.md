@@ -37,6 +37,20 @@ All notable changes to the EDDI website will be documented in this file.
 
 **Next steps:** have the comparative-advertising rules checked if in doubt; set `PUBLISHED_ON` and the change log date to the day of the merge. Seen on the way and not changed: "true OS-level parallelism" in two comparison tables (all locales), and comparison tables that are still English in zh, hi and th.
 
+### 🏅 Recognition Row in the Homepage Hero (11 locales)
+
+- New logo strip across the bottom of the hero: UNIDO ("UNIDO-recognized solution", links to the UNIDO page), Red Hat ("Red Hat Certified Container", links to the Red Hat docs page) and OpenSSF (Best Practices: Gold, links to the badge).
+- The UNIDO card on the homepage now names the selected solution as printed on the certificate (in English in every locale, because it is a title).
+- Red Hat: the certification is confirmed by the project owner in Partner Connect and is not published, so the public catalog does not list `labsai/eddi`. Preflight on the pushed 6.7.1 image passes in CI. The separate submission step failed at the registry login for 6.7.1, and failed for 6.4.0 to 6.7.0 too. Every line that said the image is published or listed in the Red Hat catalog (homepage card, features, compliance and trust pages, OpenShift integration, llms.txt, llms-full.txt) now says certified only, in all 11 locales.
+- Logos in `public/logos/`: OpenSSF from github.com/ossf/artwork, Red Hat and UNIDO from Wikimedia Commons. Red Hat and UNIDO permission to use the logos must be confirmed before going live.
+- **Needs a native check:** the new non-English strings.
+
+### 🧭 Getting Started: Working Tabs and Section Links
+
+- **Tabs did nothing after an in-site navigation** (all five tab groups, all 11 locales). The page bound its click handlers on `DOMContentLoaded`, which does not fire when the page is reached through the `ClientRouter` (e.g. Home → Get Started), so only a hard reload gave working tabs. The page now uses the shared `initTabs` (`src/scripts/tabs.ts`) on `astro:page-load`, like the hero quickstart and the config side-by-side. That also adds arrow / Home / End keyboard navigation and a roving tabindex.
+- Tab state is carried by `aria-selected` and the `hidden` attribute instead of an `.active` class.
+- **Section anchors**: every section has an id and its heading links to itself (a `#` appears on hover and focus). Ids are fixed English words, the same in every locale: `#prerequisites`, `#install`, `#connect-mcp`, `#vault`, `#create-agent`, `#chat`, `#manager`, `#installer-options`, `#update`, `#kubernetes`. Sections get the usual `scroll-margin-top`, so a target lands below the fixed header and banner.
+
 ### 🩹 EDDI 6.7.1 (11 locales), Model Catalog Refresh, Astro 7.4.13
 
 EDDI 6.7.1 (2026-11-22 in EDDI's release notes; GitHub release published 2026-11-24) is a patch on 6.7.0. It fixes Java4Shell in the shipped images, makes Platform Operator activation work, includes security fixes, and refreshes the model catalog. The MCP tool count is unchanged at 108 (no `@Tool` added or removed between the tags).

@@ -238,7 +238,7 @@ const en = {
 		// Trusted & Certified
 		trustedTitle: 'Trusted & Certified',
 		trustRedHat: 'Red Hat Certified Container',
-		trustRedHatDesc: 'Certified image, published in the Red Hat catalog',
+		trustRedHatDesc: 'Certified image, checked with Red Hat preflight in CI',
 		trustApache: 'Apache 2.0 Licensed',
 		trustApacheDesc: '100% open-source & enterprise-ready',
 		trustTests: `${TESTS} Tests · Green in CI`,
@@ -250,6 +250,9 @@ const en = {
 		trustCI: 'CI Passing · CodeQL Clean',
 		trustCIDesc: 'Automated builds, security scanning & code analysis',
 		// UNIDO Recognition Callout
+		heroTrustLabel: 'Trust and recognition',
+		heroTrustUnido: 'UNIDO-recognized solution',
+		unidoSolution: 'The selected solution: "Enterprise AI Agent Orchestration for Industrial Digitalization using EDDI".',
 		unidoBadge: 'UNIDO Recognition',
 		unidoCalloutTitle: 'UNIDO Trusted Partner for Industrial AI',
 		unidoCalloutDesc: 'LABS.AI has been selected by the United Nations Industrial Development Organization (UNIDO) as a Trusted Partner for Industrial AI for the Global South.',
@@ -747,7 +750,7 @@ const en = {
 				'<strong>Secret Redaction</strong>: Automated filter scrubs API keys, vault references, and sensitive data from all audit entries',
 				'<strong>PII-Safe Logging</strong>: GDPR operations log SHA-256 pseudonyms, never raw user identifiers',
 				'<strong>Sigstore Cosign</strong>: Keyless OIDC container image signing, cryptographically verify any Docker image was built by official CI',
-				'<strong>Hardened Base Image</strong>: Digest-pinned Red Hat UBI 10 runtime, published to the Red Hat certified catalog',
+				'<strong>Hardened Base Image</strong>: Digest-pinned Red Hat UBI 10 runtime',
 				'<strong>Secret Context Values</strong>: A caller can hand an agent a credential that is usable for one turn and is never stored or returned',
 				'<strong>Restricted Runtime Templates</strong>: Templates built from runtime data render on a restricted engine with no configuration or bean access and per-render limits, and user input is always substituted as data, never parsed as a template',
 			],
@@ -806,7 +809,7 @@ const en = {
 				'<strong>Dual Database</strong>: MongoDB or PostgreSQL, switch with one env var. Single Docker image for both',
 				'<strong>SSE Streaming</strong>: Real-time chat responses, group discussion feeds, and live log streaming via Server-Sent Events, with token-by-token output even while tools run',
 				'<strong>One-Command Install</strong>: Interactive wizard deploys EDDI + database via Docker Compose and generates a vault key',
-				'<strong>Red Hat Certified</strong>: UBI 10 image published to the Red Hat certified catalog, with automated preflight checks in CI/CD',
+				'<strong>Red Hat Certified</strong>: UBI 10 image with automated preflight checks in CI/CD',
 			],
 
 			// Honest benchmark context
@@ -1454,7 +1457,7 @@ const en = {
 			instInitsTitle: 'inits.at University Incubator',
 			instInitsDesc: 'Incubated at the <strong>inits.at</strong> university business incubator, with early-stage institutional support prioritizing academic rigor and sustainable business modeling.',
 			instRedHatTitle: 'Red Hat Certified Container',
-			instRedHatDesc: 'EDDI\'s Docker image is <strong>IBM/Red Hat certified</strong>, passing automated preflight checks for security, stability, and enterprise deployment readiness, and stable releases are published to the Red Hat certified catalog.',
+			instRedHatDesc: 'EDDI\'s Docker image is <strong>IBM/Red Hat certified</strong> and passes automated preflight checks for security, stability, and enterprise deployment readiness.',
 			instUnidoTitle: 'UNIDO Trusted Partner',
 			instUnidoDesc: 'Selected by the <strong>United Nations Industrial Development Organization</strong> (UNIDO) as a Trusted Partner under the Global Call for Industrial AI for the Global South.',
 

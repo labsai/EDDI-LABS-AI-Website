@@ -133,7 +133,7 @@ No other product in the market combines these three. Code libraries (Spring AI, 
 - Supports MongoDB OR PostgreSQL as backend database
 - Optional NATS messaging for event-driven architectures
 - Production image on Red Hat UBI 10 (openjdk-25-runtime, digest-pinned); requires an x86-64-v3 CPU (Intel Haswell / AMD Excavator or newer)
-- Red Hat container certified; stable releases are also published to the Red Hat certified catalog (registry.connect.redhat.com)
+- Red Hat certified container image, checked with Red Hat preflight in CI
 
 ## Architecture
 

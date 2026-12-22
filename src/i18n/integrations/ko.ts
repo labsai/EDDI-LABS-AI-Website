@@ -540,7 +540,7 @@ const copy: IntegrationsCopy = {
 		openshift: {
 			summary: 'EDDI는 UBI 10 기반의 Red Hat 인증 컨테이너 이미지를 제공하며, OpenShift 4.12 이상에서 비루트로 실행됩니다. OperatorHub용 Operator도 제공합니다.',
 			gets: [
-				'Red Hat Ecosystem Catalog에 등재된 Red Hat 인증 이미지',
+				'Red Hat 인증 이미지',
 				'OpenJDK 25가 포함된 UBI 10 기반에서 UID 185로 비루트 실행',
 				'사용자 정의 리소스로 EDDI 인스턴스와 라우트를 만드는 Operator',
 				'Red Hat preflight로 CI에서 인증 확인',

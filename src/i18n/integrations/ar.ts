@@ -540,7 +540,7 @@ const copy: IntegrationsCopy = {
 		openshift: {
 			summary: 'يوفّر EDDI صورة حاوية معتمدة من Red Hat مبنية على UBI 10 تعمل دون صلاحيات الجذر على OpenShift 4.12 أو أحدث، إضافة إلى Operator لـ OperatorHub.',
 			gets: [
-				'صورة معتمدة من Red Hat، مدرجة في Red Hat Ecosystem Catalog',
+				'صورة معتمدة من Red Hat',
 				'تشغيل دون صلاحيات الجذر بالمعرّف UID 185 على قاعدة UBI 10 مع OpenJDK 25',
 				'Operator ينشئ نسخة EDDI ومساراً (route) من مورد مخصص',
 				'يُفحص الاعتماد في CI بأداة Red Hat preflight',
