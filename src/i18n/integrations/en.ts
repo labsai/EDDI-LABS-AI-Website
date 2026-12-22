@@ -606,7 +606,7 @@ const copy: IntegrationsCopy = {
 		openshift: {
 			summary: 'EDDI ships a Red Hat certified container image built on UBI 10 that runs non-root on OpenShift 4.12 or newer, plus an Operator for OperatorHub.',
 			gets: [
-				'A Red Hat certified image, listed in the Red Hat Ecosystem Catalog',
+				'A Red Hat certified image',
 				'Non-root execution as UID 185 on a UBI 10 base with OpenJDK 25',
 				'An Operator that creates an EDDI instance and a route from a custom resource',
 				'Certification checked in CI with Red Hat preflight',

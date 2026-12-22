@@ -541,7 +541,7 @@ const copy: IntegrationsCopy = {
 		openshift: {
 			summary: 'O EDDI inclui uma imagem de contêiner certificada pela Red Hat, baseada em UBI 10, que roda sem root no OpenShift 4.12 ou superior, além de um Operator para o OperatorHub.',
 			gets: [
-				'Uma imagem certificada pela Red Hat, listada no Red Hat Ecosystem Catalog',
+				'Uma imagem certificada pela Red Hat',
 				'Execução sem root como UID 185 sobre uma base UBI 10 com OpenJDK 25',
 				'Um Operator que cria uma instância do EDDI e uma rota a partir de um recurso customizado',
 				'Certificação verificada no CI com o Red Hat preflight',

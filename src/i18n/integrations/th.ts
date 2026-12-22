@@ -540,7 +540,7 @@ const copy: IntegrationsCopy = {
 		openshift: {
 			summary: 'EDDI มีคอนเทนเนอร์อิมเมจที่ผ่านการรับรองจาก Red Hat สร้างบน UBI 10 ซึ่งรันแบบ non-root บน OpenShift 4.12 ขึ้นไป พร้อม Operator สำหรับ OperatorHub',
 			gets: [
-				'อิมเมจที่ผ่านการรับรองจาก Red Hat อยู่ใน Red Hat Ecosystem Catalog',
+				'อิมเมจที่ผ่านการรับรองจาก Red Hat',
 				'รันแบบ non-root ด้วย UID 185 บนฐาน UBI 10 พร้อม OpenJDK 25',
 				'Operator ที่สร้างอินสแตนซ์ EDDI และ route จาก custom resource',
 				'ตรวจสอบการรับรองใน CI ด้วย Red Hat preflight',

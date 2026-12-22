@@ -73,7 +73,7 @@ Direct comparisons, each stating where the alternative is the better choice and 
 
 - [Integrations](https://docs.labs.ai/agent-configuration/langchain.md): 19 LLM providers (OpenAI, Anthropic, Google, Mistral, Azure, Bedrock, Oracle, Vertex AI, Ollama, Jlama, Hugging Face, any OpenAI-compatible)
 - [Docker Deployment](https://docs.labs.ai/deployment-and-infrastructure/docker.md): Container-based deployment with Docker Compose
-- [Kubernetes](https://docs.labs.ai/deployment-and-infrastructure/kubernetes.md): Helm chart 2.0.0 and Kustomize manifests; production image on Red Hat UBI 10 (x86-64-v3 CPU required), also in the Red Hat certified catalog
+- [Kubernetes](https://docs.labs.ai/deployment-and-infrastructure/kubernetes.md): Helm chart 2.0.0 and Kustomize manifests; production image on Red Hat UBI 10 (x86-64-v3 CPU required), Red Hat certified
 - [Quarkus SDK](https://github.com/quarkiverse/quarkus-eddi): Dev Services, fluent API, SSE streaming, MCP bridge
 
 ## API & MCP

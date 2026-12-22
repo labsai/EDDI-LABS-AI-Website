@@ -71,6 +71,34 @@ const shots = [
 			<Image src={heroImage} alt={`EDDI: ${t.home.title}`} width={1024} height={1024} loading="eager" decoding="async" />
 		</div>
 	</div>
+	{/* Recognition strip. The captions carry the meaning, so the logos have empty alt text.
+	    "-dark" files are for the dark theme, "-light" files for the light theme. */}
+	<ul class="recognition-strip not-content" aria-label={t.home.heroTrustLabel}>
+		<li>
+			<a class="recognition-link" href={localePath(lang, '/enterprise/unido-trusted-partner/')}>
+				<span class="recognition-logo"><img src="/logos/unido.svg" alt="" width="71" height="56" style="height: 56px" /></span>
+				<span>{t.home.heroTrustUnido}</span>
+			</a>
+		</li>
+		<li>
+			<a class="recognition-link" href="https://docs.labs.ai/redhat-openshift" target="_blank" rel="noopener">
+				<span class="recognition-logo">
+					<img src="/logos/redhat-dark.svg" alt="" width="152" height="36" style="height: 36px" class="on-dark" />
+					<img src="/logos/redhat-light.svg" alt="" width="152" height="36" style="height: 36px" class="on-light" />
+				</span>
+				<span>{t.home.trustRedHat}</span>
+			</a>
+		</li>
+		<li>
+			<a class="recognition-link" href="https://www.bestpractices.dev/projects/12355" target="_blank" rel="noopener">
+				<span class="recognition-logo">
+					<img src="/logos/openssf-dark.svg" alt="" width="135" height="52" style="height: 52px" class="on-dark" />
+					<img src="/logos/openssf-light.svg" alt="" width="135" height="52" style="height: 52px" class="on-light" />
+				</span>
+				<span>{t.home.trustOpenSSF}</span>
+			</a>
+		</li>
+	</ul>
 </section>
 
 <!-- Four Things Before an Agent Is Allowed to Act: Run, Limit, Approve, Record -->
@@ -215,7 +243,7 @@ const shots = [
 		<div class="unido-callout-inner">
 			<div class="unido-callout-badge">{t.home.unidoBadge}</div>
 			<h2 class="unido-callout-title">{t.home.unidoCalloutTitle}</h2>
-			<p class="unido-callout-desc">{t.home.unidoCalloutDesc}</p>
+			<p class="unido-callout-desc">{t.home.unidoCalloutDesc} <Fragment set:html={t.home.unidoSolution} /></p>
 			<span class="unido-callout-link">{t.home.unidoCalloutLink}</span>
 		</div>
 	</a>
@@ -377,6 +405,13 @@ const shots = [
 	.hero-tagline { font-size: 1.125rem; line-height: 1.65; max-width: 36rem; margin: 0 0 2rem; }
 	html[data-theme='dark'] .hero-tagline { color: rgba(255, 255, 255, 0.6); }
 	html[data-theme='light'] .hero-tagline { color: rgba(0, 0, 0, 0.6); }
+	.recognition-strip { list-style: none; max-width: 72rem; margin: 4rem auto 0; padding: 2rem 0 0; border-top: 1px solid var(--color-border); display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+	.recognition-strip li { margin: 0; }
+	.recognition-link { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; text-align: center; text-decoration: none; font-size: 0.875rem; font-weight: 500; line-height: 1.4; color: var(--color-text-muted); transition: color 0.15s ease; }
+	.recognition-link:hover, .recognition-link:focus-visible { color: var(--color-text); }
+	.recognition-logo { display: flex; align-items: center; height: 3.5rem; }
+	.recognition-logo img { display: block; width: auto; max-width: 100%; }
+	html[data-theme='light'] .recognition-strip .on-dark, html:not([data-theme='light']) .recognition-strip .on-light { display: none; }
 	.hero-actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
 	@media (max-width: 64rem) {
 		.hero-inner { gap: 2.5rem; }
@@ -385,6 +420,7 @@ const shots = [
 		.hero-inner { flex-direction: column; text-align: center; gap: 2.5rem; }
 		.hero-tagline { max-width: none; }
 		.hero-actions { justify-content: center; gap: 0.75rem; }
+		.recognition-strip { grid-template-columns: 1fr; gap: 2rem; margin-top: 3rem; }
 	}
 	@media (max-width: 30rem) {
 		.hero-inner { gap: 1.5rem; }
