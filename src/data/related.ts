@@ -39,8 +39,19 @@ export const PAGE_LABELS: Record<string, { label: NavKey; desc: NavKey }> = {
 	'/use-cases/': { label: 'useCases', desc: 'useCasesDesc' },
 };
 
+/**
+ * Pages whose card text does not come from the `nav` translations. RelatedLinks takes it
+ * from the page's own copy (src/i18n/benchmark, src/i18n/compare), so both can be used in
+ * `pages` below like any path in PAGE_LABELS.
+ */
+export type ExtraPage = '/benchmarks/' | '/compare/';
+
+/** Every comparison page gets the pages that carry its main arguments. */
+const compareEntries = (slugs: string[], pages: string[]): Record<string, Related> =>
+	Object.fromEntries(slugs.map((slug) => [`/compare/${slug}/`, { pages }]));
+
 export interface Related {
-	/** Paths from PAGE_LABELS, without locale prefix. */
+	/** Paths from PAGE_LABELS or ExtraPage, without locale prefix. */
 	pages: string[];
 	/** Integration slugs (src/data/integrations.ts). */
 	integrations?: string[];
@@ -76,7 +87,7 @@ export const RELATED: Record<string, Related> = {
 		integrations: ['slack', 'email'],
 	},
 	'/features/performance/': {
-		pages: ['/features/multi-agent/', '/features/model-cascading/', '/features/code-quality/'],
+		pages: ['/features/multi-agent/', '/features/model-cascading/', '/benchmarks/'],
 	},
 	'/features/multi-agent/': {
 		pages: ['/features/human-in-the-loop/', '/features/memory/', '/features/mcp-server/'],
@@ -108,10 +119,10 @@ export const RELATED: Record<string, Related> = {
 		pages: ['/features/memory/', '/features/human-in-the-loop/', '/features/multi-agent/'],
 	},
 	'/enterprise/why-eddi/': {
-		pages: ['/enterprise/vs-alternatives/', '/enterprise/trust/', '/use-cases/'],
+		pages: ['/features/human-in-the-loop/', '/benchmarks/', '/compare/', '/enterprise/vs-alternatives/', '/enterprise/trust/', '/use-cases/'],
 	},
 	'/enterprise/vs-alternatives/': {
-		pages: ['/enterprise/why-eddi/', '/features/config-as-code/', '/features/security/'],
+		pages: ['/enterprise/why-eddi/', '/features/config-as-code/', '/features/human-in-the-loop/'],
 	},
 	'/enterprise/compliance/': {
 		pages: ['/features/security/', '/features/human-in-the-loop/', '/features/observability/'],
@@ -122,6 +133,28 @@ export const RELATED: Record<string, Related> = {
 	},
 	'/enterprise/unido-trusted-partner/': {
 		pages: ['/enterprise/trust/', '/use-cases/', '/enterprise/why-eddi/'],
+	},
+	...compareEntries(
+		['eddi-vs-dify', 'eddi-vs-n8n', 'eddi-vs-flowise', 'eddi-vs-rasa'],
+		['/features/human-in-the-loop/', '/features/security/', '/features/observability/'],
+	),
+	...compareEntries(
+		['eddi-vs-langchain', 'eddi-vs-crewai', 'eddi-vs-microsoft-agent-framework'],
+		['/features/human-in-the-loop/', '/features/multi-agent/', '/features/observability/'],
+	),
+	// The catalog and overview pages below already link other features in their own copy.
+	'/use-cases/': {
+		pages: ['/features/human-in-the-loop/', '/enterprise/trust/', '/compare/'],
+	},
+	'/models/': {
+		pages: ['/features/rag/', '/features/observability/', '/benchmarks/'],
+	},
+	'/integrations/': {
+		pages: ['/features/mcp-server/', '/features/rag/', '/features/security/'],
+		guides: ['connect-any-api-with-openapi'],
+	},
+	'/whats-new/': {
+		pages: ['/features/observability/', '/features/memory/', '/benchmarks/'],
 	},
 };
 

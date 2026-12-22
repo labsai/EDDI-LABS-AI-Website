@@ -4,6 +4,7 @@
  * here. Shared by the root and [lang] routes; copy lives in t.whatsNew.
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import RelatedLinks from '../RelatedLinks.astro';
 import { localePath, type Locale, type TranslationSchema } from '../../i18n';
 import { EDDI_LATEST_VERSION } from '../../i18n/version';
 
@@ -49,12 +50,13 @@ const releaseUrl = `https://github.com/labsai/EDDI/releases/tag/${EDDI_LATEST_VE
 		<a href={releaseUrl} target="_blank" rel="noopener" class="btn-cta-outline">{w.releaseNotes} ↗</a>
 	</section>
 </article>
+<RelatedLinks lang={lang} />
 </BaseLayout>
 
 <style>
 	.wn-hero { padding: calc(var(--total-header-height, 6rem) + 4rem) 1.5rem 2.5rem; text-align: center; }
 	.wn-hero-inner { max-width: 48rem; margin: 0 auto; }
-	.wn-badge { display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.25rem 0.75rem; border-radius: 9999px; color: var(--color-accent); border: 1px solid var(--color-accent); margin-bottom: 1rem; }
+	.wn-badge { display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.25rem 0.75rem; border-radius: 9999px; color: var(--color-accent-fg); border: 1px solid var(--color-accent); margin-bottom: 1rem; }
 	.wn-hero h1 { font-size: clamp(2rem, 5vw, 3.25rem); font-weight: 800; color: var(--color-text); margin: 0 0 0.75rem; }
 	.wn-hero p { color: var(--color-text-muted); font-size: 1.125rem; line-height: 1.6; margin: 0; }
 	.wn-content { max-width: 72rem; margin: 0 auto; padding: 2rem 1.5rem 6rem; }
@@ -65,7 +67,7 @@ const releaseUrl = `https://github.com/labsai/EDDI/releases/tag/${EDDI_LATEST_VE
 	.wn-icon { font-size: 1.75rem; margin-bottom: 0.75rem; }
 	.wn-card h2 { font-size: 1.1875rem; font-weight: 700; color: var(--color-text); margin: 0 0 0.5rem; }
 	.wn-card p { font-size: 0.9375rem; line-height: 1.6; color: var(--color-text-muted); margin: 0 0 1rem; flex-grow: 1; }
-	.wn-link { font-size: 0.875rem; font-weight: 600; color: var(--color-accent); text-decoration: none; }
+	.wn-link { font-size: 0.875rem; font-weight: 600; color: var(--color-accent-fg); text-decoration: none; }
 	.wn-link:hover { text-decoration: underline; }
 	.wn-also, .wn-upgrade { margin-top: 3.5rem; max-width: 52rem; }
 	.wn-also h2, .wn-upgrade h2 { font-size: 1.5rem; font-weight: 800; color: var(--color-text); margin: 0 0 0.75rem; }

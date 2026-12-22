@@ -42,7 +42,7 @@ const enterpriseCtaHref = SOLUTIONS_LIVE ? solutionsUrl(lang) : localePath(lang,
 <p set:html={c.archetype} />
 
 <h2>{c.tableTitle}</h2>
-<div class="overflow-x-auto mb-8">
+<div class="overflow-x-auto mb-8" tabindex="0" role="region" aria-label={c.tableTitle}>
 <table>
 <thead><tr><th>{c.tableHeaders.dimension}</th><th>{c.tableHeaders.them}</th><th>{c.tableHeaders.eddi}</th></tr></thead>
 <tbody>{c.rows.map((row) => <tr><td><strong>{row.dimension}</strong></td><td>{row.them}</td><td>{row.eddi}</td></tr>)}</tbody>
@@ -64,7 +64,7 @@ const enterpriseCtaHref = SOLUTIONS_LIVE ? solutionsUrl(lang) : localePath(lang,
 
 <h2>{c.migrationTitle}</h2>
 <p>{c.migrationIntro}</p>
-<div class="overflow-x-auto mb-8">
+<div class="overflow-x-auto mb-8" tabindex="0" role="region" aria-label={c.migrationTitle}>
 <table>
 <thead><tr><th>{meta.competitor}</th><th>EDDI</th></tr></thead>
 <tbody>{c.migrationSteps.map((step) => <tr><td><strong>{step.from}</strong></td><td>{step.to}</td></tr>)}</tbody>

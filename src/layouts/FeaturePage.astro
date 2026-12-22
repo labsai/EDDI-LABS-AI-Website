@@ -15,6 +15,8 @@ interface Props {
 	metaTitle?: string;
 	description: string;
 	heroImage?: ImageMetadata;
+	/** Describes the picture; without it the page title is used. */
+	heroAlt?: string;
 	lang?: Locale;
 	/** FAQ entries to fold into the page's structured data. */
 	faqItems?: { question: string; answer: string }[];
@@ -27,6 +29,7 @@ const {
 	metaTitle,
 	description,
 	heroImage,
+	heroAlt,
 	lang: langProp,
 	faqItems,
 	localized = true,
@@ -57,7 +60,7 @@ const t = await getTranslations(lang);
 		</div>
 		{heroImage && (
 			<div class:list={["premium-image-wrapper", { "premium-image-wrapper--shot": heroImage.width !== heroImage.height }]}>
-				<Image src={heroImage} alt={title} width={1024} height={Math.round((1024 * heroImage.height) / heroImage.width)} loading="eager" decoding="async" />
+				<Image src={heroImage} alt={heroAlt ?? title} width={1024} height={Math.round((1024 * heroImage.height) / heroImage.width)} loading="eager" decoding="async" />
 			</div>
 		)}
 	</div>
@@ -160,7 +163,7 @@ const t = await getTranslations(lang);
 	}
 
 	.fp-content :global(th) {
-		text-align: left;
+		text-align: start;
 		padding: 0.75rem 1rem;
 		font-weight: 700;
 		color: var(--color-text);

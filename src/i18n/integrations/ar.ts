@@ -41,7 +41,7 @@ const copy: IntegrationsCopy = {
 		copy: 'نسخ',
 		copied: 'تم النسخ',
 		pageTitle: '{name} في EDDI',
-		pageDescription: '{name}: {summary}',
+		pageDescription: '{summary}',
 		ctaTitle: 'لا ترى نظامك؟',
 		ctaDesc: 'صِفه لنا أو ابدأ من مسار <a href="/integrations/openapi/">OpenAPI</a>. إن كان له واجهة برمجية، فيمكن للوكيل استدعاؤه، مع موافقات ومسار تدقيق.',
 	},

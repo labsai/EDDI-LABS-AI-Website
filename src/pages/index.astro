@@ -2,22 +2,9 @@
 /**
  * EDDI Homepage — English (default locale, root path)
  */
-import HomeContent from '../components/pages/HomeContent.astro';
+import HomeLanding from '../components/pages/HomeLanding.astro';
 import { enTranslations as t } from '../i18n';
-
-// FAQ entries for FAQPage structured data (forwarded via HomeContent to BaseLayout)
-const faqItems = [
-	{ question: t.home.faq1Q, answer: t.home.faq1A },
-	{ question: t.home.faq2Q, answer: t.home.faq2A },
-	{ question: t.home.faq3Q, answer: t.home.faq3A },
-	{ question: t.home.faq4Q, answer: t.home.faq4A },
-	{ question: t.home.faq5Q, answer: t.home.faq5A },
-	{ question: t.home.faq6Q, answer: t.home.faq6A },
-	{ question: t.home.faq7Q, answer: t.home.faq7A },
-	{ question: t.home.faq8Q, answer: t.home.faq8A },
-	{ question: t.home.faq9Q, answer: t.home.faq9A },
-	{ question: t.home.faq10Q, answer: t.home.faq10A },
-];
+import { en } from '../i18n/home/en';
 ---
 
-<HomeContent lang="en" t={t} faqItems={faqItems} />
+<HomeLanding lang="en" t={t} c={en} />

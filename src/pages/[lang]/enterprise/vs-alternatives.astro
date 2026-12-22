@@ -30,7 +30,7 @@ const enterpriseCtaHref = SOLUTIONS_LIVE ? solutionsUrl(lang) : localePath(lang,
 <p set:html={p.para2} />
 
 <h3>{p.builderComparisonTitle}</h3>
-<div class="overflow-x-auto mb-8">
+<div class="overflow-x-auto mb-8" tabindex="0" role="region" aria-label={p.builderComparisonTitle}>
 <table>
 <thead><tr><th>{p.builderComparisonHeaders.dimension}</th><th>{p.builderComparisonHeaders.builders}</th><th>{p.builderComparisonHeaders.eddi}</th></tr></thead>
 <tbody>{p.builderComparisonRows.map((row) => <tr><td><strong>{row.dimension}</strong></td><td>{row.builders}</td><td>{row.eddi}</td></tr>)}</tbody>
@@ -51,7 +51,7 @@ const enterpriseCtaHref = SOLUTIONS_LIVE ? solutionsUrl(lang) : localePath(lang,
 <ul>{p.libraryGapItems.map((item) => <li>{item}</li>)}</ul>
 
 <h3>{p.libraryComparisonTitle}</h3>
-<div class="overflow-x-auto mb-8">
+<div class="overflow-x-auto mb-8" tabindex="0" role="region" aria-label={p.libraryComparisonTitle}>
 <table>
 <thead><tr><th>{p.libraryComparisonHeaders.framework}</th><th>{p.libraryComparisonHeaders.abstraction}</th><th>{p.libraryComparisonHeaders.learning}</th><th>{p.libraryComparisonHeaders.state}</th><th>{p.libraryComparisonHeaders.production}</th></tr></thead>
 <tbody>{p.libraryComparisonRows.map((row) => <tr><td><strong>{row.framework}</strong></td><td>{row.abstraction}</td><td>{row.learning}</td><td>{row.state}</td><td>{row.production}</td></tr>)}</tbody>
@@ -68,7 +68,7 @@ const enterpriseCtaHref = SOLUTIONS_LIVE ? solutionsUrl(lang) : localePath(lang,
 <p set:html={p.para4} />
 
 <h3>{p.cloudComparisonTitle}</h3>
-<div class="overflow-x-auto mb-8">
+<div class="overflow-x-auto mb-8" tabindex="0" role="region" aria-label={p.cloudComparisonTitle}>
 <table>
 <thead><tr><th>{p.cloudComparisonHeaders.dimension}</th><th>{p.cloudComparisonHeaders.cloud}</th><th>{p.cloudComparisonHeaders.eddi}</th></tr></thead>
 <tbody>{p.cloudComparisonRows.map((row) => <tr><td><strong>{row.dimension}</strong></td><td>{row.cloud}</td><td>{row.eddi}</td></tr>)}</tbody>

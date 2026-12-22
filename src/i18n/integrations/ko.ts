@@ -41,7 +41,7 @@ const copy: IntegrationsCopy = {
 		copy: '복사',
 		copied: '복사됨',
 		pageTitle: 'EDDI의 {name}',
-		pageDescription: '{name}: {summary}',
+		pageDescription: '{summary}',
 		ctaTitle: '사용 중인 시스템이 보이지 않나요?',
 		ctaDesc: '어떤 시스템인지 알려 주시거나 <a href="/integrations/openapi/">OpenAPI</a> 방식으로 시작해 보세요. API가 있다면 에이전트가 승인과 감사 추적 아래에서 호출할 수 있습니다.',
 	},

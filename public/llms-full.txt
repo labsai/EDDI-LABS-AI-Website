@@ -4,13 +4,13 @@
 
 ## What is EDDI?
 
-EDDI (Enhanced Dialog Driven Intelligence) is an AI agent management system that combines three properties:
+EDDI (Enhanced Dialog Driven Interface) is an AI agent management system that combines three properties:
 
-1. **JVM-native runtime** — Built on Java 25 with virtual threads for enterprise-grade concurrency
+1. **JVM-native runtime** — Built on Java 25 with virtual threads, so many conversations can wait for a model at once
 2. **Configuration-as-Code** — Agent logic defined as JSON configurations, not compiled code
-3. **Visual Management UI** — A production-grade React management dashboard (EDDI Manager)
+3. **Visual Management UI** — A React management dashboard (EDDI Manager)
 
-No other product in the market combines these three. Code libraries (Spring AI, LangChain4j) require recompilation. Visual builders (Flowise, n8n, Dify) run on Node.js/Python. Workflow engines (Camunda) weren't designed for AI.
+EDDI combines these three in one self-hosted service. Comparisons with other tools, including where they are the better choice: https://eddi.technology/compare/
 
 ## Key Capabilities
 
@@ -45,6 +45,7 @@ No other product in the market combines these three. Code libraries (Spring AI, 
 - EDDI's own documentation is readable by agents over MCP (list_docs, read_docs) and REST (GET /administration/docs)
 
 ### 12 Built-In Agent Tools
+Off by default, enabled per agent with `enableBuiltInTools`. Weather and Google search need an API key.
 - Web Search (DuckDuckGo, Google Custom Search)
 - Calculator (sandboxed math parser, no eval())
 - Web Scraper (SSRF-protected content extraction)
@@ -81,7 +82,7 @@ No other product in the market combines these three. Code libraries (Spring AI, 
 - Rolling summarization with conversation recall tool
 
 ### Config & Portability
-- Import/Export — agents as ZIP files with automatic secret scrubbing
+- Import/Export — agents as ZIP files with recognized plaintext secrets removed (use vault references)
 - Agent Sync — live instance-to-instance sync with structural matching and content diffing
 - Prompt Snippets — reusable system prompt building blocks (`{{snippets.name}}`)
 - Behavior Rules — IF-THEN logic engine for routing and business logic
@@ -94,11 +95,11 @@ No other product in the market combines these three. Code libraries (Spring AI, 
 
 ### Security
 - Zero user code execution — no eval(), no sandbox escapes, no template injection
-- Cryptographic audit trails with HMAC-SHA256 integrity verification
-- OIDC/Keycloak authentication with RBAC (eddi-admin, eddi-editor, eddi-viewer)
+- Append-only audit ledger of pipeline steps and administrative changes, HMAC-SHA256 signed once a signing key is set (the installer sets one, plain Docker Compose does not); reads are not recorded
+- OIDC/Keycloak authentication with five roles (eddi-admin, eddi-editor, eddi-user, eddi-viewer, eddi-approver); off in the default install
 - Secrets Vault with AES-256-GCM envelope encryption
-- Path traversal protection, URL validation, SSRF prevention; cloud metadata endpoints are always refused
-- PII-safe logging with SHA-256 pseudonymization; console output is redacted before any handler sees it
+- SSRF: URLs chosen by the model are always checked and cloud metadata addresses are always blocked; blocking private addresses for configured HTTP, MCP and A2A targets is opt-in (`eddi.security.ssrf-protection.enabled=true`)
+- GDPR operations log a keyed pseudonym instead of the user ID; console output is redacted before any handler sees it
 - Human-in-the-loop approval gates at turn, tool-call, and group-phase level, with timeout policies, Slack and MCP approvals, and crash recovery
 - Per-user workspaces (eddi.workspaces.enabled): every resource has an owner, a space (user or Keycloak team), a visibility, and grants at USE, VIEW, EDIT, or OWN level
 - Connections: one credential model for HTTP calls, MCP servers, and A2A peers (static or basic keys from the vault, OAuth2 client credentials, per-user OAuth2 authorization code with PKCE, or a caller-supplied credential that is never stored)
@@ -112,9 +113,9 @@ No other product in the market combines these three. Code libraries (Spring AI, 
 - **AI Governance**: EU AI Act (Art. 9-17), NIST AI RMF, ISO/IEC 42001
 - **Data Privacy**: GDPR, CCPA/CPRA, PIPEDA, LGPD, APPI, POPIA, PDPA (Singapore & Thailand), UK GDPR, PIPA (South Korea), DPDPA (India), Australian Privacy Act
 - **Industry**: HIPAA (US Healthcare), SOC 2 readiness
-- **Unified API**: `DELETE /admin/gdpr/{userId}` (cascade erasure across 5 data stores), `GET /admin/gdpr/{userId}/export` (full data export), `POST /admin/gdpr/{userId}/restrict` (processing freeze)
+- **Unified API**: `DELETE /admin/gdpr/{userId}` (cascade erasure; audit entries keep a keyed pseudonym; backups and log message text need your own process), `GET /admin/gdpr/{userId}/export` (data export that lists what it leaves out), `POST /admin/gdpr/{userId}/restrict` (processing freeze)
 - **MCP Tools**: `delete_user_data` and `export_user_data` for AI-orchestrated compliance workflows
-- 15+ regulatory frameworks supported through one API
+- Deployment guides for 15+ regulatory frameworks; guides, not certifications
 
 ### Observability
 - Native Prometheus metrics endpoint
@@ -126,12 +127,12 @@ No other product in the market combines these three. Code libraries (Spring AI, 
 - Conversation ratings in the Chat UI with a Feedback triage page, and alert rules for low ratings, failed turns and output matches
 
 ### Deployment
-- Docker Compose (with Install Wizard for interactive setup), plus overlays for Ollama, monitoring, auth, NATS, Chroma, Open WebUI, and an MCP stdio sidecar
+- Docker Compose (with an installer), plus overlays for Ollama, monitoring, auth, NATS, Chroma, Open WebUI, and an MCP stdio sidecar
 - Kubernetes via Helm (chart 2.14.0 or later for EDDI 6.7; 2.14.2 for 6.7.1, which carries the Java4Shell fixes) and Kustomize manifests
 - White-label branding: product name, logo, favicon and colours across the Manager, Chat UI, Platform Operator, Swagger, A2A cards and the Keycloak theme
 - Channels: Slack, email (IMAP trigger mode and threaded SMTP replies with DKIM/DMARC checks), signed inbound webhooks (CloudEvents), web chat, OpenAI-compatible /v1 API
 - Supports MongoDB OR PostgreSQL as backend database
-- Optional NATS messaging for event-driven architectures
+- One replica by default; NATS JetStream is required for more than one
 - Production image on Red Hat UBI 10 (openjdk-25-runtime, digest-pinned); requires an x86-64-v3 CPU (Intel Haswell / AMD Excavator or newer)
 - Red Hat certified container image, checked with Red Hat preflight in CI
 
@@ -143,7 +144,7 @@ EDDI uses a pipeline-based architecture:
 2. **Pipeline Execution** — Sequential processing through configured task steps
 3. **Task Types** — Rules evaluation, LLM calls, HTTP calls, property management
 4. **Output Generation** — Template-based response rendering
-5. **Audit & Logging** — Cryptographic audit trail for every interaction
+5. **Audit & Logging** — One append-only audit entry per pipeline task
 
 ### Resource Model
 - **Agent**: top-level deployable unit that references one or more workflows
@@ -191,21 +192,9 @@ Organized by domain:
 - Dev Services (auto-starts EDDI in dev mode)
 - Fluent API, SSE streaming, `@EddiAgent` endpoint wiring, `@EddiTool` MCP bridge
 
-## Comparison Matrix
+## Comparisons
 
-| Factor | EDDI | Flowise/n8n/Dify | Spring AI/LC4j | Camunda |
-|--------|------|-------------------|----------------|---------|
-| Runtime | JVM (Java 25) | Node.js / Python | JVM | JVM |
-| Visual Builder | ✅ | ✅ | ❌ | ✅ |
-| User Code Execution | ❌ None | Yes (eval/sandbox) | N/A (library) | Scripts |
-| Config-as-Code | Full JSON | Partial | ❌ | BPMN |
-| MCP Support | 108 Tools | ❌ | ❌ | ❌ |
-| Concurrency | Virtual threads | Event loop / GIL | Platform threads | Platform threads |
-| Audit Trail | Cryptographic (HMAC) | Basic logging | DIY | Process history |
-| Compliance | 15+ frameworks (EU AI Act, GDPR, HIPAA, etc.) | DIY | DIY | Partial |
-| Management UI | ✅ (11 languages) | ✅ | ❌ | ✅ |
-| Prometheus/Grafana | ✅ Auto-provisioned | ❌ | DIY | ✅ |
-| License | Apache 2.0 | Mixed (SEE/AGPL) | Apache 2.0 | Dual (CE/EE) |
+Head-to-head pages with sources, each stating where the other tool is the better choice: https://eddi.technology/compare/
 
 ## Getting Started
 
@@ -219,10 +208,12 @@ Organized by domain:
    ```
    git clone https://github.com/labsai/EDDI.git
    cd EDDI
+   echo "EDDI_VAULT_MASTER_KEY=$(openssl rand -base64 24)" > .env
    docker compose up -d
    ```
+   Create the vault key once and keep it. Without it the vault is off and audit entries are unsigned.
    Add `-f docker-compose.ollama.yml` to run a local Ollama alongside EDDI.
-3. Open the EDDI Manager and the REST API at http://localhost:7070 (MCP endpoint: http://localhost:7070/mcp)
+3. Open the EDDI Manager at http://localhost:7070/manage; the REST API is at http://localhost:7070 (MCP endpoint: http://localhost:7070/mcp)
 4. Developer Quickstart: https://docs.labs.ai/getting-started/developer-quickstart.md
 
 ### Configure an Agent
@@ -240,7 +231,7 @@ A fresh install starts with no agents deployed. Any of these creates the first o
 - **Manufacturing** — Equipment maintenance assistants running on-premises or in private clouds
 - **Government** — Citizen inquiry agents in air-gapped environments with no cloud dependency
 - **Developer Platforms** — Internal AI services integrating into CI/CD pipelines and code review workflows
-- **Compliance & Regulated Industries** — Built-in support for 15+ regulatory frameworks (EU AI Act, GDPR, CCPA, HIPAA, PIPEDA, etc.)
+- **Compliance & Regulated Industries** — Audit, erasure, export and approval features, with guides for 15+ regulatory frameworks (EU AI Act, GDPR, CCPA, HIPAA, PIPEDA, etc.)
 
 ## Links
 

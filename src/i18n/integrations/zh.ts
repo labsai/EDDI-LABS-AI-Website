@@ -41,7 +41,7 @@ const copy: IntegrationsCopy = {
 		copy: '复制',
 		copied: '已复制',
 		pageTitle: 'EDDI 中的 {name}',
-		pageDescription: '{name}：{summary}',
+		pageDescription: '{summary}',
 		ctaTitle: '没有找到你的系统？',
 		ctaDesc: '请向我们描述它，或从 <a href="/integrations/openapi/">OpenAPI</a> 途径入手。只要它有 API，代理就能调用，并带有审批和审计记录。',
 	},

@@ -102,6 +102,9 @@ const c = t.contact;
 		-webkit-text-fill-color: transparent;
 		background-clip: text;
 	}
+	html[data-theme='light'] .contact-hero h1 {
+		background-image: linear-gradient(135deg, var(--color-accent-600), var(--color-accent-700));
+	}
 
 	.contact-subheading {
 		font-size: 1.125rem;
@@ -150,7 +153,7 @@ const c = t.contact;
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		color: var(--color-accent-400);
+		color: var(--color-accent-text);
 		margin-bottom: 1.25rem;
 	}
 
@@ -173,7 +176,7 @@ const c = t.contact;
 	.contact-email-link,
 	.contact-enterprise-link,
 	.contact-github-link {
-		color: var(--color-accent-400);
+		color: var(--color-accent-text);
 		text-decoration: none;
 		font-weight: 600;
 		font-size: 1rem;
@@ -183,7 +186,7 @@ const c = t.contact;
 	.contact-email-link:hover,
 	.contact-enterprise-link:hover,
 	.contact-github-link:hover {
-		color: var(--color-accent-300);
+		color: var(--color-accent-fg-hover);
 		text-decoration: underline;
 	}
 
@@ -203,7 +206,7 @@ const c = t.contact;
 	}
 
 	.contact-privacy-notice a {
-		color: var(--color-accent-400);
+		color: var(--color-accent-text);
 		text-decoration: none;
 	}
 

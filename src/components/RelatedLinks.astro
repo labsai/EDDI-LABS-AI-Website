@@ -1,11 +1,13 @@
 ---
 /**
- * "Related" block at the end of feature and enterprise pages: the neighbouring pages,
+ * "Related" block at the end of feature, enterprise, comparison and catalog pages: the neighbouring pages,
  * then the integrations, guides and model catalog that go with this one.
  * Driven by src/data/related.ts; renders nothing for a page without an entry.
  */
 import { localePath, getTranslations, LOCALES, type Locale } from '../i18n';
-import { RELATED, PAGE_LABELS } from '../data/related';
+import { getCompareCopy } from '../i18n/compare';
+import { BENCHMARK_COPY } from '../i18n/benchmark';
+import { RELATED, PAGE_LABELS, type ExtraPage } from '../data/related';
 import { INTEGRATION_BY_SLUG } from '../data/integrations';
 import { getCollection } from 'astro:content';
 import FeatureCard from './FeatureCard.astro';
@@ -23,9 +25,16 @@ const path = Astro.props.path ?? `/${segments.join('/')}/`;
 const related = RELATED[path];
 const t = await getTranslations(lang);
 
-const cards = (related?.pages ?? [])
-	.filter((p) => PAGE_LABELS[p])
-	.map((p) => ({ href: localePath(lang, p), title: t.nav[PAGE_LABELS[p].label], desc: t.nav[PAGE_LABELS[p].desc] }));
+const compareUi = (await getCompareCopy(lang)).ui;
+const extraPages: Record<ExtraPage, { title: string; desc: string }> = {
+	'/benchmarks/': { title: t.nav.benchmarks, desc: BENCHMARK_COPY[lang].bannerText },
+	'/compare/': { title: compareUi.navLabel, desc: compareUi.navDesc },
+};
+const cards = (related?.pages ?? []).flatMap((p) => {
+	const nav = PAGE_LABELS[p];
+	const text = nav ? { title: t.nav[nav.label], desc: t.nav[nav.desc] } : extraPages[p as ExtraPage];
+	return text ? [{ href: localePath(lang, p), ...text }] : [];
+});
 const integrations = (related?.integrations ?? []).map((s) => INTEGRATION_BY_SLUG[s]).filter(Boolean);
 const guideTitles = Object.fromEntries((await getCollection('guides', (g) => !g.data.draft)).map((g) => [g.id, g.data.title]));
 const guides = (related?.guides ?? []).filter((s) => guideTitles[s]).map((s) => ({ slug: s, title: guideTitles[s] }));
@@ -71,6 +80,6 @@ const guides = (related?.guides ?? []).filter((s) => guideTitles[s]).map((s) => 
 	.rl-more dt { font-weight: 600; min-width: 7rem; color: var(--color-text-muted); }
 	.rl-more dt a { color: inherit; }
 	.rl-more dd { margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
-	.rl-more a { color: var(--color-accent-400); text-decoration: underline; text-underline-offset: 3px; }
-	.rl-more a:hover { color: var(--color-accent-300); }
+	.rl-more a { color: var(--color-accent-text); text-decoration: underline; text-underline-offset: 3px; }
+	.rl-more a:hover { color: var(--color-accent-fg-hover); }
 </style>

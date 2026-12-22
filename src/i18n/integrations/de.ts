@@ -42,7 +42,7 @@ const copy: IntegrationsCopy = {
 		copy: 'Kopieren',
 		copied: 'Kopiert',
 		pageTitle: '{name} in EDDI',
-		pageDescription: '{name}: {summary}',
+		pageDescription: '{summary}',
 		ctaTitle: 'Ihr System fehlt?',
 		ctaDesc: 'Beschreiben Sie es uns oder starten Sie über den <a href="/integrations/openapi/">OpenAPI</a>-Weg. Wenn es eine API hat, kann ein Agent sie aufrufen, mit Freigaben und Audit-Trail.',
 	},

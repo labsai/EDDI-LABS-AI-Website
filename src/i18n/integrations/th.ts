@@ -41,7 +41,7 @@ const copy: IntegrationsCopy = {
 		copy: 'คัดลอก',
 		copied: 'คัดลอกแล้ว',
 		pageTitle: '{name} ใน EDDI',
-		pageDescription: '{name}: {summary}',
+		pageDescription: '{summary}',
 		ctaTitle: 'ไม่พบระบบของคุณใช่หรือไม่?',
 		ctaDesc: 'บอกเราว่าเป็นระบบอะไร หรือเริ่มจากเส้นทาง <a href="/integrations/openapi/">OpenAPI</a> หากระบบนั้นมี API เอเจนต์ก็เรียกใช้ได้ พร้อมการอนุมัติและร่องรอยการตรวจสอบ',
 	},

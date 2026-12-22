@@ -1,0 +1,320 @@
+---
+/**
+ * Homepage. Text and pictures alternate: product screenshots, the turn diagram, the benchmark
+ * chart and a diagram of what connects to EDDI. Copy lives in src/i18n/home/. Locales without
+ * a file there still use HomeContent.astro.
+ *
+ * Screenshots: EDDI Manager 6.7.1 with its built-in sample data (ui/manager, mock mode),
+ * the content area without the side menu, 1020 px wide at double resolution, so that the text stays readable on the page.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { Image, getImage } from 'astro:assets';
+import ArchitectureDiagram from '../ArchitectureDiagram.astro';
+import ConfigSideBySide from '../ConfigSideBySide.astro';
+import DemoModal from '../DemoModal.astro';
+import HeroQuickstart from '../HeroQuickstart.astro';
+import heroShot from '../../assets/screenshots/manager-67-group.png';
+import runShot from '../../assets/screenshots/manager-67-agents.png';
+import limitShot from '../../assets/screenshots/manager-67-quotas.png';
+import approveShot from '../../assets/screenshots/manager-67-approvals.png';
+import recordShot from '../../assets/screenshots/manager-67-audit.png';
+import { localePath, type Locale, type TranslationSchema } from '../../i18n';
+import type { HomeCopy } from '../../i18n/home/en';
+import { BENCHMARK_COPY } from '../../i18n/benchmark';
+import { FORMAT_TAG } from '../../i18n/benchmark/format';
+import { RESULTS } from '../../data/eddi-benchmark';
+
+interface Props {
+	lang: Locale;
+	t: TranslationSchema;
+	c: HomeCopy;
+}
+const { lang, t, c } = Astro.props;
+
+const pillars = [
+	{ ...c.pillars.run, img: runShot, href: '/features/multi-agent/' },
+	{ ...c.pillars.limit, img: limitShot, href: '/features/security/' },
+	{ ...c.pillars.approve, img: approveShot, href: '/features/human-in-the-loop/' },
+	{ ...c.pillars.record, img: recordShot, href: '/enterprise/compliance/' },
+];
+const full = await Promise.all([heroShot, ...pillars.map((p) => p.img)].map((src) => getImage({ src, width: 2200, format: 'webp' })));
+
+const ms = new Intl.NumberFormat(FORMAT_TAG[lang], { maximumFractionDigits: 0 });
+const maxMs = Math.max(...RESULTS.map((r) => r.cpuMs));
+const setupNames = BENCHMARK_COPY[lang].setupNames;
+---
+
+<BaseLayout title={t.home.title} metaTitle={t.home.metaTitle} rawTitle={true} fullWidth={true} lang={lang} faqItems={c.faq}>
+<div class="hl">
+
+<section class="hero-section hero-gradient hero-gradient-bg hl-hero">
+	<div class="hl-intro">
+		<div class="hl-intro-text">
+			<h1>{c.heroTitle}<br /><span class="text-gradient-dynamic">{c.heroHighlight}</span></h1>
+			<p class="hl-tagline" set:html={c.heroTagline} />
+			<div class="hl-actions">
+				<a href={localePath(lang, '/getting-started/')} class="btn-cta-primary">{t.common.getStartedCta}</a>
+				<a href="https://github.com/labsai/EDDI" class="btn-cta-outline" target="_blank" rel="noopener">{t.common.viewOnGithub}</a>
+				<button id="open-demo-modal" type="button" class="btn-cta-demo">
+					<svg class="btn-demo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3" /></svg>
+					{t.home.demoBtn}
+				</button>
+			</div>
+			<HeroQuickstart lang={lang} />
+		</div>
+		<a class="hl-shot hl-intro-shot" href={full[0].src} data-shot aria-label={`${c.enlarge}: ${c.heroShotAlt}`}>
+			<Image src={heroShot} alt={c.heroShotAlt} widths={[480, 720, 1100, 1600]} sizes="(min-width: 64rem) 40rem, 100vw" quality={85} loading="eager" fetchpriority="high" decoding="async" />
+		</a>
+	</div>
+	{/* The captions carry the meaning, so the logos have empty alt text. */}
+	<ul class="hl-logos" aria-label={t.home.heroTrustLabel}>
+		<li>
+			<a href={localePath(lang, '/enterprise/unido-trusted-partner/')}>
+				<span><img src="/logos/unido.svg" alt="" width="71" height="56" style="height: 56px" /></span>{t.home.heroTrustUnido}
+			</a>
+		</li>
+		<li>
+			<a href="https://docs.labs.ai/redhat-openshift" target="_blank" rel="noopener">
+				<span>
+					<img src="/logos/redhat-dark.svg" alt="" width="152" height="36" style="height: 36px" class="on-dark" />
+					<img src="/logos/redhat-light.svg" alt="" width="152" height="36" style="height: 36px" class="on-light" />
+				</span>{t.home.trustRedHat}
+			</a>
+		</li>
+		<li>
+			<a href="https://www.bestpractices.dev/projects/12355" target="_blank" rel="noopener">
+				<span>
+					<img src="/logos/openssf-dark.svg" alt="" width="135" height="52" style="height: 52px" class="on-dark" />
+					<img src="/logos/openssf-light.svg" alt="" width="135" height="52" style="height: 52px" class="on-light" />
+				</span>{t.home.trustOpenSSF}
+			</a>
+		</li>
+	</ul>
+</section>
+
+<section class="hl-section" aria-labelledby="hl-pillars">
+	<div class="hl-head">
+		<h2 id="hl-pillars">{c.pillarsTitle}</h2>
+		<p>{c.pillarsSubtitle}</p>
+	</div>
+	{pillars.map((p, i) => (
+		<div class="hl-row">
+			<div class="hl-row-text">
+				<h3><span class="hl-num" aria-hidden="true">{i + 1}</span>{p.title}</h3>
+				<p>{p.text}</p>
+				<a class="hl-more" href={localePath(lang, p.href)}>{p.link} <span class="hl-arrow" aria-hidden="true">→</span></a>
+			</div>
+			<a class="hl-shot" href={full[i + 1].src} data-shot aria-label={`${c.enlarge}: ${p.alt}`}>
+				<Image src={p.img} alt={p.alt} widths={[480, 720, 1100, 1600]} sizes="(min-width: 64rem) 44rem, 100vw" quality={85} loading="lazy" decoding="async" />
+			</a>
+		</div>
+	))}
+</section>
+
+<ArchitectureDiagram title={c.flowTitle} caption={c.flowCaption} lang={lang} />
+
+<section class="hl-section" aria-labelledby="hl-perf">
+	<div class="hl-perf">
+		<div>
+			<h2 id="hl-perf">{c.perfTitle}</h2>
+			<p set:html={c.perfText} />
+			<a class="hl-more" href={localePath(lang, '/benchmarks/')}>{c.perfLink} <span class="hl-arrow" aria-hidden="true">→</span></a>
+		</div>
+		<figure>
+			<p class="hl-chart-title" id="hl-chart">{c.perfChartTitle}</p>
+			<ul class="hl-bars" aria-labelledby="hl-chart">
+				{RESULTS.map((r) => (
+					<li class:list={{ own: r.id === 'eddi' }}>
+						<span class="hl-bar-name"><strong>{r.name}</strong>{r.id.startsWith('n8n') && <span> {setupNames[r.id].split(',')[0]}</span>}</span>
+						<span class="hl-track"><span style={`width:${((r.cpuMs / maxMs) * 100).toFixed(2)}%`}></span></span>
+						<span class="hl-bar-value">{ms.format(r.cpuMs)} ms</span>
+					</li>
+				))}
+			</ul>
+			<figcaption>{c.perfNote}</figcaption>
+		</figure>
+	</div>
+</section>
+
+<section class="hl-section" aria-labelledby="hl-works">
+	<div class="hl-head">
+		<h2 id="hl-works">{c.worksTitle}</h2>
+		<p>{c.worksIntro}</p>
+	</div>
+	<div class="hl-map">
+		<div class="hl-map-box"><h3>{c.worksFrom.title}</h3><ul>{c.worksFrom.items.map((x) => <li>{x}</li>)}</ul></div>
+		<p class="hl-map-link"><span>{c.worksIn}</span></p>
+		<div class="hl-map-box hub"><h3>{c.worksHub.title}</h3><ul>{c.worksHub.items.map((x) => <li>{x}</li>)}</ul></div>
+		<p class="hl-map-link"><span>{c.worksOut}</span></p>
+		<div class="hl-map-box"><h3>{c.worksTo.title}</h3><ul>{c.worksTo.items.map((x) => <li>{x}</li>)}</ul></div>
+	</div>
+	<p class="hl-after">{c.worksPoint} <a class="hl-more" href={localePath(lang, '/features/mcp-server/')}>{c.worksLink} <span class="hl-arrow" aria-hidden="true">→</span></a></p>
+</section>
+
+<ConfigSideBySide lang={lang} />
+
+<section class="hl-section" aria-labelledby="hl-trust">
+	<div class="hl-head"><h2 id="hl-trust">{c.trustTitle}</h2></div>
+	<ul class="hl-facts">
+		{c.trust.map((x) => <li><a href={x.href} target="_blank" rel="noopener"><strong>{x.value}</strong><span>{x.label}</span></a></li>)}
+	</ul>
+	<p class="hl-after">{c.trustStack}</p>
+	<p class="hl-after">{c.trustUnido} <a class="hl-more" href={localePath(lang, '/enterprise/unido-trusted-partner/')}>{c.trustUnidoLink} <span class="hl-arrow" aria-hidden="true">→</span></a></p>
+</section>
+
+<section class="hl-section hl-faq" aria-labelledby="hl-faq">
+	<div class="hl-head"><h2 id="hl-faq">{c.faqTitle}</h2></div>
+	{c.faq.map((x) => <details><summary><strong>{x.question}</strong></summary><p set:html={x.answer} /></details>)}
+</section>
+
+<section class="hl-section hl-next" aria-labelledby="hl-next">
+	<h2 id="hl-next">{c.nextTitle}</h2>
+	<p>{c.nextText}</p>
+	<div class="hl-actions">
+		<a href={localePath(lang, '/getting-started/')} class="btn-cta-primary">{t.common.getStartedCta}</a>
+		<a href={localePath(lang, '/features/overview/')} class="btn-cta-outline">{c.nextFeatures}</a>
+		<a href={localePath(lang, '/enterprise/why-eddi/')} class="btn-cta-outline">{c.nextWhy}</a>
+	</div>
+</section>
+
+<dialog class="hl-dialog" data-shot-dialog aria-label={c.enlarge}>
+	<form method="dialog"><button type="submit" aria-label={c.close}>×</button></form>
+	<img alt="" />
+</dialog>
+</div>
+<DemoModal t={t} />
+</BaseLayout>
+
+<style>
+	.hl { --hl-w: 76rem; }
+	.hl h2 { margin: 0 0 1rem; border: 0; font-size: clamp(1.75rem, 3.5vw, 2.75rem); font-weight: 800; line-height: 1.15; color: var(--color-text); }
+	.hl h3 { border: 0; color: var(--color-text); }
+	.hl p { color: var(--color-text-muted); line-height: 1.65; }
+	.hl ul { list-style: none; margin: 0; padding: 0; }
+	.hl li { margin: 0; }
+	.hl-section { max-width: var(--hl-w); margin: 0 auto; padding: 4.5rem 1.5rem; }
+	.hl-head { max-width: 46rem; margin: 0 auto 3rem; text-align: center; }
+	.hl-head p { margin: 0; font-size: 1.125rem; }
+	.hl-more { font-weight: 600; color: var(--color-accent-text); text-decoration: none; }
+	.hl-more:hover { text-decoration: underline; text-underline-offset: 4px; }
+	.hl-arrow { display: inline-block; }
+	html[dir='rtl'] .hl-arrow { transform: scaleX(-1); }
+
+	/* Hero */
+	.hl-hero { padding: calc(var(--total-header-height, 6rem) + 3.5rem) 1.5rem 3rem; width: 100%; }
+	.hl-intro { max-width: 84rem; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: 3.5rem; }
+	.hl-intro-text { min-width: 0; }
+	.hl h1 { margin: 0 0 1.25rem; font-size: clamp(2.5rem, 4.6vw, 3.75rem); font-weight: 800; line-height: 1.1; color: var(--color-text); }
+	.hl .hl-tagline { margin: 0 0 1.75rem; font-size: 1.125rem; }
+	.hl-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+	.hl .hl-logos { max-width: var(--hl-w); margin: 3.5rem auto 0; padding-top: 1.75rem; border-top: 1px solid var(--color-border); display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+	.hl-logos a { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; text-align: center; text-decoration: none; font-size: 0.875rem; font-weight: 500; color: var(--color-text-muted); }
+	.hl-logos a:hover, .hl-logos a:focus-visible { color: var(--color-text); }
+	.hl-logos span { display: flex; align-items: center; height: 3.5rem; }
+	.hl-logos img { width: auto; max-width: 100%; margin: 0; }
+	html[data-theme='light'] .hl-logos .on-dark, html:not([data-theme='light']) .hl-logos .on-light { display: none; }
+
+	/* Screenshots: dark interface, so the frame follows the theme. */
+	.hl-shot { display: block; overflow: hidden; border: 1px solid var(--color-border); border-radius: 0.875rem; background: var(--color-bg-elevated); box-shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.55); cursor: zoom-in; transition: border-color 0.2s ease; }
+	.hl-shot:hover { border-color: color-mix(in srgb, var(--color-accent) 60%, transparent); }
+	.hl-shot :global(img) { display: block; width: 100%; height: auto; margin: 0; border-radius: 0; }
+
+	/* Run, Limit, Approve, Record */
+	.hl-row { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); align-items: center; gap: 3.5rem; margin-bottom: 4rem; }
+	.hl-row:last-child { margin-bottom: 0; }
+	.hl-row:nth-child(odd) .hl-row-text { order: 2; }
+	.hl-row:nth-child(odd) { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); }
+	.hl-row h3 { display: flex; align-items: center; gap: 0.75rem; margin: 0 0 0.75rem; font-size: 1.75rem; font-weight: 800; }
+	.hl-num { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--color-accent) 45%, transparent); color: var(--color-accent-text); font-size: 1rem; font-weight: 700; }
+	.hl-row-text p { margin: 0 0 1rem; font-size: 1.0625rem; }
+
+	/* Benchmark */
+	.hl-perf { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 3.5rem; align-items: center; padding: 3rem; border: 1px solid var(--color-border); border-radius: 1.25rem; background: var(--color-surface); }
+	.hl-perf figure { margin: 0; }
+	.hl-perf p :global(strong) { color: var(--color-text); }
+	.hl .hl-chart-title { margin: 0 0 1rem; font-size: 0.9375rem; font-weight: 600; color: var(--color-text); }
+	.hl-bars li { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr) 4rem; align-items: center; gap: 0.75rem; margin-bottom: 0.625rem; font-size: 0.9375rem; color: var(--color-text-muted); }
+	.hl-bar-name strong { color: var(--color-text); font-weight: 600; }
+	.hl-track span { display: block; height: 1.25rem; min-width: 3px; border-start-end-radius: 4px; border-end-end-radius: 4px; background: var(--color-text-subtle); opacity: 0.75; }
+	.own .hl-track span { background: var(--color-accent-text); opacity: 1; }
+	.hl-bar-value { text-align: end; font-variant-numeric: tabular-nums; color: var(--color-text); }
+	.own .hl-bar-value, .hl .own .hl-bar-name strong { font-weight: 800; }
+	.hl-perf figcaption { margin-top: 1rem; font-size: 0.8125rem; line-height: 1.55; color: var(--color-text-subtle); }
+
+	/* What connects to EDDI */
+	.hl-map { display: grid; grid-template-columns: minmax(0, 1fr) 9rem minmax(0, 1fr) 9rem minmax(0, 1fr); align-items: center; }
+	.hl-map-box { align-self: stretch; padding: 1.5rem; border: 1px solid var(--color-border); border-radius: 1rem; background: var(--color-surface); }
+	.hl-map-box.hub { border: 2px solid var(--color-accent-text); }
+	.hl-map-box h3 { margin: 0 0 0.75rem; font-size: 1.125rem; font-weight: 700; }
+	.hub h3 { color: var(--color-accent-text); }
+	.hl-map-box li { padding: 0.375rem 0; font-size: 0.9375rem; line-height: 1.45; color: var(--color-text-muted); }
+	.hl .hl-map-link { position: relative; margin: 0; padding: 0 0.75rem 1.5rem; text-align: center; font-size: 0.8125rem; color: var(--color-text-muted); }
+	.hl-map-link::before { content: ''; position: absolute; inset-inline: 0.75rem 1.1rem; bottom: 0.75rem; border-top: 2px solid var(--color-text-subtle); }
+	.hl-map-link::after { content: ''; position: absolute; inset-inline-end: 0.75rem; bottom: calc(0.75rem - 5px); border-block: 6px solid transparent; border-inline-start: 9px solid var(--color-text-subtle); }
+	.hl .hl-after { max-width: 50rem; margin: 2rem auto 0; text-align: center; }
+	.hl .hl-after + .hl-after { margin-top: 1rem; }
+
+	/* Facts */
+	.hl .hl-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 1px solid var(--color-border); }
+	.hl-facts a { display: flex; flex-direction: column; gap: 0.25rem; padding: 1.75rem 1rem; text-align: center; text-decoration: none; font-size: 0.9375rem; color: var(--color-text-muted); }
+	.hl-facts strong { font-size: 1.75rem; font-weight: 800; color: var(--color-text); }
+	.hl-facts a:hover strong { color: var(--color-accent-text); }
+
+	.hl-faq { max-width: 60rem; }
+	.hl-next { text-align: center; padding-bottom: 6rem; }
+	.hl-next p { margin: 0 0 1.75rem; font-size: 1.125rem; }
+	.hl-next .hl-actions { justify-content: center; }
+
+	.hl-dialog { width: min(96vw, 100rem); max-width: none; max-height: 94vh; margin: auto; padding: 0; border: 1px solid var(--color-border); border-radius: 0.875rem; background: var(--color-bg-elevated); overflow: auto; }
+	.hl-dialog::backdrop { background: rgba(0, 0, 0, 0.8); }
+	.hl-dialog img { display: block; width: 100%; height: auto; margin: 0; border-radius: 0; }
+	.hl-dialog form { position: sticky; top: 0; height: 0; margin: 0; text-align: end; }
+	.hl-dialog button { width: 2.75rem; height: 2.75rem; margin: 0.5rem; border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 50%; background: #18181b; color: #fff; font-size: 1.5rem; line-height: 1; cursor: pointer; }
+
+	@media (max-width: 64rem) {
+		.hl-intro { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+		.hl-row, .hl-row:nth-child(odd) { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin-bottom: 3rem; }
+		.hl-row:nth-child(odd) .hl-row-text { order: 0; }
+		.hl-perf { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+		.hl-map { grid-template-columns: minmax(0, 1fr); }
+		.hl .hl-map-link { padding: 0.75rem 0 0.75rem 2rem; text-align: center; }
+		.hl-map-link::before { inset-inline: 50% auto; top: 0; bottom: 0; border-top: 0; border-inline-start: 2px solid var(--color-text-subtle); }
+		.hl-map-link::after { display: none; }
+		.hl-map-link span { position: relative; display: inline-block; margin-inline-start: -2rem; padding: 0.25rem 0.75rem; background: var(--color-bg); }
+	}
+	@media (max-width: 40rem) {
+		.hl-section { padding: 3rem 1rem; }
+		.hl-hero { padding: calc(var(--total-header-height, 6rem) + 2rem) 1rem 2rem; }
+		.hl-head { margin-bottom: 2rem; }
+		.hl-actions { flex-direction: column; align-items: stretch; }
+		.hl-actions > * { justify-content: center; }
+		.hl .hl-logos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin-top: 2.5rem; }
+		.hl-logos a { font-size: 0.75rem; }
+		.hl-perf { padding: 1.5rem 1.25rem; }
+		.hl-bars li { grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 1rem; }
+		.hl-track { grid-column: 1 / -1; grid-row: 2; }
+		.hl .hl-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		.hl-facts a { padding: 1.25rem 0.5rem; }
+	}
+</style>
+
+<script>
+	// Enlarge a screenshot in a dialog. Without JS the link opens the picture itself.
+	document.addEventListener('astro:page-load', () => {
+		const dialog = document.querySelector<HTMLDialogElement>('[data-shot-dialog]');
+		const img = dialog?.querySelector('img');
+		if (!dialog || !img) return;
+		document.querySelectorAll<HTMLAnchorElement>('a[data-shot]').forEach((a) =>
+			a.addEventListener('click', (e) => {
+				if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+				e.preventDefault();
+				img.src = a.href;
+				img.alt = a.querySelector('img')?.alt ?? '';
+				dialog.showModal();
+			}),
+		);
+		dialog.addEventListener('click', (e) => {
+			if (e.target === dialog || e.target === img) dialog.close();
+		});
+	});
+</script>

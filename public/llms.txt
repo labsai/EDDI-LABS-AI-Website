@@ -22,7 +22,7 @@
 - 12 Built-In Agent Tools: Web search, calculator, scraper, PDF reader, weather, HTTP calls, user memory, and more
 - Config & Portability: Import/export (ZIP), agent sync, prompt snippets, behavior rules
 - [Performance](https://eddi.technology/features/performance/): Java 25 virtual threads and JVM-native throughput
-- [Security](https://eddi.technology/features/security/): Zero eval(), cryptographic audit trails, RBAC, per-user workspaces and sharing, Connections (OAuth2 and per-user credentials), tool-result guardrails
+- [Security](https://eddi.technology/features/security/): No eval(), append-only audit ledger (HMAC-signed once a key is set), optional OIDC login with five roles, per-user workspaces and sharing, Connections (OAuth2 and per-user credentials), tool-result guardrails
 - [Human-in-the-Loop Governance](https://eddi.technology/features/human-in-the-loop/): Turn-level pause, per-tool-call approval gating, group phase sign-off, timeout policies, Slack and MCP approvals
 - [Observability](https://eddi.technology/features/observability/): Prometheus metrics, Grafana operations dashboard and Full Metrics Reference dashboard, OpenTelemetry tracing
 - [Code Quality](https://eddi.technology/features/code-quality/): Testing strategy and engineering standards
@@ -35,7 +35,7 @@
 ## Enterprise
 
 - [Why EDDI](https://eddi.technology/enterprise/why-eddi/): Comparison table (6 dimensions), 19 LLM providers, Quarkus SDK
-- [vs. Alternatives](https://eddi.technology/enterprise/vs-alternatives/): Landscape by archetype, visual node builders (Flowise, n8n), code libraries (LangGraph, CrewAI, AutoGen, Spring AI, LangChain4j), and cloud platforms (AWS Bedrock, Azure AI Studio, Vertex AI)
+- [vs. Alternatives](https://eddi.technology/enterprise/vs-alternatives/): Landscape by archetype, visual node builders (Flowise, n8n), code libraries (LangGraph, CrewAI, AutoGen, Spring AI, LangChain4j), and cloud platforms (AWS Bedrock, Microsoft Foundry, Vertex AI)
 - [EDDI Solutions](https://eddi.solutions): The managed and enterprise offering of EDDI by the same company (LABS.AI): dedicated instances, SLAs, custom connectors and MCP tools, sovereign and air-gapped deployments. This site covers the free, self-hosted, open source EDDI.
 
 ## Guides
@@ -44,8 +44,8 @@ Task-oriented walkthroughs: one job from nothing to working, then a handoff to t
 
 - [Guides index](https://eddi.technology/guides/): All guides, grouped by audience
 - [Self-host EDDI with Docker Compose](https://eddi.technology/guides/self-host-eddi-with-docker-compose/): Install script and manual Compose paths, database choice, vault setup, first agent
-- [Secure EDDI with Keycloak and OIDC](https://eddi.technology/guides/secure-eddi-with-keycloak-oidc/): OIDC client setup, the admin/editor/viewer roles, service accounts for machine clients
-- [Deploy EDDI on Kubernetes](https://eddi.technology/guides/deploy-eddi-on-kubernetes/): Helm vs. Kustomize vs. the Operator, HPA/PDB/NetworkPolicy hardening, state and egress decisions
+- [Secure EDDI with Keycloak and OIDC](https://eddi.technology/guides/secure-eddi-with-keycloak-oidc/): OIDC client setup, the five EDDI roles, service accounts for machine clients
+- [Deploy EDDI on Kubernetes](https://eddi.technology/guides/deploy-eddi-on-kubernetes/): Helm vs. Kustomize, the vault key Secret, NATS for more than one replica, HPA/PDB/NetworkPolicy hardening, state and egress decisions
 - [Build a RAG agent with Chroma](https://eddi.technology/guides/build-a-rag-agent-with-chroma/): Choosing among 6 vector stores, vector store vs. httpCall RAG, embedding residency, chunking as the main quality lever
 - [Give an agent tools with OpenAPI and httpCall](https://eddi.technology/guides/connect-any-api-with-openapi/): httpCall vs. MCP tools, tool descriptions as prompts, human approval gating
 - [Migrate an AI workflow from n8n to EDDI](https://eddi.technology/guides/migrate-from-n8n/): Whether to migrate at all, node-by-node mapping, what Code nodes become, running both in parallel
@@ -74,7 +74,7 @@ Direct comparisons, each stating where the alternative is the better choice and 
 
 - [Integrations](https://docs.labs.ai/agent-configuration/langchain.md): 19 LLM providers (OpenAI, Anthropic, Google, Mistral, Azure, Bedrock, Oracle, Vertex AI, Ollama, Jlama, Hugging Face, any OpenAI-compatible)
 - [Docker Deployment](https://docs.labs.ai/deployment-and-infrastructure/docker.md): Container-based deployment with Docker Compose
-- [Kubernetes](https://docs.labs.ai/deployment-and-infrastructure/kubernetes.md): Helm chart 2.0.0 and Kustomize manifests; production image on Red Hat UBI 10 (x86-64-v3 CPU required), Red Hat certified
+- [Kubernetes](https://docs.labs.ai/deployment-and-infrastructure/kubernetes.md): Helm chart 2.14.2 and Kustomize manifests; production image on Red Hat UBI 10 (x86-64-v3 CPU required), Red Hat certified
 - [Quarkus SDK](https://github.com/quarkiverse/quarkus-eddi): Dev Services, fluent API, SSE streaming, MCP bridge
 
 ## API & MCP

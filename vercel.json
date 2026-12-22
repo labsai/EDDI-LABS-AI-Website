@@ -16,6 +16,26 @@
       "source": "/:lang(de|es|fr|pt|ar|zh|ja|ko|hi|th)/models/claude-fable-5-1{/}?",
       "destination": "/:lang/models/claude-fable-5-2/",
       "permanent": true
+    },
+    {
+      "source": "/features{/}?",
+      "destination": "/features/overview/",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(de|es|fr|pt|ar|zh|ja|ko|hi|th)/features{/}?",
+      "destination": "/:lang/features/overview/",
+      "permanent": true
+    },
+    {
+      "source": "/enterprise{/}?",
+      "destination": "/enterprise/why-eddi/",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(de|es|fr|pt|ar|zh|ja|ko|hi|th)/enterprise{/}?",
+      "destination": "/:lang/enterprise/why-eddi/",
+      "permanent": true
     }
   ],
   "headers": [

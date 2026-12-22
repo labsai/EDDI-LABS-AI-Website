@@ -351,10 +351,10 @@ http://localhost:7070/chat/demo/showcase`,
 				code: `docker run -d \\
   -p 7070:7070 \\
   -e MONGODB_CONNECTIONSTRING='mongodb://mongo:27017/eddi?retryWrites=true&w=majority' \\
+  -e EDDI_VAULT_MASTER_KEY="$EDDI_VAULT_MASTER_KEY" \\
   -e QUARKUS_OIDC_TENANT_ENABLED=true \\
   -e QUARKUS_OIDC_AUTH_SERVER_URL='https://keycloak.example.com/realms/eddi' \\
-  -e QUARKUS_OIDC_CLIENT_ID=eddi \\
-  -e QUARKUS_OIDC_CREDENTIALS_SECRET="$OIDC_CLIENT_SECRET" \\
+  -e QUARKUS_OIDC_CLIENT_ID=eddi-backend \\
   labsai/eddi:6.7.1`,
 			},
 		],
@@ -669,12 +669,16 @@ http://localhost:7070/chat/demo/showcase`,
 				label: 'Helm',
 				code: `helm install eddi ./helm/eddi \\
   --set eddi.vaultMasterKey="$(openssl rand -base64 24)" \\
+  --set mongodb.rootPassword="$(openssl rand -base64 24)" \\
+  --set eddi.security.allowUnauthenticatedMcp=true \\
+  --set eddi.security.allowUnauthenticatedSecretStore=true \\
   --namespace eddi --create-namespace`,
 			},
 			{
 				lang: 'bash',
 				label: 'Helm: PostgreSQL instead of MongoDB',
-				code: `--set postgres.enabled=true --set mongodb.enabled=false --set eddi.datastoreType=postgres`,
+				code: `--set postgres.enabled=true --set mongodb.enabled=false --set eddi.datastoreType=postgres \\
+  --set postgres.password="$(openssl rand -base64 24)"`,
 			},
 		],
 		docs: [doc.kubernetes, doc.secrets],
@@ -686,22 +690,19 @@ http://localhost:7070/chat/demo/showcase`,
 		slug: 'openshift',
 		name: 'Red Hat OpenShift',
 		category: 'infrastructure',
-		tag: 'UBI 10 / Operator',
-		keywords: ['red hat', 'rhel', 'operatorhub', 'operator', 'ubi', 'certified', 'ocp'],
+		tag: 'UBI 10 / Helm',
+		keywords: ['red hat', 'rhel', 'helm', 'ubi', 'certified', 'ocp'],
 		snippets: [
 			{
-				lang: 'yaml',
-				label: 'Eddi custom resource (OperatorHub operator)',
-				code: `apiVersion: labs.ai/v1alpha1
-kind: Eddi
-metadata:
-  name: eddi
-spec:
-  size: 1
-  mongodb:
-    environment: prod
-    storageclass_name: managed-nfs-storage
-    storage_size: 20G`,
+				lang: 'bash',
+				label: 'Helm',
+				code: `git clone https://github.com/labsai/EDDI.git && cd EDDI
+helm install eddi ./helm/eddi \\
+  --set eddi.vaultMasterKey="$(openssl rand -base64 24)" \\
+  --set mongodb.rootPassword="$(openssl rand -base64 24)" \\
+  --set eddi.security.allowUnauthenticatedMcp=true \\
+  --set eddi.security.allowUnauthenticatedSecretStore=true \\
+  --namespace eddi --create-namespace`,
 			},
 		],
 		docs: [doc.openshift, doc.kubernetes],

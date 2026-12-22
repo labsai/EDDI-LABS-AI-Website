@@ -4,6 +4,27 @@ All notable changes to the EDDI website will be documented in this file.
 
 ## [Unreleased]
 
+### 🏠 New Homepage (English first)
+
+- `HomeLanding.astro` with its copy in `src/i18n/home/en.ts` replaces the English homepage: screenshots for Run, Limit, Approve and Record, the turn diagram, a benchmark chart (CPU time per turn, figures from `src/data/eddi-benchmark.ts`), a diagram of what connects to EDDI, configuration next to the Manager, and shorter questions. The sections "The Problem" and "The Solution" and the 14 trust and technology boxes are gone. Screenshots can be enlarged.
+- The other ten languages keep the previous homepage (`HomeContent.astro`) until the English one is approved. **Next step:** translate `src/i18n/home/en.ts`, then remove `HomeContent.astro` and the unused `home` keys.
+- Text corrected against EDDI 6.7.1: the audit ledger is append-only and signed once a key is set, limits have to be set, login is off in the quick install, several instances need NATS.
+
+### 🔎 Website Review: Corrections (English)
+
+- **Commands that did not work:** starting a conversation over REST needs two calls; plain Docker Compose needs a vault key first; the Helm and Kubernetes commands now follow the 6.7.1 docs. The OpenShift page uses Helm, because the docs do not call the Operator verified for EDDI 6.
+- **Claims:** no more "immutable" audit trail, "eliminates the attack surface entirely", "exact reproduction", complete GDPR export, automatic SSRF protection, or build estimates in weeks. The pages say what is on by default and what has to be switched on. Five roles instead of three.
+- **Other products:** corrected statements about CrewAI, AutoGen, n8n and the cloud platforms on the alternatives page, and removed the comparison table from `llms-full.txt`.
+- The performance page shows the measured result and no longer argues with CPU-bound work.
+- Shorter search titles and complete sentences in descriptions.
+- **Needs translation:** the changed English strings. The shared commands on the Docker Compose, Kubernetes, Keycloak and OpenShift sections are already new in every language, their descriptions are not.
+
+### 🖼️ Screenshots, Contrast and Links
+
+- Current EDDI Manager screenshots (6.7.1, built-in sample data) replace the 6.0.0 ones, and the generated pictures on Multi-Agent, Observability, Scheduling, Security and RAG.
+- Links, accent text, the announcement banner and the focus ring are now readable in the light theme (contrast of at least 4.5 to 1 for text).
+- Comparison pages link to the features they mention. `/features/` and `/enterprise/` redirect instead of ending in a 404. Wide tables scroll on phones. Reduced motion is respected everywhere.
+
 ### 🧭 Main Menu Reworked (11 locales)
 
 - Benchmarks is now a main menu entry. Docs is a dropdown with the documentation, the guides and What's New, which the desktop menu did not link before.

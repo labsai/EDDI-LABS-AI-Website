@@ -165,11 +165,11 @@ const jsonLd = {
 	.id-hero { padding: calc(var(--total-header-height, 6rem) + 3rem) 1.5rem 2.5rem; }
 	.id-hero-inner { max-width: 72rem; margin: 0 auto; }
 	.id-back { font-size: 0.875rem; color: var(--color-text-muted); text-decoration: none; }
-	.id-back:hover { color: var(--color-accent); }
+	.id-back:hover { color: var(--color-accent-fg); }
 	.id-back-arrow { display: inline-block; }
 	html[dir='rtl'] .id-back-arrow { transform: scaleX(-1); }
 	.id-kicker { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; margin: 1.25rem 0 0.5rem; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-muted); }
-	.id-badge { font-size: 0.6875rem; letter-spacing: 0.02em; text-transform: none; padding: 0.15rem 0.55rem; border-radius: 9999px; color: var(--color-accent); border: 1px solid var(--color-accent); font-family: ui-monospace, monospace; }
+	.id-badge { font-size: 0.6875rem; letter-spacing: 0.02em; text-transform: none; padding: 0.15rem 0.55rem; border-radius: 9999px; color: var(--color-accent-fg); border: 1px solid var(--color-accent); font-family: ui-monospace, monospace; }
 	.id-hero h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); font-weight: 800; color: var(--color-text); margin: 0 0 0.75rem; }
 	.id-summary { font-size: 1.1875rem; line-height: 1.6; color: var(--color-text-muted); max-width: 48rem; margin: 0 0 1.75rem; }
 	.id-actions, .id-cta-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
@@ -179,13 +179,13 @@ const jsonLd = {
 	@media (max-width: 860px) { .id-two { grid-template-columns: 1fr; } }
 	.id-list { margin: 0; padding-inline-start: 1.2rem; color: var(--color-text-muted); line-height: 1.8; }
 	.id-list :global(code), .id-steps :global(code) { font-size: 0.85em; overflow-wrap: anywhere; }
-	.id-list :global(a) { color: var(--color-accent); }
+	.id-list :global(a) { color: var(--color-accent-fg); }
 	.id-glance { padding: 1.5rem; border-radius: 1rem; }
 	html[data-theme='dark'] .id-glance, html[data-theme='dark'] .id-rel, html[data-theme='dark'] .id-solutions { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); }
 	html[data-theme='light'] .id-glance, html[data-theme='light'] .id-rel, html[data-theme='light'] .id-solutions { background: #f5f6f8; border: 1px solid rgba(0, 0, 0, 0.06); }
 	.id-glance h2 { font-size: 1.125rem; }
 	.id-glance ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; }
-	.id-link { font-size: 0.875rem; font-weight: 600; color: var(--color-accent); text-decoration: none; overflow-wrap: anywhere; }
+	.id-link { font-size: 0.875rem; font-weight: 600; color: var(--color-accent-fg); text-decoration: none; overflow-wrap: anywhere; }
 	.id-link:hover { text-decoration: underline; }
 	.id-steps { margin: 0; padding-inline-start: 1.4rem; color: var(--color-text-muted); line-height: 1.75; display: grid; gap: 0.6rem; max-width: 52rem; }
 	.id-lead { color: var(--color-text-muted); line-height: 1.65; max-width: 52rem; margin: 0 0 1.5rem; }
@@ -197,7 +197,7 @@ const jsonLd = {
 	.id-code { position: relative; }
 	.id-code pre { overflow-x: auto; max-width: 100%; margin: 0; padding-top: 2.25rem; text-align: left; }
 	.id-copy { position: absolute; top: 0.5rem; inset-inline-end: 0.5rem; font: inherit; font-size: 0.75rem; font-weight: 600; padding: 0.25rem 0.6rem; border-radius: 0.4rem; cursor: pointer; background: rgba(127, 127, 127, 0.2); color: var(--color-text); border: 1px solid rgba(127, 127, 127, 0.3); }
-	.id-copy:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+	.id-copy:focus-visible { outline: 2px solid var(--color-accent-fg); outline-offset: 2px; }
 	.id-cta { display: flex; flex-direction: column; gap: 1.5rem; }
 	.id-solutions { padding: 1.5rem; border-radius: 1rem; max-width: 40rem; display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-start; }
 	.id-solutions h3 { font-size: 1.0625rem; font-weight: 700; color: var(--color-text); margin: 0; }

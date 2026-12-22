@@ -24,7 +24,7 @@ faq:
       Either works and the choice is a single environment variable, so it is not a decision you are locked into. Pick whichever your team already operates. If you have no preference and no existing database expertise on the team, MongoDB is the default the installer uses.
   - question: Can I run this on a server rather than my laptop?
     answer: >-
-      Yes, the process is identical. Two things change for anything reachable beyond localhost, put EDDI behind a reverse proxy with TLS, and enable authentication rather than running the default open configuration. See the Keycloak guide.
+      Yes, the process is identical. Two things change for anything reachable beyond localhost: put EDDI behind a reverse proxy with TLS, and enable authentication rather than running the default open configuration. See the Keycloak guide.
   - question: How do I upgrade later?
     answer: >-
       The installer creates an `eddi` CLI wrapper that pulls the latest image and restarts. Without it, run `docker compose pull` followed by `docker compose up -d` from your install directory.
@@ -42,13 +42,13 @@ Nothing in this guide requires a Java installation. The container brings its own
 
 ## Option A: the install script
 
-The fastest route sets up EDDI and a database together, and walks you through the configuration choices:
+The fastest route sets up EDDI and a database together and generates a vault key. Piped into `bash`, it asks nothing and uses the defaults (MongoDB, no login):
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/labsai/EDDI/main/install.sh | bash
 ```
 
-Piping a script into a shell deserves a moment of thought on a machine you care about. Read it first if that is your policy:
+To read the script first, or to be asked about the database and authentication, download it and run it from a terminal:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/labsai/EDDI/main/install.sh -o install.sh
@@ -63,7 +63,8 @@ The script takes flags for unattended and customized setups:
 | `--defaults` | Accept every default, no prompts |
 | `--db=postgres` | Use PostgreSQL instead of MongoDB |
 | `--with-auth` | Enable Keycloak authentication |
-| `--full` | Database, auth, and monitoring together |
+| `--with-monitoring` | Add Prometheus and Grafana |
+| `--full` | PostgreSQL, Keycloak and monitoring together |
 | `--local` | Build the image from local source, for contributors |
 
 For a first look, `--defaults` is enough. For anything that will outlive the afternoon, `--full` saves you from retrofitting auth and monitoring later, which is the more annoying order to do it in.
@@ -77,16 +78,19 @@ If you want the compose file under your own version control from the start, skip
 ```bash
 git clone https://github.com/labsai/EDDI.git
 cd EDDI
-docker compose up
+echo "EDDI_VAULT_MASTER_KEY=$(openssl rand -base64 24)" > .env
+docker compose up -d
 ```
+
+The third line creates the vault key. Compose does not do that for you: without a key the Secrets Vault is off and audit entries are not signed. Run it once, before the first start, and back the key up. If it is lost, stored secrets cannot be recovered.
 
 This is the path to take when the deployment will be managed by your existing infrastructure tooling, because the compose file is then yours to edit and commit rather than something generated into a home directory.
 
-Either way, EDDI comes up at `http://localhost:7070`.
+Either way, EDDI comes up at `http://localhost:7070`, reachable from this machine only.
 
 ## Verify it is running
 
-Open `http://localhost:7070` and you should get the EDDI Manager UI. If the page loads but looks unpopulated, that is expected: there are no agents yet.
+Open `http://localhost:7070/manage` and you should get the EDDI Manager UI. (`http://localhost:7070` itself shows a page to choose between the Manager and the Workforce view.) If the page loads but looks unpopulated, that is expected: there are no agents yet.
 
 If it does not load, check the containers first:
 
@@ -99,7 +103,7 @@ The most common first-run failure is the database not being ready before EDDI tr
 
 ## Store your API key in the vault
 
-Put the provider key in EDDI's Secrets Vault rather than pasting it into an agent configuration. The vault is AES-256-GCM encrypted, and its master key is generated for you by the installer:
+Put the provider key in EDDI's Secrets Vault rather than pasting it into an agent configuration. The vault is AES-256-GCM encrypted, and its master key comes from the installer, or from the `.env` line in Option B:
 
 ```bash
 curl -X PUT http://localhost:7070/secretstore/secrets/default/my-anthropic-key \
@@ -109,7 +113,7 @@ curl -X PUT http://localhost:7070/secretstore/secrets/default/my-anthropic-key \
 
 You can do the same thing in the Manager UI under **Secrets Vault** if you prefer clicking to curling.
 
-The reason this matters beyond tidiness: configurations get exported, shared between environments, and committed. EDDI scrubs secrets automatically on export, but only for values that are vault references rather than literals. A key pasted directly into an agent is a key that travels with the ZIP.
+The reason this matters beyond tidiness: configurations get exported, shared between environments, and committed. A vault reference carries no secret, so it can travel. On export EDDI also removes plaintext keys it recognizes, but do not rely on that for a key pasted into an agent.
 
 ## Create an agent
 
@@ -131,12 +135,18 @@ The `${vault:my-anthropic-key}` syntax is the reference form described above. Su
 
 ## Talk to it
 
-Take the agent ID from the previous response and start a conversation:
+Take the agent ID from the previous response and start a conversation. The `Location` header of the reply ends with the conversation ID:
 
 ```bash
-curl -X POST http://localhost:7070/agents/<your-agent-id>/start \
-  -H "Content-Type: application/json" \
-  -d '{"input": "Hello! What can you do?"}'
+curl -i -X POST http://localhost:7070/agents/<your-agent-id>/start
+```
+
+Then send a message to that conversation:
+
+```bash
+curl -X POST http://localhost:7070/agents/<conversation-id> \
+  -H "Content-Type: text/plain" \
+  -d 'Hello! What can you do?'
 ```
 
 A coherent reply means the whole chain is working: container, database, vault, provider credentials, and agent configuration. That is the install verified.

@@ -54,6 +54,9 @@ html[data-theme='dark'] {
 
 	--color-accent: #f59e0b;
 	--color-accent-text: var(--color-accent-400);
+	/* Accent as text or focus ring: the plain accent in dark, a readable shade in light. */
+	--color-accent-fg: var(--color-accent);
+	--color-accent-fg-hover: var(--color-accent-300);
 }
 
 /* On narrow screens the announcement banner text wraps,
@@ -76,6 +79,8 @@ html[data-theme='light'] {
 
 	--color-accent: #f59e0b;
 	--color-accent-text: var(--color-accent-700);
+	--color-accent-fg: var(--color-accent-700);
+	--color-accent-fg-hover: var(--color-accent-800);
 }
 
 /* ==========================================================================
@@ -107,15 +112,15 @@ body {
    ========================================================================== */
 
 a:not([class]) {
-	color: var(--color-accent-400);
+	color: var(--color-accent-text);
 	text-decoration: underline;
-	text-decoration-color: color-mix(in srgb, var(--color-accent-400) 40%, transparent);
+	text-decoration-color: color-mix(in srgb, var(--color-accent-text) 40%, transparent);
 	transition: color 0.2s ease, text-decoration-color 0.2s ease;
 }
 
 a:not([class]):hover {
-	color: var(--color-accent-300);
-	text-decoration-color: var(--color-accent-300);
+	color: var(--color-accent-fg-hover);
+	text-decoration-color: var(--color-accent-fg-hover);
 }
 
 /* ==========================================================================
@@ -123,7 +128,7 @@ a:not([class]):hover {
    ========================================================================== */
 
 :is(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
-	outline: 2px solid var(--color-accent);
+	outline: 2px solid var(--color-accent-fg);
 	outline-offset: 2px;
 }
 
@@ -367,6 +372,17 @@ details[open] summary {
 		-webkit-overflow-scrolling: touch;
 		font-size: 0.8125rem;
 	}
+
+	/* Tables in a scrollable region keep readable columns; the region scrolls instead */
+	[role='region'].overflow-x-auto > table {
+		display: table;
+	}
+	[role='region'].overflow-x-auto > table:has(th:nth-child(3)) {
+		min-width: 38rem;
+	}
+	[role='region'].overflow-x-auto > table:has(th:nth-child(5)) {
+		min-width: 52rem;
+	}
 }
 
 /* ==========================================================================
@@ -500,6 +516,10 @@ html[data-theme='light'] {
 
 	& .text-zinc-500 {
 		color: var(--color-text-subtle) !important;
+	}
+
+	& .text-accent-400 {
+		color: var(--color-accent-text) !important;
 	}
 
 	/* Borders */
