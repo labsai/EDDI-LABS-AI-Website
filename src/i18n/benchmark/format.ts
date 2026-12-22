@@ -4,7 +4,7 @@
  * never type a measured figure as plain text where one of these exists.
  */
 import type { Locale } from '..';
-import { RESULT, EDDI_LEVELS, EDDI_CONVERSATIONS_PER_SECOND, TURN_TIMES, TOTAL_TURNS, FIRST_RUN, FIRST_RUN_EDDI_TPS, DEV_BUILD, type SetupId } from '../../data/eddi-benchmark';
+import { RESULT, EDDI_LEVELS, EDDI_CONVERSATIONS_PER_SECOND, TURN_TIMES, TOTAL_TURNS, FIRST_RUN, FIRST_RUN_EDDI_TPS, DEV_BUILD, OPENCLAW_REPO_CPU_MS, type SetupId } from '../../data/eddi-benchmark';
 
 /**
  * Formatting tags. Western digits and the Gregorian calendar everywhere, as on the rest of
@@ -36,12 +36,16 @@ export function figures(locale: Locale) {
 		tps: (id: SetupId) => whole.format(RESULT[id].turnsPerSecond),
 		/** 8.1 */
 		cpuExact: one.format(RESULT.eddi.cpuMs),
-		/** 373 */
-		conversations: whole.format(EDDI_CONVERSATIONS_PER_SECOND),
+		/** 372.5, as in the benchmark repository */
+		conversations: one.format(EDDI_CONVERSATIONS_PER_SECOND),
 		/** 755,315 */
 		eddiTurns: whole.format(RESULT.eddi.turns),
 		/** 1,007,610 */
 		totalTurns: whole.format(TOTAL_TURNS),
+		/** 2,307,490, with the two runs of the development build */
+		allTurns: whole.format(TOTAL_TURNS + DEV_BUILD.turns),
+		/** 345.7, OpenClaw in RESULTS.md, at its 64-user level */
+		openclawRepo: one.format(OPENCLAW_REPO_CPU_MS),
 		/** 800 */
 		lastUsers: whole.format(last.users),
 		/** 1,790 */

@@ -25,8 +25,10 @@ All notable changes to the EDDI website will be documented in this file.
 - The page shows the first run next to the new one, and says that a development build with EDDI #1478 answered 11 to 13% fewer turns per second than 6.7.1.
 - Statements that no longer hold were replaced: processor, memory and load generator not recorded, Dify plugin version not pinned, overlap between Dify and n8n. New known gap: the test scripts had uncommitted changes when the tests ran.
 - Two independent reviews (raw data, translations). Corrected: the gap between the two runs is no longer blamed on the processor alone, "Read this first" says that 6.7.1 replies before it saves the turn, memory use was still growing at the end of the run, how idle n8n was, and what the Dify, n8n and OpenClaw runs need beyond the README.
+- Compared with the published article on Medium (22 December). Aligned: 372.5 conversations per second, the load generator peak during the measurement (17%; the 23% was one second before it), the total with the development build (2,307,490), and why the benchmark repository shows 345.7 ms for OpenClaw. Published date set to 22 December.
+- n8n licence read: the free version has no benchmark clause; the paid contracts do, and we have none.
 
-**Next steps:** check competitor licences and comparative-advertising rules; set `PUBLISHED_ON` and the change log date to the day of the merge. Seen on the way and not changed: "true OS-level parallelism" in two comparison tables (all locales), and comparison tables that are still English in zh, hi and th.
+**Next steps:** have the comparative-advertising rules checked if in doubt; set `PUBLISHED_ON` and the change log date to the day of the merge. Seen on the way and not changed: "true OS-level parallelism" in two comparison tables (all locales), and comparison tables that are still English in zh, hi and th.
 
 ### 🩹 EDDI 6.7.1 (11 locales), Model Catalog Refresh, Astro 7.4.13
 

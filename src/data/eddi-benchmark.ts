@@ -15,8 +15,8 @@
 export const REPO = 'https://github.com/labsai/eddi-benchmarks';
 export const COMMIT = '970cb34e5e2ac9f94e3506acdd5abc5a9d69af8c';
 export const MEASURED_ON = '2026-12-17';
-export const PUBLISHED_ON = new Date('2026-12-21');
-export const UPDATED_ON = new Date('2026-12-21');
+export const PUBLISHED_ON = new Date('2026-12-22');
+export const UPDATED_ON = new Date('2026-12-22');
 export const EDDI_TESTED = '6.7.1';
 /** EDDI answers only after the turn is stored: merged 2026-12-05, not in 6.7.1. */
 export const STORE_FIX_PR = 'https://github.com/labsai/EDDI/pull/1478';
@@ -108,7 +108,9 @@ export const FIRST_RUN_EDDI_TPS = 1474.7;
  * EDDI 6.7.0-b6475, built from main on 2026-12-16 (commit 6144986c, STORE_FIX_PR included).
  * Two runs, on the same machine before and after 6.7.1. Peak values, in run order.
  */
-export const DEV_BUILD = { turnsPerSecond: [1648.3, 1619.4], cpuMs: [9.1, 9.5] };
+export const DEV_BUILD = { turnsPerSecond: [1648.3, 1619.4], cpuMs: [9.1, 9.5], turns: 1_299_880 };
+/** OpenClaw in RESULTS.md: its 64-user level, chosen by finished conversations. Ours is the 128-user level, with the most turns. */
+export const OPENCLAW_REPO_CPU_MS = 345.7;
 export const DEV_RUN = `${repoFile('RESULTS.md')}#eddi-671-and-the-development-build-670-b6475`;
 
 export const RESULT = Object.fromEntries(RESULTS.map((r) => [r.id, r])) as Record<SetupId, PlatformResult>;
