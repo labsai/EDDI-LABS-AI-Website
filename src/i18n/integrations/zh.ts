@@ -7,7 +7,7 @@ import type { IntegrationsCopy } from './en';
 const copy: IntegrationsCopy = {
 	ui: {
 		title: '集成',
-		metaTitle: 'EDDI 集成：Slack、电子邮件、MCP、OpenAPI、SAP、向量库与 Kubernetes',
+		metaTitle: 'EDDI 集成：Slack、MCP、OpenAPI、SAP、RAG',
 		description:
 			'了解 EDDI 如何连接 Slack、电子邮件、Open WebUI、Keycloak、MCP 与 A2A，通过 OpenAPI 接入任意 REST API，通过 API 接入 SAP，并支持六种向量库、Kubernetes、OpenShift 和 Ollama。每个页面都附有真实配置。',
 		heroTitle: 'EDDI',
@@ -185,9 +185,9 @@ const copy: IntegrationsCopy = {
 			],
 			steps: [
 				'使用 <code>--with-auth</code> 运行安装程序。它会启动 Keycloak，并在首次启动时导入 <code>eddi</code> realm。',
-				'在 Keycloak 管理控制台中为 <code>eddi</code> 用户设置密码。随附的 realm 没有预设密码。',
-				'登录 Manager。为人员分配所需角色，并把审批人加入 <code>eddi-approver</code>。',
-				'对于已有的身份提供方，设置 <code>QUARKUS_OIDC_*</code> 变量（启用租户、授权服务器 URL、客户端 ID、客户端密钥）。',
+				'使用安装程序打印的一次性密码以 <code>eddi</code> 身份登录，并在首次登录时设置自己的密码。其他账户随附时没有密码。',
+				'在 Keycloak 管理控制台中为人员分配所需角色，并把审批人加入 <code>eddi-approver</code>。',
+				'对于已有的身份提供方，设置 <code>QUARKUS_OIDC_*</code> 变量（启用租户、授权服务器 URL、客户端 ID）。EDDI 只校验令牌，因此不需要客户端密钥。令牌必须带有受众 <code>eddi-backend</code>，角色从 <code>realm_access/roles</code> 读取，除非你设置了其他路径。Manager 通过 ID 为 <code>eddi-frontend</code> 的公共客户端登录，并需要 <code>EDDI_KEYCLOAK_PUBLIC_URL</code>，即浏览器使用的 Keycloak 地址。',
 				'在 HTTP 调用中，使用 <code>${caller:token}</code>，以已登录用户自己的令牌调用 API，而不是共用一个凭据。',
 			],
 			captions: [
@@ -200,7 +200,7 @@ const copy: IntegrationsCopy = {
 				'使用 <code>${caller:token}</code> 时，审计记录里是真实的用户。共用的静态凭据会让所有操作都归并到同一个主体。',
 			],
 			goodToKnow: [
-				'认证是可选的，默认关闭。安装程序配置的是 Keycloak。其他 OIDC 提供方使用相同的设置，但某些细节（例如为 A2A 公布的令牌端点）在你未设置时会假定 Keycloak 的路径。',
+				'认证是可选的，默认关闭。安装程序配置的是 Keycloak，Manager 的登录需要它。其他 OIDC 提供方可以签发 API 令牌，或作为身份提供方接在 Keycloak 之后，某些细节（例如为 A2A 公布的令牌端点）在你未设置时会假定 Keycloak 的路径。',
 				'随附的 realm 导入只执行一次。之后对 JSON 的修改不会同步到正在运行的 Keycloak。',
 			],
 		},
@@ -341,7 +341,7 @@ const copy: IntegrationsCopy = {
 			],
 			governance: [
 				'审批模式可以针对工具所调用的对象（<code>http.post:*</code>），因此在 operationId 变化后仍然有效。',
-				'平台会保护出站调用，防范 SSRF 和路径遍历。',
+				'对云元数据地址的调用一律被阻止。如需同时阻止私有地址，请设置 <code>eddi.security.ssrf-protection.enabled=true</code>。',
 				'通过 REST，<code>setup-api</code> 接受 <code>hitlConfig</code>，因此可以在配置代理时，从第一个版本起就为其写入工具设置审批。MCP 工具无法设置它。',
 				'决定会记录到审计账本中。',
 			],
@@ -368,7 +368,7 @@ const copy: IntegrationsCopy = {
 				'写操作等待人工审批，读操作直接通过。',
 			],
 			governance: [
-				'写操作会被拦下等待审批，决定记录在带 HMAC 签名、仅可追加的审计账本中。',
+				'写操作会被拦下等待审批，决定记录在仅追加的审计账本中。设置签名密钥后，条目以 HMAC 签名。',
 				'凭据始终保存在保管库中，绝不会出现在代理配置或导出文件里。',
 				'端点允许列表意味着，无论用户输入什么，未声明的 SAP 操作都无法被调用。',
 			],
@@ -524,8 +524,8 @@ const copy: IntegrationsCopy = {
 			],
 			captions: [
 				'一条命令部署 EDDI 和 MongoDB。Pod 会一直等到 eddi-secrets Secret 存在。',
-				'使用生成的保管库主密钥执行 Helm 安装。',
-				'把数据存储切换为 PostgreSQL 的 Helm values。',
+				'从 EDDI 仓库的克隆执行 Helm 安装，使用生成的保管库主密钥和 MongoDB 密码。两个 allow 设置会关闭登录要求，因此只能通过端口转发使用。对于他人能够访问的任何环境，请改为启用 OIDC。',
+				'把数据存储切换为 PostgreSQL 的 Helm values。该 chart 还要求设置 <code>postgres.password</code>。',
 			],
 			governance: [
 				'没有任何清单会写入主密钥 Secret，因此重新应用不会替换正在使用的密钥，也就不会导致现有密钥无法解密。',
@@ -538,29 +538,26 @@ const copy: IntegrationsCopy = {
 			],
 		},
 		openshift: {
-			summary: 'EDDI 提供基于 UBI 10 构建、通过 Red Hat 认证的容器镜像，可在 OpenShift 4.12 或更高版本上以非 root 身份运行，并提供面向 OperatorHub 的 Operator。',
+			summary: 'EDDI 提供基于 UBI 10 构建、通过 Red Hat 认证的容器镜像，可在 OpenShift 4.12 或更高版本上以非 root 身份运行。使用 Helm chart 安装。',
 			gets: [
 				'通过 Red Hat 认证的镜像',
 				'以 UID 185 非 root 运行，基于 UBI 10 和 OpenJDK 25',
-				'一个 Operator，可根据自定义资源创建 EDDI 实例和路由',
+				'与任何 Kubernetes 集群上相同的 Helm chart，可搭配 MongoDB 或 PostgreSQL',
 				'在 CI 中使用 Red Hat preflight 检查认证',
 			],
 			steps: [
-				'在 OpenShift 4.12 或更高版本上，打开 OperatorHub 并安装 EDDI Operator。',
-				'在已安装的 Operator 中创建一个 <code>Eddi</code> 实例，并设置 MongoDB 的规模和存储。',
-				'Operator 会自动创建路由。',
+				'在 OpenShift 4.12 或更高版本上，从 EDDI 仓库安装 Helm chart。',
+				'在 Helm values 中选择 MongoDB 或 PostgreSQL。',
+				'开启认证后，为 <code>eddi</code> 服务创建路由。',
 				'像在任何集群上一样添加认证和密钥。',
 			],
-			captions: ['文档中的 Eddi 自定义资源示例。'],
+			captions: ['使用生成的密码、不带登录的 Helm 安装，仅可通过端口转发使用。对于他人能够访问的任何环境，请改为启用 OIDC。'],
 			governance: [
 				'容器以非 root 用户运行，镜像附带第三方许可证文件。',
 				'每个版本都会在 CI 中对照 Red Hat 认证要求进行检查。',
 				'除非你明确选择退出，生产环境启动仍然要求 OIDC。',
 			],
-			goodToKnow: [
-				'Operator 正在针对 EDDI 6 更新，以同时支持 MongoDB 和 PostgreSQL。通用的 Kubernetes 途径适用于任何符合标准的集群。',
-				'UBI 10 镜像不支持 RHEL 8 主机，需要 RHEL 9 或更高版本。',
-			],
+			goodToKnow: ['OperatorHub 中有一个 EDDI Operator，但它只支持 MongoDB，且未针对 EDDI 6 验证。EDDI 6 请使用 Helm chart。', '该 chart 让 pod 以固定的用户 ID 运行，OpenShift 的默认安全策略会拒绝这一点。请为服务账户放行，例如使用 <code>nonroot-v2</code> 安全上下文约束。', 'UBI 10 镜像不支持 RHEL 8 主机，支持 RHEL 9 或更高版本。'],
 		},
 		ollama: {
 			summary: '使用 Ollama 在本地运行模型，让提示词和文档保留在你自己的硬件上，适用于本地部署和气隙环境。',

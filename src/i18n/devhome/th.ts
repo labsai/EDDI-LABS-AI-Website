@@ -22,7 +22,7 @@ const copy: DevHomeCopy = {
 		shotLabel: 'ภาพหน้าจอ Manager',
 		shotAlts: {
 			rule: 'EDDI Manager: หน้ารายละเอียดของเอเจนต์ พร้อมสภาพแวดล้อมและ workflow',
-			llm: 'EDDI Manager: ตัวแก้ไข LLM task พร้อมผู้ให้บริการ แอ็กชันทริกเกอร์ และ system prompt',
+			llm: 'EDDI Manager: ตัวแก้ไข LLM task พร้อมผู้ให้บริการ คำอธิบาย และแอ็กชันทริกเกอร์',
 		},
 		example: 'ตัวอย่างเพื่อประกอบคำอธิบาย',
 		card: {

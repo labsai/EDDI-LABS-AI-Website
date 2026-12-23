@@ -355,6 +355,7 @@ http://localhost:7070/chat/demo/showcase`,
   -e QUARKUS_OIDC_TENANT_ENABLED=true \\
   -e QUARKUS_OIDC_AUTH_SERVER_URL='https://keycloak.example.com/realms/eddi' \\
   -e QUARKUS_OIDC_CLIENT_ID=eddi-backend \\
+  -e EDDI_KEYCLOAK_PUBLIC_URL='https://keycloak.example.com' \\
   labsai/eddi:6.7.1`,
 			},
 		],

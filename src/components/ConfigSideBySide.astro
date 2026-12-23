@@ -2,9 +2,8 @@
 /**
  * "Config and UI, side by side": three tabs (Behavior rule, LLM task, Human
  * approval). Each shows a real EDDI JSON document on the start side and the
- * matching Manager screenshot on the other. EDDI has no screenshot of the
- * approvals page in src/assets/screenshots, so the third tab shows a stylised,
- * labelled approval card instead of a wrong screenshot.
+ * matching Manager screenshot on the other. The third tab shows a stylised,
+ * labelled approval card.
  * All panels are in the DOM; the first is visible without JS.
  */
 import { Image } from 'astro:assets';
@@ -13,7 +12,7 @@ import { toJson } from '../data/highlight';
 import { getDevHomeCopy } from '../i18n/devhome';
 import type { Locale } from '../i18n';
 import agentDetail from '../assets/screenshots/manager-67-agent.png';
-import llmConfig from '../assets/screenshots/eddi-v6-screenshot-agents-llm-config-1.png';
+import llmConfig from '../assets/screenshots/manager-67-llm.png';
 
 interface Props {
 	lang: Locale;

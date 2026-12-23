@@ -253,7 +253,7 @@ const copy: IntegrationsCopy = {
 				'Run the installer with <code>--with-auth</code>. It starts Keycloak and imports the <code>eddi</code> realm on first boot.',
 				'Sign in as <code>eddi</code> with the one-time password the installer prints, and set your own at the first login. The other accounts ship without a password.',
 				'In the Keycloak admin console, give people the roles they need and add approvers to <code>eddi-approver</code>.',
-				'For an existing identity provider, set the <code>QUARKUS_OIDC_*</code> variables (tenant enabled, auth server URL, client id). EDDI only checks tokens, so it needs no client secret. Tokens must carry the audience <code>eddi-backend</code>, and roles are read from <code>realm_access/roles</code> unless you set another path. The Manager signs in through a public client with the id <code>eddi-frontend</code>.',
+				'For an existing identity provider, set the <code>QUARKUS_OIDC_*</code> variables (tenant enabled, auth server URL, client id). EDDI only checks tokens, so it needs no client secret. Tokens must carry the audience <code>eddi-backend</code>, and roles are read from <code>realm_access/roles</code> unless you set another path. The Manager signs in through a public client with the id <code>eddi-frontend</code> and needs <code>EDDI_KEYCLOAK_PUBLIC_URL</code>, the Keycloak address the browser uses.',
 				'In an HTTP call, use <code>${caller:token}</code> to call an API with the signed-in user\'s own token instead of one shared credential.',
 			],
 			captions: [
@@ -625,6 +625,7 @@ const copy: IntegrationsCopy = {
 			],
 			goodToKnow: [
 				'An EDDI Operator exists in OperatorHub, but it only covers MongoDB and is not verified against EDDI 6. Use the Helm chart for EDDI 6.',
+				'The chart runs its pods under fixed user IDs, which the default OpenShift security policy refuses. Allow them for the service account, for example with the <code>nonroot-v2</code> security context constraint.',
 				'A RHEL 8 host is not supported for the UBI 10 image. RHEL 9 or newer is.',
 			],
 		},

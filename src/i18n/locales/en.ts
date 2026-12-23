@@ -170,152 +170,14 @@ const en = {
 		title: 'The Open-Source AI Agent Management System',
 		/** Full <title> for the homepage, used without the " | EDDI" suffix. */
 		metaTitle: 'EDDI: Open-Source AI Agent Management System',
-		heroTitle: 'The AI Agent',
-		heroHighlight: 'Management System',
-		heroTagline:
-			`Run teams of AI agents on your own infrastructure, limit what they may do, put a person in front of the decisions that matter, and keep a record of every step. Open source and self-hosted. Now in <strong>${EDDI_VERSION}</strong>.`,
-		// Four things before an agent acts (Run, Limit, Approve, Record)
-		pillarsTitle: 'Four Things Before an Agent Is Allowed to Act',
-		pillarsSubtitle: 'EDDI is built around what has to be in place before an AI agent touches real systems.',
-		pillarRunTitle: 'Run',
-		pillarRunDesc: `Agents work alone or as a team, with any of ${LLM_PROVIDERS} model providers, local models included, on your own servers. Install with one Docker command, or on Kubernetes and OpenShift, on MongoDB or PostgreSQL.`,
-		pillarLimitTitle: 'Limit',
-		pillarLimitDesc: 'An agent holds only the tools its configuration grants, within rate limits and cost budgets. Agents cannot run arbitrary code: there is no eval and no script engine. Secrets sit in an envelope-encrypted vault.',
-		pillarApproveTitle: 'Approve',
-		pillarApproveDesc: 'Whole turns, single tool calls or phases of a group discussion can wait for a person, in the Manager, in Slack or over MCP.',
-		pillarRecordTitle: 'Record',
-		pillarRecordDesc: 'Every step lands in an append-only audit ledger, HMAC-signed once a signing key is configured. GDPR/CCPA erasure and export are built in.',
-		// Works with the AI you already use
-		worksWithTitle: 'Works With the AI You Already Use',
-		worksWithIntro: 'EDDI does not replace ChatGPT, Claude or the assistant in your IDE. It gives them somewhere governed to work.',
-		worksWith1Title: 'It builds and runs agents for you',
-		worksWith1Desc: 'Ask Claude, Cursor or any other MCP-capable assistant, including one running locally, to create an agent, test it, read its logs or change its prompt. Every change is a new version in EDDI, and the ones you gate wait for your approval.',
-		worksWith2Title: 'It consults agents that reach what it cannot',
-		worksWith2Desc: 'An EDDI agent can hold a connection to a database, an internal API or a knowledge base that your personal assistant has no access to. Your assistant asks the agent, or a whole group of agents, and works with the answer. The credentials stay in the vault and the exchange lands in the audit ledger.',
-		worksWith3Title: 'It collaborates across systems',
-		worksWith3Desc: 'Other agent platforms reach EDDI agents the same way, over A2A or the OpenAI-compatible API.',
-		worksWithClosing: 'EDDI also stands on its own: end users talk to agents and teams of agents in Workforce, in the embeddable chat UI, or in Slack.',
-		worksWithLink: 'How the MCP server works →',
-		// What it looks like (Manager screenshots)
-		shotsTitle: 'What It Looks Like',
-		shotGroupCaption: 'Run: a team of agents working a question through, with shared artifacts',
-		shotGroupAlt: 'EDDI Manager showing a peer-review group discussion with its phases, two shared artifacts and a negotiation table of proposals',
-		shotApprovalsCaption: 'Approve: actions that wait for a person, in one list',
-		shotApprovalsAlt: 'EDDI Manager Pending Approvals page listing two paused conversations and one group discussion, each with Approve, Reject and Cancel buttons',
-		shotAuditCaption: 'Record: every step of a turn, signed, with its duration and cost',
-		shotAuditAlt: 'EDDI Manager Audit Trail page for one agent, with verified signatures, total duration and cost, and each pipeline step marked as signed',
-		// The Problem
-		problemTitle: 'The Problem',
-		problemDesc:
-			'Enterprise AI orchestration is <strong>fragmented and painful</strong>. Teams are stuck in a broken lifecycle:',
-		problemCard1Title: 'The Prototype Trap',
-		problemCard1Desc:
-			'Teams prototype with Flowise, n8n, or scripts, then <strong>rewrite everything from scratch</strong> for production. Visual prototypes are discarded entirely.',
-		problemCard2Title: 'Boilerplate Fatigue',
-		problemCard2Desc:
-			'Using AI libraries means building REST controllers, auth layers, and state management <strong>from scratch</strong>. Every prompt tweak requires redeployment.',
-		problemCard3Title: 'BPMN Friction',
-		problemCard3Desc:
-			'Forcing non-deterministic AI agents into deterministic Camunda/Temporal workflows creates <strong>severe impedance mismatches</strong> and brittle architectures.',
-		// The Solution
-		solutionTitle: 'The Solution',
-		solutionDesc:
-			'EDDI is a <strong>service you deploy, not a library you import</strong>. Visual management, config-as-code, and enterprise security, out of the box:',
-		sol1Title: 'Configuration-as-Code',
-		sol1Desc:
-			'Agent logic, pipelines, and tool definitions are <strong>JSON configurations</strong>, not compiled code. Prompt engineers iterate instantly via the React UI or REST API, without redeployment.',
-		sol2Title: `${MCP_TOOLS} MCP Tools`,
-		sol2Desc:
-			'EDDI exposes its capabilities via the <strong>Model Context Protocol</strong>, so Claude, Cursor or any MCP client can build, test and operate agents. Agents can also <strong>consume external MCP tools</strong>.',
-		sol3Title: 'Security-First',
-		sol3Desc:
-			'No <code>eval()</code>, no escapes. Vault integration, URL validation, and cryptographic audit trails are <strong>architectural foundations</strong>.',
-		sol4Title: 'Observability',
-		sol4Desc:
-			'Every pipeline step is logged with an <strong>immutable audit trail</strong>: tokens, cost, timing, tool calls. Full CQRS telemetry ledger.',
-		sol5Title: 'Enterprise Concurrency',
-		sol5Desc:
-			'Built on an enterprise-grade runtime with <strong>lightweight virtual threads</strong> for I/O-bound LLM workloads. No event loop blocking, no single-threaded bottlenecks.',
-		sol6Title: 'Multi-Agent Orchestration',
-		sol6Desc:
-			'Intent-based agent discovery, managed conversations, and <strong>group collaboration</strong>: agents deliberate in seven styles, vote, co-edit shared work products, and give humans a seat at the table.',
-		// Trusted & Certified
-		trustedTitle: 'Trusted & Certified',
 		trustRedHat: 'Red Hat Certified Container',
-		trustRedHatDesc: 'Certified image, checked with Red Hat preflight in CI',
-		trustApache: 'Apache 2.0 Licensed',
-		trustApacheDesc: '100% open-source & enterprise-ready',
-		trustTests: `${TESTS} Tests · Green in CI`,
-		trustTestsDesc: 'Every merge passes the full suite, with >90% instruction coverage enforced',
 		trustOpenSSF: 'OpenSSF Best Practices: Gold',
-		trustOpenSSFDesc: 'Gold badge, the top level of the OpenSSF Best Practices program',
-		trustDocker: 'Docker Hub',
-		trustDockerDesc: `${DOCKER_PULLS} pulls on Docker Hub`,
-		trustCI: 'CI Passing · CodeQL Clean',
-		trustCIDesc: 'Automated builds, security scanning & code analysis',
 		// UNIDO Recognition Callout
 		heroTrustLabel: 'Trust and recognition',
 		heroTrustUnido: 'UNIDO-recognized solution',
-		unidoSolution: 'The selected solution: "Enterprise AI Agent Orchestration for Industrial Digitalization using EDDI".',
-		unidoBadge: 'UNIDO Recognition',
-		unidoCalloutTitle: 'UNIDO Trusted Partner for Industrial AI',
-		unidoCalloutDesc: 'LABS.AI has been selected by the United Nations Industrial Development Organization (UNIDO) as a Trusted Partner for Industrial AI for the Global South.',
-		unidoCalloutLink: 'Learn more about the partnership →',
 		// Architecture diagram
 		archTitle: 'How a Conversation Turn Flows',
 		archCaption: 'Every turn runs the same pipeline. Behavior rules decide what happens by emitting actions, and tasks listen for them: an LLM call, an HTTP call, an MCP tool, a knowledge-base lookup. Each tool call crosses the same governed boundary, and memory carries what matters from one turn, and one conversation, to the next.',
-		// Philosophy
-		philosophyQuote: 'The engine is strict so the AI can be creative.',
-		// Built on Proven Technology
-		techTitle: 'Built on Proven Technology',
-		techJava: 'Java 25',
-		techJavaDesc: 'Enterprise runtime',
-		techQuarkus: 'Quarkus',
-		techQuarkusDesc: 'Cloud-native, fast',
-		techLangchain: 'LangChain4j',
-		techLangchainDesc: 'Multi-provider LLM support',
-		techMongo: 'MongoDB',
-		techMongoDesc: 'Document store',
-		techPostgres: 'PostgreSQL',
-		techPostgresDesc: 'Relational store',
-		techDocker: 'Docker',
-		techDockerDesc: 'Container-ready',
-		techK8s: 'Kubernetes',
-		techK8sDesc: 'Orchestration',
-		techOpenshift: 'OpenShift',
-		techOpenshiftDesc: 'Red Hat certified',
-		// Next Steps
-		nextStepsTitle: 'Next Steps',
-		nextGetStartedTitle: 'Get Started in 5 Minutes',
-		nextGetStartedDesc: 'Install EDDI, create your first agent, and start a conversation.',
-		nextFeaturesTitle: 'Explore All Features',
-		nextFeaturesDesc: 'Config-as-Code, MCP tools, security, observability, and more.',
-		nextWhyTitle: 'Why EDDI?',
-		nextWhyDesc: 'Learn why configuration-driven AI orchestration beats code-first approaches.',
-		nextDocsTitle: 'Browse Documentation ↗',
-		nextDocsDesc: 'Architecture, MCP tools, REST API, deployment guides, and more.',
-		// FAQ
-		faqTitle: 'Frequently Asked Questions',
-		faq1Q: 'What is EDDI?',
-		faq1A: `EDDI is an open-source AI agent management system. It enables teams to build, configure, and deploy AI-powered agents using JSON configuration rather than compiled code. EDDI provides a complete platform with a <strong>production-ready React management UI</strong> (the EDDI Manager), built-in REST APIs, conversation state management, security (OIDC/Keycloak), immutable audit trails, and ${MCP_TOOLS} MCP tools, all deployable via Docker or Kubernetes.`,
-		faq2Q: 'How is EDDI different from AI libraries and frameworks?',
-		faq2A: 'AI libraries like LangChain, Spring AI, and LangChain4j give you building blocks, but you still need to build REST controllers, authentication, conversation state management, audit logging, and management UIs yourself. EDDI is <strong>a service you deploy, not a library you import</strong>. It provides all of this out of the box, ready to deploy via Docker.',
-		faq3Q: 'Is EDDI production-ready for enterprise use?',
-		faq3A: 'Yes. EDDI is built on an enterprise-grade runtime with lightweight virtual threads for massive I/O-bound concurrency. It supports MongoDB and PostgreSQL, includes built-in OIDC/Keycloak authentication and per-user workspaces with resource sharing, provides immutable cryptographic audit trails for compliance (including EU AI Act), and scales horizontally via NATS JetStream.',
-		faq4Q: 'What is the Model Context Protocol (MCP)?',
-		faq4A: `The Model Context Protocol (MCP) is an open standard that allows AI assistants like Claude Desktop, IDE plugins, and custom clients to interact with external tools programmatically. EDDI exposes ${MCP_TOOLS} MCP tools spanning conversation management, agent administration, group discussions, human approvals, setup automation, schedule management, and diagnostics.`,
-		faq5Q: 'Can EDDI replace Flowise or n8n for production workloads?',
-		faq5A: 'EDDI serves a similar visual-building purpose but with enterprise-grade architecture. Unlike Flowise and n8n, EDDI uses no <code>eval()</code> or code blocks, uses lightweight virtual threads for concurrency, supports OIDC/Keycloak authentication, and stores data in MongoDB or PostgreSQL. It is designed for regulated industries.',
-		faq6Q: 'Is EDDI related to "Eddie AI" or other products named "Eddy"?',
-		faq6A: 'No. EDDI (by <a href="https://eddi.technology" target="_blank" rel="noopener">LABS.AI</a>) is a self-hosted <strong>AI agent management system</strong> built on Java/Quarkus. It is not related to consumer video editing tools, HR software, chatbot builders, or other products that share similar names. EDDI is designed for enterprise teams deploying governed, multi-agent AI systems in production.',
-		faq7Q: 'How does EDDI compare to cloud AI platforms like AWS Bedrock or Azure AI Studio?',
-		faq7A: `Cloud AI platforms offer managed infrastructure but create <strong>vendor lock-in</strong>. EDDI runs anywhere Docker runs, on-premises, any cloud, or in air-gapped environments. It supports ${LLM_PROVIDERS} LLM providers and any OpenAI-compatible endpoint, providing full model portability and data sovereignty. See our <a href="/enterprise/vs-alternatives/">detailed comparison</a>.`,
-		faq8Q: 'Does EDDI work with Open WebUI and other OpenAI-compatible clients?',
-		faq8A: 'Yes. EDDI includes an OpenAI-compatible <code>/v1</code> API that presents deployed agents as models, so Open WebUI, the <code>openai</code> SDK, LangChain, and LiteLLM can talk to them directly. It supports streaming and token usage reporting, keeps each chat in its own conversation, and the agent\'s approval gates still apply. The API is disabled by default and has its own API-key authentication.',
-		faq9Q: 'Can multiple users and teams share one EDDI deployment?',
-		faq9A: 'Yes. Per-user workspaces give every agent and configuration an owner, a personal or team space mapped to Keycloak groups, and explicit sharing at use, view, edit, or own level. You share with people by name from a directory of signed-in users, they are notified, and anyone who follows a link to something they cannot open can ask the owner for access. Connections let agents call external systems with an organization-wide key, a service account, or each user\'s own OAuth account, so an agent can be held to what the person using it may do. Workspaces are opt-in, and existing resources are backfilled so nothing disappears when you turn them on.',
-		faq10Q: 'Which LLMs can I use with EDDI?',
-		faq10A: `EDDI connects to ${LLM_PROVIDERS} LLM providers: OpenAI, Anthropic, Google Gemini, Mistral, Azure OpenAI, Amazon Bedrock, Oracle GenAI, Google Vertex AI, Ollama, Hugging Face and Jlama, plus first-class support for xAI Grok, DeepSeek, Moonshot Kimi, Alibaba Qwen, Z.ai GLM, MiniMax, OpenRouter and Groq. Any other OpenAI-compatible endpoint works through a base URL. The <a href="/models/">model catalog</a> explains what each model is good at and shows the exact configuration to run it in EDDI.`,
 		// Demo System
 		demoBtn: 'Demo System',
 		demoModalTitle: 'Demo System',
@@ -413,7 +275,7 @@ const en = {
 		heroSubtitle: 'Deployment patterns for regulated industries and enterprise teams.',
 		healthcare: 'Healthcare',
 		healthcareDesc:
-			'Patient intake, medical FAQ, and appointment scheduling agents defined as config-as-code, so clinical teams adjust prompts and rules without a redeployment cycle. Every conversation turn is recorded in the append-only audit ledger, and one API handles erasure and export requests. Data is stored on your infrastructure. Prompts go to the model provider you choose, so use a local model if PHI must not leave your network.',
+			'Patient intake, medical FAQ, and appointment scheduling agents defined as config-as-code, so clinical teams adjust prompts and rules without rebuilding the service. Every conversation turn is recorded in the append-only audit ledger, and one API handles erasure and export requests. Data is stored on your infrastructure. Prompts go to the model provider you choose, so use a local model if PHI must not leave your network.',
 		finance: 'Financial Services',
 		financeDesc:
 			'Customer support agents, fraud-triage assistants, and internal knowledge-base chatbots that combine RAG over your own documents with an append-only audit ledger. Model cascading routes routine queries to cheaper models and escalates only on low confidence, keeping per-conversation cost under control. OIDC/Keycloak login and the Secrets Vault cover access control and credentials.',
@@ -454,7 +316,7 @@ const en = {
 			'A <strong>production-ready React UI</strong> for building, deploying, and monitoring agents visually, with 11-locale i18n, live chat debugging, and audit dashboards.',
 		configCardTitle: '⚙️ Config-as-Code',
 		configCardDesc:
-			'Agent logic is JSON configuration, not compiled code. Prompt engineers iterate instantly, <strong>no redeployment needed</strong>.',
+			'Agent logic is JSON configuration, not compiled code. Prompt engineers change it and deploy the new version <strong>without a rebuild or restart</strong>.',
 		mcpCardTitle: `🔌 MCP Server (${MCP_TOOLS} Tools)`,
 		mcpCardDesc:
 			'Full AI-native control via the <strong>Model Context Protocol</strong>. Claude Desktop, Cursor, VS Code, Windsurf, Antigravity, and custom clients manage agents programmatically.',
@@ -463,7 +325,7 @@ const en = {
 			'No <code>eval()</code>, vault integration, path traversal protection, OIDC/Keycloak, optional per-user workspaces, <strong>audit ledger</strong>.',
 		perfCardTitle: '🚀 Performance',
 		perfCardDesc:
-			'Enterprise-grade runtime with <strong>lightweight virtual threads</strong> for I/O-bound LLM workloads.',
+			'Java 25 with <strong>lightweight virtual threads</strong>: many conversations can wait for a model at the same time.',
 		multiCardTitle: '🤖 Multi-Agent',
 		multiCardDesc:
 			'Intent-based discovery, managed conversations, and <strong>group collaboration</strong> with voting, shared artifacts, and humans as members.',
@@ -736,18 +598,18 @@ const en = {
 
 			// Architectural defense
 			defenseTitle: 'EDDI\'s Architectural Defense',
-			defensePara: 'EDDI runs <strong>no code supplied by a user or a model</strong>. That removes one common route to remote code execution. It does not remove every risk: the hardening log below lists the injection, SSRF and authorization problems we found and fixed. Anything that needs real logic sits behind a tool you declare and can put behind an approval.',
+			defensePara: 'EDDI runs <strong>no code supplied by a user or a model</strong>. That removes one common route to remote code execution. It does not remove every risk: the hardening log below lists the injection, SSRF and authorization problems we found and fixed. Two things run outside EDDI and are your choice: Gemini\'s own code execution, which is off unless you switch it on, and whatever an MCP server you connect does. Anything that needs real logic sits behind a tool you declare and can put behind an approval.',
 
 			heading2: 'Security Capabilities',
 			items: [
 				'<strong>Zero eval()</strong>: No user-supplied code and no script engine. Agent logic is declarative JSON',
-				'<strong>OIDC/Keycloak</strong>: Login and role-based access with five roles (admin, editor, user, viewer, approver). Off in the default install, switched on with <code>--with-auth</code> or your own identity provider',
+				'<strong>OIDC/Keycloak</strong>: Login and role-based access with five roles (admin, editor, user, viewer, approver). Off in the default install, switched on with <code>--with-auth</code> or by connecting your own Keycloak. The API also accepts tokens from other OpenID Connect providers',
 				'<strong>Per-User Workspaces</strong>: Switched on with <code>eddi.workspaces.enabled</code>, every configuration resource has an owner, a personal or team space, and explicit sharing at use, view, edit, or own level',
 				'<strong>Connections</strong>: One credential model for outbound calls, from organization-wide keys and OAuth2 service accounts to each user\'s own OAuth account or a credential the calling system supplies per request. Secrets are always vault references',
 				'<strong>Tool-Result Guardrails</strong>: Every tool result carries its provenance, and directive-shaped text inside it is marked, redacted, warned on, or blocked before the model acts on it',
 				'<strong>Tool-Call Guardrails</strong>: The arguments of a tool call are screened before the approval gate, and approved or edited calls are screened again before they run. An agent cannot write its own tool-call guardrails',
 				'<strong>Secrets Vault</strong>: AES-256-GCM envelope encryption for API keys with automatic secret scrubbing on export',
-				'<strong>Path Traversal Protection</strong>: Input validation at every boundary prevents directory escape attacks',
+				'<strong>Path Traversal Protection</strong>: Paths are normalized and checked before files are read, to block directory escapes',
 				'<strong>SSRF Protection</strong>: URLs chosen by the model are always checked, and cloud metadata addresses are always blocked. To also block private addresses for configured HTTP call, MCP and A2A targets, set <code>eddi.security.ssrf-protection.enabled=true</code>',
 				'<strong>Audit Ledger</strong>: Append-only record of pipeline steps and administrative changes. Entries are HMAC-SHA256 signed once a signing key is set, so changed entries can be detected. The installer sets a key; with plain Docker Compose you set it yourself',
 				'<strong>EU AI Act Controls</strong>: Technical controls and deployment guides for record-keeping, transparency and human oversight. These are guides, not a certification',
@@ -1035,7 +897,7 @@ const en = {
 			title: 'Why EDDI?',
 			metaTitle: 'Why EDDI: The Self-Hosted Enterprise AI Agent Platform',
 			description:
-				'The self-hosted, open-source AI agent management system. Configuration-driven agent logic, a complete management UI, and enterprise-grade security, all in one deployable platform.',
+				'The self-hosted, open-source AI agent management system. Configuration-driven agent logic, a management UI, login and roles, a secrets vault and an audit ledger, all in one platform.',
 			heading1: 'The Gap in Enterprise AI',
 			para1: 'Many teams either prototype with a low-code tool and rewrite for production, or build everything around an AI library themselves.',
 			heading2: 'What EDDI Adds',
@@ -1052,7 +914,7 @@ const en = {
 			heading3: 'Who Should Use EDDI?',
 			items2: [
 				'<strong>Enterprise teams</strong> who need a production-ready AI orchestration platform',
-				'<strong>Prompt engineers</strong> who want to iterate without redeployment',
+				'<strong>Prompt engineers</strong> who want to change prompts without rebuilding or restarting the server',
 				'<strong>Regulated industries</strong> that need audit records, approval gates and self-hosting',
 				'<strong>Platform teams</strong>: building internal AI services for multiple departments',
 			],
@@ -1461,7 +1323,7 @@ const en = {
 			instInitsTitle: 'inits.at University Incubator',
 			instInitsDesc: 'Incubated at the <strong>inits.at</strong> university business incubator, with early-stage institutional support prioritizing academic rigor and sustainable business modeling.',
 			instRedHatTitle: 'Red Hat Certified Container',
-			instRedHatDesc: 'EDDI\'s Docker image is <strong>IBM/Red Hat certified</strong> and passes automated preflight checks for security, stability, and enterprise deployment readiness.',
+			instRedHatDesc: 'EDDI\'s Docker image is <strong>Red Hat certified</strong> and passes automated preflight checks for security, stability, and enterprise deployment readiness.',
 			instUnidoTitle: 'UNIDO Trusted Partner',
 			instUnidoDesc: 'Selected by the <strong>United Nations Industrial Development Organization</strong> (UNIDO) as a Trusted Partner under the Global Call for Industrial AI for the Global South.',
 
@@ -1557,7 +1419,7 @@ const en = {
 			sdg9Title: 'SDG 9: Industry, Innovation & Infrastructure',
 			sdg9Desc: 'EDDI is an industrial AI orchestration platform, the core technology UNIDO recognized. It enables organizations to build resilient infrastructure, promote inclusive industrialization, and foster innovation through accessible, production-ready AI systems.',
 			sdg8Title: 'SDG 8: Decent Work & Economic Growth',
-			sdg8Desc: 'By providing enterprise-grade AI orchestration with zero licensing costs and no cloud dependency, EDDI empowers local economies to adopt AI-driven productivity improvements without creating dependency on foreign technology vendors.',
+			sdg8Desc: 'By providing AI agent orchestration with zero licensing costs and no cloud dependency, EDDI empowers local economies to adopt AI-driven productivity improvements without creating dependency on foreign technology vendors.',
 			sdg10Title: 'SDG 10: Reduced Inequalities',
 			sdg10Desc: 'UNIDO\'s AIM Global initiative explicitly aims to prevent the "AI divide" from widening. EDDI\'s self-hosted, open-source architecture ensures that developing nations can deploy the same enterprise AI capabilities as industrialized countries, without expensive cloud subscriptions.',
 			sdg12Title: 'SDG 12: Responsible Consumption & Production',

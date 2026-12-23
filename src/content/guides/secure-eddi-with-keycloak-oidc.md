@@ -64,7 +64,7 @@ The steps:
 2. **Create a public client for the Manager** with the ID `eddi-frontend` and the redirect URI of your EDDI host. The Manager signs in through it in the browser, and the ID is fixed.
 3. **Put `eddi-backend` into the token's audience.** EDDI answers 401 to tokens without it. In Keycloak this is an audience mapper on every client whose tokens EDDI should accept.
 4. **Put the roles into the token.** EDDI reads them from `realm_access/roles`, which is where Keycloak puts realm roles. For another provider, set `quarkus.oidc.roles.role-claim-path` to the claim that holds them. The symptom of a miss is a successful login with no permissions.
-5. **Point EDDI at the provider** with `QUARKUS_OIDC_TENANT_ENABLED=true`, `QUARKUS_OIDC_AUTH_SERVER_URL` and `QUARKUS_OIDC_CLIENT_ID=eddi-backend`.
+5. **Point EDDI at the provider** with `QUARKUS_OIDC_TENANT_ENABLED=true`, `QUARKUS_OIDC_AUTH_SERVER_URL` and `QUARKUS_OIDC_CLIENT_ID=eddi-backend`. Also set `EDDI_KEYCLOAK_PUBLIC_URL` to the Keycloak address the browser uses, without the realm path. Without it, the Manager looks for Keycloak at `http://localhost:8180`. If EDDI reaches Keycloak under a different address than the browser does, set `QUARKUS_OIDC_TOKEN_ISSUER` to the public issuer as well.
 
 The full list of OIDC settings is in the reference linked at the end.
 

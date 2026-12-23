@@ -8,7 +8,7 @@ import type { IntegrationsCopy } from './en';
 const copy: IntegrationsCopy = {
 	ui: {
 		title: 'Integrações',
-		metaTitle: 'Integrações do EDDI: Slack, E-mail, MCP, OpenAPI, SAP, armazenamentos vetoriais e Kubernetes',
+		metaTitle: 'Integrações do EDDI: Slack, MCP, OpenAPI, SAP, RAG',
 		description:
 			'Como o EDDI se conecta ao Slack, ao e-mail, ao Open WebUI, Keycloak, MCP e A2A, a qualquer API REST via OpenAPI, ao SAP por meio de suas APIs, a seis armazenamentos vetoriais, Kubernetes, OpenShift e Ollama. Cada página traz a configuração real.',
 		heroTitle: 'Integrações do',
@@ -186,9 +186,9 @@ const copy: IntegrationsCopy = {
 			],
 			steps: [
 				'Execute o instalador com <code>--with-auth</code>. Ele inicia o Keycloak e importa o realm <code>eddi</code> na primeira inicialização.',
-				'Defina uma senha para o usuário <code>eddi</code> no console de administração do Keycloak. O realm incluído não traz nenhuma.',
-				'Entre no Manager. Conceda às pessoas os papéis de que precisam e adicione os aprovadores a <code>eddi-approver</code>.',
-				'Para um provedor de identidade existente, defina as variáveis <code>QUARKUS_OIDC_*</code> (tenant habilitado, URL do servidor de autenticação, id do cliente, segredo do cliente).',
+				'Entre como <code>eddi</code> com a senha de uso único que o instalador exibe e defina a sua no primeiro login. As outras contas vêm sem senha.',
+				'No console de administração do Keycloak, conceda às pessoas os papéis de que precisam e adicione os aprovadores a <code>eddi-approver</code>.',
+				'Para um provedor de identidade existente, defina as variáveis <code>QUARKUS_OIDC_*</code> (tenant habilitado, URL do servidor de autenticação, id do cliente). O EDDI apenas verifica tokens, então não precisa de segredo do cliente. Os tokens precisam ter a audience <code>eddi-backend</code>, e os papéis são lidos de <code>realm_access/roles</code>, a menos que você defina outro caminho. O Manager faz login por um cliente público com o id <code>eddi-frontend</code> e precisa de <code>EDDI_KEYCLOAK_PUBLIC_URL</code>, o endereço do Keycloak que o navegador usa.',
 				'Em uma chamada HTTP, use <code>${caller:token}</code> para chamar uma API com o token do próprio usuário conectado, em vez de uma credencial compartilhada.',
 			],
 			captions: [
@@ -201,7 +201,7 @@ const copy: IntegrationsCopy = {
 				'Com <code>${caller:token}</code>, a trilha de auditoria registra o usuário real. Uma credencial estática compartilhada reduziria todas as ações a um único principal.',
 			],
 			goodToKnow: [
-				'A autenticação é opcional e vem desativada por padrão. O Keycloak é o que o instalador provisiona. Outros provedores OIDC usam as mesmas configurações, e alguns detalhes (por exemplo, o endpoint de token anunciado para A2A) assumem caminhos do Keycloak, a menos que você os defina.',
+				'A autenticação é opcional e vem desativada por padrão. O Keycloak é o que o instalador provisiona, e o login do Manager precisa dele. Outros provedores OIDC podem emitir tokens de API ou ficar atrás do Keycloak como provedor de identidade, e alguns detalhes (por exemplo, o endpoint de token anunciado para A2A) assumem caminhos do Keycloak, a menos que você os defina.',
 				'A importação do realm incluído acontece uma única vez. Edições posteriores no JSON não chegam a um Keycloak em execução.',
 			],
 		},
@@ -342,7 +342,7 @@ const copy: IntegrationsCopy = {
 			],
 			governance: [
 				'Os padrões de aprovação podem endereçar o que uma ferramenta chama (<code>http.post:*</code>), o que continua correto quando um operationId muda.',
-				'As chamadas de saída são protegidas contra SSRF e path traversal pela plataforma.',
+				'Chamadas para endereços de metadados da nuvem são sempre bloqueadas. Para bloquear também endereços privados, defina <code>eddi.security.ssrf-protection.enabled=true</code>.',
 				'Via REST, o <code>setup-api</code> aceita um <code>hitlConfig</code>, de modo que um agente pode ser provisionado com suas ferramentas de escrita com portão desde a primeira versão. A ferramenta MCP não consegue defini-lo.',
 				'As decisões ficam no registro de auditoria.',
 			],
@@ -369,7 +369,7 @@ const copy: IntegrationsCopy = {
 				'As escritas aguardam uma pessoa. As leituras passam.',
 			],
 			governance: [
-				'As escritas ficam retidas para aprovação, com a decisão registrada no registro de auditoria somente de anexação, assinado com HMAC.',
+				'As escritas ficam retidas para aprovação, com a decisão registrada no registro de auditoria somente de acréscimo. As entradas são assinadas com HMAC assim que uma chave de assinatura é definida.',
 				'As credenciais permanecem no cofre e nunca aparecem na configuração do agente nem nas exportações.',
 				'A lista de endpoints permitidos faz com que uma operação SAP não declarada não possa ser chamada, seja o que for que um usuário digite.',
 			],
@@ -525,8 +525,8 @@ const copy: IntegrationsCopy = {
 			],
 			captions: [
 				'EDDI e MongoDB em um único comando. O pod espera até que o Secret eddi-secrets exista.',
-				'Instalação com Helm usando uma chave mestra do cofre gerada.',
-				'Os valores do Helm que trocam o armazenamento de dados para PostgreSQL.',
+				'Instalação com Helm a partir de um clone do repositório do EDDI, com uma chave mestra do vault e uma senha do MongoDB geradas. As duas opções de permissão desativam a exigência de login, então use somente por meio de um port-forward. Para qualquer coisa que outras pessoas possam acessar, ative o OIDC.',
+				'Os valores do Helm que trocam o armazenamento de dados para PostgreSQL. O chart também exige <code>postgres.password</code>.',
 			],
 			governance: [
 				'Nenhum manifesto grava o Secret da chave mestra, então uma nova aplicação não pode substituir uma chave ativa e tornar os segredos existentes indecifráveis.',
@@ -539,29 +539,26 @@ const copy: IntegrationsCopy = {
 			],
 		},
 		openshift: {
-			summary: 'O EDDI inclui uma imagem de contêiner certificada pela Red Hat, baseada em UBI 10, que roda sem root no OpenShift 4.12 ou superior, além de um Operator para o OperatorHub.',
+			summary: 'O EDDI inclui uma imagem de contêiner certificada pela Red Hat, baseada em UBI 10, que roda sem root no OpenShift 4.12 ou superior. Instale-a com o Helm chart.',
 			gets: [
 				'Uma imagem certificada pela Red Hat',
 				'Execução sem root como UID 185 sobre uma base UBI 10 com OpenJDK 25',
-				'Um Operator que cria uma instância do EDDI e uma rota a partir de um recurso customizado',
+				'O mesmo Helm chart de qualquer cluster Kubernetes, com MongoDB ou PostgreSQL',
 				'Certificação verificada no CI com o Red Hat preflight',
 			],
 			steps: [
-				'No OpenShift 4.12 ou superior, abra o OperatorHub e instale o EDDI Operator.',
-				'Crie uma instância <code>Eddi</code> em Operadores instalados, com o tamanho e o armazenamento para o MongoDB.',
-				'O Operator cria a rota automaticamente.',
+				'No OpenShift 4.12 ou superior, instale o Helm chart do repositório do EDDI.',
+				'Escolha MongoDB ou PostgreSQL nos valores do Helm.',
+				'Crie uma rota para o serviço <code>eddi</code> quando a autenticação estiver ativada.',
 				'Adicione autenticação e segredos como faria em qualquer cluster.',
 			],
-			captions: ['Um recurso customizado Eddi, da documentação.'],
+			captions: ['Instalação com Helm com senhas geradas e sem login, para uso somente por meio de um port-forward. Para qualquer coisa que outras pessoas possam acessar, ative o OIDC.'],
 			governance: [
 				'O contêiner roda como usuário sem root, e a imagem inclui os arquivos de licença de terceiros.',
 				'As versões são verificadas no CI contra os requisitos de certificação da Red Hat.',
 				'A inicialização em produção ainda exige OIDC, a menos que você opte explicitamente por não usá-lo.',
 			],
-			goodToKnow: [
-				'O Operator está sendo atualizado para o EDDI 6, para oferecer suporte tanto a MongoDB quanto a PostgreSQL. O caminho genérico do Kubernetes funciona em qualquer cluster em conformidade.',
-				'Um host RHEL 8 não é compatível com a imagem UBI 10. RHEL 9 ou superior é.',
-			],
+			goodToKnow: ['Existe um EDDI Operator no OperatorHub, mas ele cobre apenas MongoDB e não foi verificado com o EDDI 6. Use o Helm chart para o EDDI 6.', 'O chart roda seus pods com IDs de usuário fixos, o que a política de segurança padrão do OpenShift recusa. Permita-os para a conta de serviço, por exemplo com a security context constraint <code>nonroot-v2</code>.', 'Um host RHEL 8 não é compatível com a imagem UBI 10. RHEL 9 ou superior é.'],
 		},
 		ollama: {
 			summary: 'Execute modelos localmente com o Ollama e mantenha prompts e documentos no seu próprio hardware, para ambientes on-premises e isolados da rede (air-gapped).',

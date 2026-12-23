@@ -7,7 +7,7 @@ import type { IntegrationsCopy } from './en';
 const copy: IntegrationsCopy = {
 	ui: {
 		title: 'インテグレーション',
-		metaTitle: 'EDDIインテグレーション: Slack、メール、MCP、OpenAPI、SAP、ベクターストア、Kubernetes',
+		metaTitle: 'EDDIインテグレーション: Slack、MCP、OpenAPI、SAP、RAG',
 		description:
 			'EDDIが Slack、メール、Open WebUI、Keycloak、MCP と A2A、OpenAPI 経由の任意の REST API、API 経由の SAP、6種類のベクターストア、Kubernetes、OpenShift、Ollama にどのように接続するかを紹介します。各ページには実際の設定例を掲載しています。',
 		heroTitle: 'EDDI',
@@ -185,9 +185,9 @@ const copy: IntegrationsCopy = {
 			],
 			steps: [
 				'インストーラーを <code>--with-auth</code> 付きで実行します。Keycloak が起動し、初回起動時に <code>eddi</code> レルムがインポートされます。',
-				'Keycloak の管理コンソールで <code>eddi</code> ユーザーのパスワードを設定します。同梱のレルムにはパスワードが設定されていません。',
-				'Manager にサインインします。必要なロールをメンバーに付与し、承認者を <code>eddi-approver</code> に追加します。',
-				'既存の ID プロバイダーを使う場合は、<code>QUARKUS_OIDC_*</code> 変数(テナントの有効化、認証サーバーのURL、クライアントID、クライアントシークレット)を設定します。',
+				'インストーラーが表示するワンタイムパスワードで <code>eddi</code> としてサインインし、初回ログイン時に自分のパスワードを設定します。他のアカウントにはパスワードが設定されていません。',
+				'Keycloak の管理コンソールで、必要なロールをメンバーに付与し、承認者を <code>eddi-approver</code> に追加します。',
+				'既存の ID プロバイダーを使う場合は、<code>QUARKUS_OIDC_*</code> 変数(テナントの有効化、認証サーバーのURL、クライアントID)を設定します。EDDIはトークンを検証するだけなので、クライアントシークレットは不要です。トークンにはオーディエンス <code>eddi-backend</code> が必要で、別のパスを設定しない限り、ロールは <code>realm_access/roles</code> から読み取られます。Manager は ID <code>eddi-frontend</code> のパブリッククライアント経由でサインインし、ブラウザーが使う Keycloak のアドレスである <code>EDDI_KEYCLOAK_PUBLIC_URL</code> が必要です。',
 				'HTTP 呼び出しでは、共有の認証情報の代わりに <code>${caller:token}</code> を使い、サインイン中のユーザー自身のトークンで API を呼び出します。',
 			],
 			captions: [
@@ -200,7 +200,7 @@ const copy: IntegrationsCopy = {
 				'<code>${caller:token}</code> を使うと、監査証跡には実際のユーザーが記録されます。共有の固定認証情報を使うと、すべての操作が1つのプリンシパルにまとまってしまいます。',
 			],
 			goodToKnow: [
-				'認証はオプションで、デフォルトではオフです。インストーラーがプロビジョニングするのは Keycloak です。他の OIDC プロバイダーも同じ設定を使用しますが、一部の詳細(たとえば A2A で公開されるトークンエンドポイント)は、設定しない限り Keycloak のパスを前提とします。',
+				'認証はオプションで、デフォルトではオフです。インストーラーがプロビジョニングするのは Keycloak で、Manager のログインには Keycloak が必要です。他の OIDC プロバイダーは API トークンを発行するか、ID プロバイダーとして Keycloak の背後に置くことができます。一部の詳細(たとえば A2A で公開されるトークンエンドポイント)は、設定しない限り Keycloak のパスを前提とします。',
 				'同梱のレルムのインポートは1回限りです。その後に JSON を編集しても、稼働中の Keycloak には反映されません。',
 			],
 		},
@@ -341,7 +341,7 @@ const copy: IntegrationsCopy = {
 			],
 			governance: [
 				'承認パターンはツールの呼び出し先(<code>http.post:*</code>)を指定できるため、operationId が変わっても正しく機能し続けます。',
-				'外部への呼び出しは、プラットフォームによって SSRF とパストラバーサルから保護されます。',
+				'クラウドメタデータのアドレスへの呼び出しは常にブロックされます。プライベートアドレスもブロックするには、<code>eddi.security.ssrf-protection.enabled=true</code> を設定します。',
 				'REST では、<code>setup-api</code> が <code>hitlConfig</code> を受け付けるため、最初のバージョンから書き込みツールがゲートされた状態でエージェントをプロビジョニングできます。MCP ツールでは設定できません。',
 				'判断は監査台帳に記録されます。',
 			],
@@ -368,7 +368,7 @@ const copy: IntegrationsCopy = {
 				'書き込みは人の判断を待ち、読み取りは通過します。',
 			],
 			governance: [
-				'書き込みは承認のために保留され、その判断は HMAC 署名付きの追記専用の監査台帳に記録されます。',
+				'書き込みは承認のために保留され、その判断は追記専用の監査台帳に記録されます。署名キーを設定すると、エントリは HMAC 署名されます。',
 				'認証情報はボルトにとどまり、エージェントの設定やエクスポートに現れることはありません。',
 				'エンドポイントの許可リストにより、宣言されていない SAP のオペレーションは、ユーザーが何を入力しても呼び出せません。',
 			],
@@ -524,8 +524,8 @@ const copy: IntegrationsCopy = {
 			],
 			captions: [
 				'1つのコマンドでEDDIと MongoDB を起動します。Pod は eddi-secrets Secret が存在するまで待機します。',
-				'生成したボルトのマスターキーを使った Helm インストールです。',
-				'データストアを PostgreSQL に切り替える Helm の values です。',
+				'EDDIリポジトリのクローンから、生成したボルトのマスターキーと MongoDB のパスワードを使う Helm インストールです。2 つの allow 設定はログインの必須化をオフにするため、ポートフォワード経由でのみ使用してください。他の人がアクセスできる環境では、代わりに OIDC を有効にします。',
+				'データストアを PostgreSQL に切り替える Helm の values です。チャートには <code>postgres.password</code> も必要です。',
 			],
 			governance: [
 				'マスターキーの Secret を書き込むマニフェストはないため、再適用によって稼働中のキーが置き換わり、既存のシークレットが復号できなくなることはありません。',
@@ -538,29 +538,26 @@ const copy: IntegrationsCopy = {
 			],
 		},
 		openshift: {
-			summary: 'EDDIは、UBI 10 をベースにした Red Hat 認定のコンテナイメージを提供します。OpenShift 4.12 以降で非 root として動作し、OperatorHub 向けの Operator も用意されています。',
+			summary: 'EDDIは、UBI 10 をベースにした Red Hat 認定のコンテナイメージを提供し、OpenShift 4.12 以降で非 root として動作します。Helm チャートでインストールします。',
 			gets: [
 				'Red Hat 認定イメージ',
 				'OpenJDK 25 を搭載した UBI 10 ベースでの、UID 185 による非 root 実行',
-				'カスタムリソースからEDDIのインスタンスとルートを作成する Operator',
+				'他の Kubernetes クラスターと同じ Helm チャート。MongoDB または PostgreSQL に対応',
 				'Red Hat preflight による CI での認定チェック',
 			],
 			steps: [
-				'OpenShift 4.12 以降で OperatorHub を開き、EDDI Operator をインストールします。',
-				'Installed Operators から、MongoDB のサイズとストレージを指定して <code>Eddi</code> インスタンスを作成します。',
-				'Operator がルートを自動的に作成します。',
+				'OpenShift 4.12 以降で、EDDIリポジトリの Helm チャートをインストールします。',
+				'Helm の values で MongoDB か PostgreSQL を選びます。',
+				'認証を有効にしたら、<code>eddi</code> サービスへのルートを作成します。',
 				'他のクラスターと同様に、認証とシークレットを追加します。',
 			],
-			captions: ['ドキュメントにある Eddi カスタムリソースの例です。'],
+			captions: ['生成したパスワードを使い、ログインなしでの Helm インストールです。ポートフォワード経由でのみ使用してください。他の人がアクセスできる環境では、代わりに OIDC を有効にします。'],
 			governance: [
 				'コンテナは非 root ユーザーとして実行され、イメージにはサードパーティのライセンスファイルが含まれています。',
 				'リリースは CI で Red Hat の認定要件に照らして検証されます。',
 				'本番での起動では、明示的にオプトアウトしない限り、引き続き OIDC が必要です。',
 			],
-			goodToKnow: [
-				'Operator は、MongoDB と PostgreSQL の両方をサポートするため、EDDI 6 向けに更新中です。汎用の Kubernetes の方法は、準拠する任意のクラスターで動作します。',
-				'UBI 10 イメージは RHEL 8 ホストではサポートされません。RHEL 9 以降が対象です。',
-			],
+			goodToKnow: ['OperatorHub に EDDI Operator がありますが、対応するのは MongoDB のみで、EDDI 6 では検証されていません。EDDI 6 には Helm チャートを使ってください。', 'チャートは固定のユーザー ID で Pod を実行しますが、OpenShift のデフォルトのセキュリティポリシーはこれを拒否します。サービスアカウントに許可してください。たとえば <code>nonroot-v2</code> の Security Context Constraint を使います。', 'UBI 10 イメージは RHEL 8 ホストではサポートされません。RHEL 9 以降が対象です。'],
 		},
 		ollama: {
 			summary: 'Ollama でモデルをローカル実行し、プロンプトとドキュメントを自社のハードウェア上にとどめます。オンプレミスやエアギャップ環境向けです。',

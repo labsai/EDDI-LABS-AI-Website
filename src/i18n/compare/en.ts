@@ -98,7 +98,7 @@ const copy: CompareCopy = {
 			tableHeaders: { dimension: 'Dimension', them: 'LangChain / LangGraph', eddi: 'EDDI' },
 			rows: [
 				{ dimension: 'Form factor', them: 'A library imported into your application', eddi: 'Deployable middleware; runs wherever Docker runs' },
-				{ dimension: 'Orchestration logic', them: 'Python or TypeScript graphs in your repository', eddi: 'JSON configuration and deterministic behavior rules, changed without redeployment' },
+				{ dimension: 'Orchestration logic', them: 'Python or TypeScript graphs in your repository', eddi: 'JSON configuration and deterministic behavior rules, changed without rebuilding or restarting the server' },
 				{ dimension: 'Human in the loop', them: 'Interrupts let you inspect and modify state; the approval UI and policy are yours to build', eddi: 'Gates on turns, tool calls and group phases, with timeout policies, Manager and Slack approvals' },
 				{ dimension: 'Durability', them: 'Durable execution with persistence you configure', eddi: 'Conversation memory persisted by the platform, with explicit states such as AWAITING_HUMAN' },
 				{ dimension: 'REST API and routing', them: 'You build it, or host on LangSmith Deployment', eddi: 'Included, plus OpenAPI 3.1, A2A protocol, and SSE streaming' },
@@ -107,7 +107,7 @@ const copy: CompareCopy = {
 				{ dimension: 'Secret management', them: 'You build it, or bring a vault', eddi: 'Built-in AES-256-GCM Secrets Vault, referenced as ${vault:key}' },
 				{ dimension: 'Observability', them: 'LangSmith (commercial) or your own instrumentation', eddi: 'Prometheus metrics and auto-provisioned Grafana dashboards' },
 				{ dimension: 'Audit and compliance', them: 'You build it', eddi: `Append-only, sequence-checked audit ledger, HMAC-signed once a signing key is set; data subject rights API, guides for ${FRAMEWORKS} frameworks` },
-				{ dimension: 'Iteration loop', them: 'Change code, review, test, deploy', eddi: 'Change configuration in the UI or API; effective immediately' },
+				{ dimension: 'Iteration loop', them: 'Change code, review, test, deploy', eddi: 'Change configuration in the UI or API, then deploy the new version; the server keeps running' },
 				{ dimension: 'Ceiling on control', them: 'None. Anything expressible in code is available', eddi: 'Bounded by what configuration can express, by design' },
 			],
 			betterThemTitle: 'Where LangChain and LangGraph are the better choice',
@@ -158,7 +158,7 @@ const copy: CompareCopy = {
 				{
 					question: 'Is configuration less powerful than code?',
 					answer:
-						'Yes, and that trade is deliberate. Configuration cannot express everything code can. In exchange you get changes without redeployment, behavior that non-engineers can review, and no runtime code execution to defend in a security review. If you need the ceiling that code provides, use the library.',
+						'Yes, and that trade is deliberate. Configuration cannot express everything code can. In exchange you get changes without a rebuild or restart, behavior that non-engineers can review, and no runtime code execution to defend in a security review. If you need the ceiling that code provides, use the library.',
 				},
 				{
 					question: 'Can we keep LangChain and still use EDDI?',
@@ -523,7 +523,7 @@ const copy: CompareCopy = {
 			betterEddiTitle: 'Where EDDI is the better choice',
 			betterEddi: [
 				'The chatbot became a product and now needs SLAs, tenancy, and someone accountable for changes.',
-				'Prompt engineers must iterate without a redeploy, while operations keeps control of what ships.',
+				'Prompt engineers must be able to change agents without a rebuild, while operations keeps control of what ships.',
 				'Conversations must survive restarts and be reconstructable months later for a regulator.',
 				'A human must approve specific tool calls before the agent acts on them.',
 				`The deployment target is Kubernetes or air-gapped infrastructure and has to be reproducible. EDDI ships a Helm chart and Kustomize overlays, and is covered by ${TESTS} automated tests.`,
@@ -578,7 +578,7 @@ const copy: CompareCopy = {
 			tableHeaders: { dimension: 'Dimension', them: 'Rasa', eddi: 'EDDI' },
 			rows: [
 				{ dimension: 'Understanding', them: 'Trained NLU: intent classification and entity extraction from labeled data', eddi: 'LLM comprehension plus intent-based agent discovery and routing' },
-				{ dimension: 'Changing behavior', them: 'Update training data, retrain, evaluate, redeploy', eddi: 'Edit JSON configuration; no retraining and no redeployment' },
+				{ dimension: 'Changing behavior', them: 'Update training data, retrain, evaluate, redeploy', eddi: 'Edit JSON configuration; no retraining, and the server keeps running' },
 				{ dimension: 'Determinism', them: 'High. Rules and policies make flows repeatable and testable', eddi: 'Lower by nature, recovered through behavior rules and approval gates' },
 				{ dimension: 'Language', them: 'Python; custom actions are Python code', eddi: 'JVM runtime; agent logic is configuration, tools are declared' },
 				{ dimension: 'Tool ecosystem', them: 'A custom action server you build and host', eddi: `${MCP_TOOLS} MCP tools, built-in agent tools, plus any OpenAPI endpoint` },

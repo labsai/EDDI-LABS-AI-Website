@@ -4,20 +4,23 @@ All notable changes to the EDDI website will be documented in this file.
 
 ## [Unreleased]
 
-### 🏠 New Homepage (English first)
+### 🏠 New Homepage (11 locales)
 
-- `HomeLanding.astro` with its copy in `src/i18n/home/en.ts` replaces the English homepage: screenshots for Run, Limit, Approve and Record, the turn diagram, a benchmark chart (CPU time per turn, figures from `src/data/eddi-benchmark.ts`), a diagram of what connects to EDDI, configuration next to the Manager, and shorter questions. The sections "The Problem" and "The Solution" and the 14 trust and technology boxes are gone. Screenshots can be enlarged.
-- The other ten languages keep the previous homepage (`HomeContent.astro`) until the English one is approved. **Next step:** translate `src/i18n/home/en.ts`, then remove `HomeContent.astro` and the unused `home` keys.
+- `HomeLanding.astro` with its copy in `src/i18n/home/en.ts` replaces the previous homepage: screenshots for Run, Limit, Approve and Record, the turn diagram, a benchmark chart (CPU time per turn, figures from `src/data/eddi-benchmark.ts`), a diagram of what connects to EDDI, configuration next to the Manager, and shorter questions. The sections "The Problem" and "The Solution" and the 14 trust and technology boxes are gone. Screenshots can be enlarged.
+- All ten other languages have the new homepage. `HomeContent.astro` and 116 unused `home` texts per language are gone.
+- A line under the install command names the requirement (Docker), the missing login and the current release. A note says that the screenshots show sample data.
 - Text corrected against EDDI 6.7.1: the audit ledger is append-only and signed once a key is set, limits have to be set, login is off in the quick install, several instances need NATS.
 
-### 🔎 Website Review: Corrections (English)
+### 🔎 Website Review: Corrections (11 locales)
 
 - **Commands that did not work:** starting a conversation over REST needs two calls; plain Docker Compose needs a vault key first; the Helm and Kubernetes commands now follow the 6.7.1 docs. The OpenShift page uses Helm, because the docs do not call the Operator verified for EDDI 6.
 - **Claims:** no more "immutable" audit trail, "eliminates the attack surface entirely", "exact reproduction", complete GDPR export, automatic SSRF protection, or build estimates in weeks. The pages say what is on by default and what has to be switched on. Five roles instead of three.
 - **Other products:** corrected statements about CrewAI, AutoGen, n8n and the cloud platforms on the alternatives page, and removed the comparison table from `llms-full.txt`.
 - The performance page shows the measured result and no longer argues with CPU-bound work.
 - Shorter search titles and complete sentences in descriptions.
-- **Needs translation:** the changed English strings. The shared commands on the Docker Compose, Kubernetes, Keycloak and OpenShift sections are already new in every language, their descriptions are not.
+- **Second review:** quotas have to be switched on and need model prices; code can still run outside EDDI (Gemini code execution, connected MCP servers); a new configuration version has to be deployed; an existing Keycloak also needs `EDDI_KEYCLOAK_PUBLIC_URL`, otherwise the Manager cannot log in; the Helm chart needs an exception from the default OpenShift security policy.
+- Tables and lists that were still English in Chinese, Hindi and Thai are translated. One list on the alternatives page had items missing or out of place in six languages and now matches the English one. Lists read "Label: text" in every language.
+- **Needs a native check:** the new non-English texts. The imprint in Arabic, Hindi, Thai and partly Portuguese is still English.
 
 ### 🖼️ Screenshots, Contrast and Links
 

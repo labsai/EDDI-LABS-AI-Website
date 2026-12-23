@@ -65,7 +65,7 @@ The script takes flags for unattended and customized setups:
 | `--with-auth` | Enable Keycloak authentication |
 | `--with-monitoring` | Add Prometheus and Grafana |
 | `--full` | PostgreSQL, Keycloak and monitoring together |
-| `--local` | Build the image from local source, for contributors |
+| `--local` | Use an image built from your own checkout, for contributors (run `./mvnw package -DskipTests` first) |
 
 For a first look, `--defaults` is enough. For anything that will outlive the afternoon, `--full` saves you from retrofitting auth and monitoring later, which is the more annoying order to do it in.
 

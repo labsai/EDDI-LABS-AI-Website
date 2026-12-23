@@ -21,7 +21,7 @@ faq:
       Helm if your team already standardizes on Helm and you want values-file configuration. Kustomize if you prefer overlays over templating and keep base manifests in git. An EDDI Operator exists for OpenShift, but it only covers MongoDB and is not verified against EDDI 6.
   - question: Can EDDI run more than one replica?
     answer: >-
-      Yes, with NATS. The default is one replica with in-memory messaging. For more, run NATS JetStream and set `eddi.messaging.type=nats`. The Helm chart refuses several replicas or autoscaling without it.
+      Yes, with NATS. The default is one replica with in-memory messaging. For more, run NATS JetStream and set `eddi.messaging.type=nats` (`eddi.messagingType` in the Helm chart). The Helm chart refuses several replicas or autoscaling without it.
   - question: Does it work in an air-gapped cluster?
     answer: >-
       Yes, and this is a designed-for case rather than an accident. You need the image mirrored into your registry, a database inside the boundary, and either a local model through Ollama or Jlama, or an approved egress route to a provider. From EDDI 6.7 also set `EDDI_UPDATE_CHECK_ENABLED=false`, because the release check calls GitHub once a day by default.

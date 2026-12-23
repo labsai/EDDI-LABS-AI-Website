@@ -7,7 +7,7 @@ import type { IntegrationsCopy } from './en';
 const copy: IntegrationsCopy = {
 	ui: {
 		title: '통합',
-		metaTitle: 'EDDI 통합: Slack, 이메일, MCP, OpenAPI, SAP, 벡터 스토어, Kubernetes',
+		metaTitle: 'EDDI 통합: Slack, MCP, OpenAPI, SAP, RAG',
 		description:
 			'EDDI가 Slack, 이메일, Open WebUI, Keycloak, MCP와 A2A, OpenAPI를 통한 모든 REST API, API를 통한 SAP, 여섯 가지 벡터 스토어, Kubernetes, OpenShift, Ollama와 어떻게 연결되는지 설명합니다. 각 페이지에 실제 설정 예시가 있습니다.',
 		heroTitle: 'EDDI',
@@ -185,9 +185,9 @@ const copy: IntegrationsCopy = {
 			],
 			steps: [
 				'설치 프로그램을 <code>--with-auth</code>와 함께 실행합니다. Keycloak이 시작되고 첫 부팅 때 <code>eddi</code> 렐름을 가져옵니다.',
-				'Keycloak 관리 콘솔에서 <code>eddi</code> 사용자의 비밀번호를 설정합니다. 포함된 렐름에는 비밀번호가 없습니다.',
-				'Manager에 로그인합니다. 사용자에게 필요한 역할을 부여하고 승인자를 <code>eddi-approver</code>에 추가합니다.',
-				'기존 ID 공급자를 사용하려면 <code>QUARKUS_OIDC_*</code> 변수(테넌트 활성화, 인증 서버 URL, 클라이언트 ID, 클라이언트 시크릿)를 설정합니다.',
+				'설치 프로그램이 출력하는 일회용 비밀번호로 <code>eddi</code>에 로그인하고, 첫 로그인 때 자신의 비밀번호를 설정합니다. 다른 계정은 비밀번호 없이 제공됩니다.',
+				'Keycloak 관리 콘솔에서 사용자에게 필요한 역할을 부여하고 승인자를 <code>eddi-approver</code>에 추가합니다.',
+				'기존 ID 공급자를 사용하려면 <code>QUARKUS_OIDC_*</code> 변수(테넌트 활성화, 인증 서버 URL, 클라이언트 ID)를 설정합니다. EDDI는 토큰만 확인하므로 클라이언트 시크릿이 필요하지 않습니다. 토큰에는 audience <code>eddi-backend</code>가 있어야 하며, 다른 경로를 설정하지 않으면 역할은 <code>realm_access/roles</code>에서 읽습니다. Manager는 ID가 <code>eddi-frontend</code>인 퍼블릭 클라이언트로 로그인하며, 브라우저가 사용하는 Keycloak 주소인 <code>EDDI_KEYCLOAK_PUBLIC_URL</code>이 필요합니다.',
 				'HTTP 호출에서는 <code>${caller:token}</code>을 사용해 하나의 공유 자격 증명 대신 로그인한 사용자 본인의 토큰으로 API를 호출합니다.',
 			],
 			captions: [
@@ -200,7 +200,7 @@ const copy: IntegrationsCopy = {
 				'<code>${caller:token}</code>을 사용하면 감사 추적에 실제 사용자가 기록됩니다. 공유 정적 자격 증명을 쓰면 모든 작업이 하나의 주체로 뭉뚱그려집니다.',
 			],
 			goodToKnow: [
-				'인증은 선택 사항이며 기본적으로 꺼져 있습니다. 설치 프로그램이 프로비저닝하는 것은 Keycloak입니다. 다른 OIDC 공급자도 같은 설정을 사용하지만, 일부 세부 사항(예: A2A에서 공개하는 토큰 엔드포인트)은 설정하지 않으면 Keycloak 경로를 가정합니다.',
+				'인증은 선택 사항이며 기본적으로 꺼져 있습니다. 설치 프로그램이 프로비저닝하는 것은 Keycloak이며, Manager의 로그인에는 Keycloak이 필요합니다. 다른 OIDC 공급자는 API 토큰을 발급하거나 ID 공급자로서 Keycloak 뒤에 둘 수 있으며, 일부 세부 사항(예: A2A에서 공개하는 토큰 엔드포인트)은 설정하지 않으면 Keycloak 경로를 가정합니다.',
 				'포함된 렐름 가져오기는 한 번만 수행됩니다. 이후 JSON을 수정해도 실행 중인 Keycloak에는 반영되지 않습니다.',
 			],
 		},
@@ -341,7 +341,7 @@ const copy: IntegrationsCopy = {
 			],
 			governance: [
 				'승인 패턴은 도구가 호출하는 대상(<code>http.post:*</code>)을 지정할 수 있어, operationId가 바뀌어도 정확하게 유지됩니다.',
-				'아웃바운드 호출은 플랫폼이 SSRF와 경로 순회로부터 보호합니다.',
+				'클라우드 메타데이터 주소 호출은 항상 차단됩니다. 사설 주소도 차단하려면 <code>eddi.security.ssrf-protection.enabled=true</code>를 설정하세요.',
 				'REST에서는 <code>setup-api</code>가 <code>hitlConfig</code>를 받으므로, 첫 버전부터 쓰기 도구에 게이트가 적용된 에이전트를 프로비저닝할 수 있습니다. MCP 도구에서는 이 값을 설정할 수 없습니다.',
 				'결정은 감사 원장에 기록됩니다.',
 			],
@@ -368,7 +368,7 @@ const copy: IntegrationsCopy = {
 				'쓰기는 사람의 판단을 기다리고, 읽기는 통과합니다.',
 			],
 			governance: [
-				'쓰기는 승인 대기 상태로 보류되며, 그 결정은 HMAC 서명이 된 추가 전용 감사 원장에 기록됩니다.',
+				'쓰기는 승인 대기 상태로 보류되며, 그 결정은 추가 전용 감사 원장에 기록됩니다. 서명 키를 설정하면 항목이 HMAC으로 서명됩니다.',
 				'자격 증명은 볼트에 보관되며 에이전트 설정이나 내보내기에는 나타나지 않습니다.',
 				'엔드포인트 허용 목록 덕분에, 사용자가 무엇을 입력하든 선언되지 않은 SAP 오퍼레이션은 호출할 수 없습니다.',
 			],
@@ -524,8 +524,8 @@ const copy: IntegrationsCopy = {
 			],
 			captions: [
 				'명령 하나로 EDDI와 MongoDB를 실행합니다. 파드는 eddi-secrets Secret이 생길 때까지 대기합니다.',
-				'생성한 볼트 마스터 키로 수행하는 Helm 설치입니다.',
-				'데이터 저장소를 PostgreSQL로 전환하는 Helm values입니다.',
+				'EDDI 저장소 클론에서 실행하는 Helm 설치로, 생성한 볼트 마스터 키와 MongoDB 비밀번호를 사용합니다. 두 개의 allow 설정은 로그인 요구를 끄므로 port-forward를 통해서만 사용하세요. 다른 사람이 접근할 수 있는 환경이라면 대신 OIDC를 켜세요.',
+				'데이터 저장소를 PostgreSQL로 전환하는 Helm values입니다. 차트에는 <code>postgres.password</code>도 필요합니다.',
 			],
 			governance: [
 				'어떤 매니페스트도 마스터 키 Secret을 작성하지 않으므로, 다시 적용해도 사용 중인 키가 교체되어 기존 시크릿을 복호화할 수 없게 되는 일이 없습니다.',
@@ -538,29 +538,26 @@ const copy: IntegrationsCopy = {
 			],
 		},
 		openshift: {
-			summary: 'EDDI는 UBI 10 기반의 Red Hat 인증 컨테이너 이미지를 제공하며, OpenShift 4.12 이상에서 비루트로 실행됩니다. OperatorHub용 Operator도 제공합니다.',
+			summary: 'EDDI는 UBI 10 기반의 Red Hat 인증 컨테이너 이미지를 제공하며, OpenShift 4.12 이상에서 비루트로 실행됩니다. Helm 차트로 설치합니다.',
 			gets: [
 				'Red Hat 인증 이미지',
 				'OpenJDK 25가 포함된 UBI 10 기반에서 UID 185로 비루트 실행',
-				'사용자 정의 리소스로 EDDI 인스턴스와 라우트를 만드는 Operator',
+				'다른 Kubernetes 클러스터와 동일한 Helm 차트, MongoDB 또는 PostgreSQL 사용',
 				'Red Hat preflight로 CI에서 인증 확인',
 			],
 			steps: [
-				'OpenShift 4.12 이상에서 OperatorHub를 열고 EDDI Operator를 설치합니다.',
-				'Installed Operators에서 MongoDB의 크기와 스토리지를 지정해 <code>Eddi</code> 인스턴스를 만듭니다.',
-				'Operator가 라우트를 자동으로 만듭니다.',
+				'OpenShift 4.12 이상에서 EDDI 저장소의 Helm 차트를 설치합니다.',
+				'Helm values에서 MongoDB 또는 PostgreSQL을 선택합니다.',
+				'인증을 켠 뒤 <code>eddi</code> 서비스에 대한 라우트를 만듭니다.',
 				'다른 클러스터와 마찬가지로 인증과 시크릿을 추가합니다.',
 			],
-			captions: ['문서에 나온 Eddi 사용자 정의 리소스 예시입니다.'],
+			captions: ['생성한 비밀번호를 사용하고 로그인이 없는 Helm 설치로, port-forward 전용입니다. 다른 사람이 접근할 수 있는 환경이라면 대신 OIDC를 켜세요.'],
 			governance: [
 				'컨테이너는 비루트 사용자로 실행되며, 이미지에는 서드파티 라이선스 파일이 포함되어 있습니다.',
 				'릴리스는 CI에서 Red Hat 인증 요건에 맞춰 검사됩니다.',
 				'프로덕션 시작에는 명시적으로 옵트아웃하지 않는 한 여전히 OIDC가 필요합니다.',
 			],
-			goodToKnow: [
-				'Operator는 MongoDB와 PostgreSQL을 모두 지원하도록 EDDI 6용으로 업데이트하고 있습니다. 일반 Kubernetes 방식은 표준을 준수하는 모든 클러스터에서 동작합니다.',
-				'UBI 10 이미지는 RHEL 8 호스트를 지원하지 않습니다. RHEL 9 이상을 사용하세요.',
-			],
+			goodToKnow: ['OperatorHub에 EDDI Operator가 있지만 MongoDB만 지원하며 EDDI 6에서는 검증되지 않았습니다. EDDI 6에는 Helm 차트를 사용하세요.', '차트는 파드를 고정된 사용자 ID로 실행하는데, OpenShift 기본 보안 정책은 이를 거부합니다. 예를 들어 <code>nonroot-v2</code> 보안 컨텍스트 제약 조건으로 서비스 계정에 허용하세요.', 'UBI 10 이미지는 RHEL 8 호스트를 지원하지 않습니다. RHEL 9 이상은 지원합니다.'],
 		},
 		ollama: {
 			summary: 'Ollama로 모델을 로컬에서 실행해 프롬프트와 문서를 자체 하드웨어에 두세요. 온프레미스 및 폐쇄망 환경에 적합합니다.',

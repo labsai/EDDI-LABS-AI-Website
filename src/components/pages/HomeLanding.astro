@@ -1,8 +1,7 @@
 ---
 /**
  * Homepage. Text and pictures alternate: product screenshots, the turn diagram, the benchmark
- * chart and a diagram of what connects to EDDI. Copy lives in src/i18n/home/. Locales without
- * a file there still use HomeContent.astro.
+ * chart and a diagram of what connects to EDDI. Copy lives in src/i18n/home/.
  *
  * Screenshots: EDDI Manager 6.7.1 with its built-in sample data (ui/manager, mock mode),
  * the content area without the side menu, 1020 px wide at double resolution, so that the text stays readable on the page.
@@ -23,6 +22,7 @@ import type { HomeCopy } from '../../i18n/home/en';
 import { BENCHMARK_COPY } from '../../i18n/benchmark';
 import { FORMAT_TAG } from '../../i18n/benchmark/format';
 import { RESULTS } from '../../data/eddi-benchmark';
+import { EDDI_LATEST_VERSION } from '../../i18n/version';
 
 interface Props {
 	lang: Locale;
@@ -39,12 +39,15 @@ const pillars = [
 ];
 const full = await Promise.all([heroShot, ...pillars.map((p) => p.img)].map((src) => getImage({ src, width: 2200, format: 'webp' })));
 
+// Links inside the answers point to the page in this language. The guides exist in English only.
+const faq = c.faq.map((x) => ({ ...x, answer: x.answer.replace(/href="(\/(?!guides\/)[^"]*)"/g, (_, path) => `href="${localePath(lang, path)}"`) }));
+
 const ms = new Intl.NumberFormat(FORMAT_TAG[lang], { maximumFractionDigits: 0 });
 const maxMs = Math.max(...RESULTS.map((r) => r.cpuMs));
 const setupNames = BENCHMARK_COPY[lang].setupNames;
 ---
 
-<BaseLayout title={t.home.title} metaTitle={t.home.metaTitle} rawTitle={true} fullWidth={true} lang={lang} faqItems={c.faq}>
+<BaseLayout title={t.home.title} metaTitle={t.home.metaTitle} rawTitle={true} fullWidth={true} lang={lang} faqItems={faq}>
 <div class="hl">
 
 <section class="hero-section hero-gradient hero-gradient-bg hl-hero">
@@ -61,6 +64,7 @@ const setupNames = BENCHMARK_COPY[lang].setupNames;
 				</button>
 			</div>
 			<HeroQuickstart lang={lang} />
+			<p class="hl-quick-note">{c.quickNote} {c.quickRelease}: <a href={`https://github.com/labsai/EDDI/releases/tag/${EDDI_LATEST_VERSION}`} target="_blank" rel="noopener">{EDDI_LATEST_VERSION}</a></p>
 		</div>
 		<a class="hl-shot hl-intro-shot" href={full[0].src} data-shot aria-label={`${c.enlarge}: ${c.heroShotAlt}`}>
 			<Image src={heroShot} alt={c.heroShotAlt} widths={[480, 720, 1100, 1600]} sizes="(min-width: 64rem) 40rem, 100vw" quality={85} loading="eager" fetchpriority="high" decoding="async" />
@@ -96,6 +100,7 @@ const setupNames = BENCHMARK_COPY[lang].setupNames;
 	<div class="hl-head">
 		<h2 id="hl-pillars">{c.pillarsTitle}</h2>
 		<p>{c.pillarsSubtitle}</p>
+		<p class="hl-shot-note">{c.shotNote}</p>
 	</div>
 	{pillars.map((p, i) => (
 		<div class="hl-row">
@@ -125,9 +130,9 @@ const setupNames = BENCHMARK_COPY[lang].setupNames;
 			<ul class="hl-bars" aria-labelledby="hl-chart">
 				{RESULTS.map((r) => (
 					<li class:list={{ own: r.id === 'eddi' }}>
-						<span class="hl-bar-name"><strong>{r.name}</strong>{r.id.startsWith('n8n') && <span> {setupNames[r.id].split(',')[0]}</span>}</span>
+						<span class="hl-bar-name"><strong>{r.name}</strong>{r.id.startsWith('n8n') && <span> {setupNames[r.id].split(/[,،，、]|ชุด/)[0].trim()}</span>}</span>
 						<span class="hl-track"><span style={`width:${((r.cpuMs / maxMs) * 100).toFixed(2)}%`}></span></span>
-						<span class="hl-bar-value">{ms.format(r.cpuMs)} ms</span>
+						<span class="hl-bar-value"><bdi dir="ltr">{ms.format(r.cpuMs)} ms</bdi></span>
 					</li>
 				))}
 			</ul>
@@ -164,7 +169,7 @@ const setupNames = BENCHMARK_COPY[lang].setupNames;
 
 <section class="hl-section hl-faq" aria-labelledby="hl-faq">
 	<div class="hl-head"><h2 id="hl-faq">{c.faqTitle}</h2></div>
-	{c.faq.map((x) => <details><summary><strong>{x.question}</strong></summary><p set:html={x.answer} /></details>)}
+	{faq.map((x) => <details><summary><strong>{x.question}</strong></summary><p set:html={x.answer} /></details>)}
 </section>
 
 <section class="hl-section hl-next" aria-labelledby="hl-next">
@@ -182,7 +187,7 @@ const setupNames = BENCHMARK_COPY[lang].setupNames;
 	<img alt="" />
 </dialog>
 </div>
-<DemoModal t={t} />
+<DemoModal t={t} closeLabel={c.close} />
 </BaseLayout>
 
 <style>
@@ -206,6 +211,8 @@ const setupNames = BENCHMARK_COPY[lang].setupNames;
 	.hl-intro-text { min-width: 0; }
 	.hl h1 { margin: 0 0 1.25rem; font-size: clamp(2.5rem, 4.6vw, 3.75rem); font-weight: 800; line-height: 1.1; color: var(--color-text); }
 	.hl .hl-tagline { margin: 0 0 1.75rem; font-size: 1.125rem; }
+	.hl .hl-quick-note { margin: 0.75rem 0 0; font-size: 0.875rem; }
+	.hl .hl-shot-note { margin-top: 0.75rem; font-size: 0.875rem; }
 	.hl-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
 	.hl .hl-logos { max-width: var(--hl-w); margin: 3.5rem auto 0; padding-top: 1.75rem; border-top: 1px solid var(--color-border); display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
 	.hl-logos a { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; text-align: center; text-decoration: none; font-size: 0.875rem; font-weight: 500; color: var(--color-text-muted); }
@@ -277,12 +284,15 @@ const setupNames = BENCHMARK_COPY[lang].setupNames;
 		.hl-row:nth-child(odd) .hl-row-text { order: 0; }
 		.hl-perf { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
 		.hl-map { grid-template-columns: minmax(0, 1fr); }
-		.hl .hl-map-link { padding: 0.75rem 0 0.75rem 2rem; text-align: center; }
+		.hl .hl-map-link { padding: 0.75rem 0; text-align: center; }
 		.hl-map-link::before { inset-inline: 50% auto; top: 0; bottom: 0; border-top: 0; border-inline-start: 2px solid var(--color-text-subtle); }
 		.hl-map-link::after { display: none; }
-		.hl-map-link span { position: relative; display: inline-block; margin-inline-start: -2rem; padding: 0.25rem 0.75rem; background: var(--color-bg); }
+		.hl-map-link span { position: relative; display: inline-block; padding: 0.25rem 0.75rem; background: var(--color-bg); }
 	}
 	@media (max-width: 40rem) {
+		/* global.css sets h2 to 1.25rem here, which is smaller than the h3 below it. */
+		.hl :global(h2) { font-size: 1.625rem !important; }
+		.hl-row h3 { font-size: 1.375rem; }
 		.hl-section { padding: 3rem 1rem; }
 		.hl-hero { padding: calc(var(--total-header-height, 6rem) + 2rem) 1rem 2rem; }
 		.hl-head { margin-bottom: 2rem; }
@@ -310,6 +320,7 @@ const setupNames = BENCHMARK_COPY[lang].setupNames;
 				e.preventDefault();
 				img.src = a.href;
 				img.alt = a.querySelector('img')?.alt ?? '';
+				dialog.setAttribute('aria-label', img.alt);
 				dialog.showModal();
 			}),
 		);

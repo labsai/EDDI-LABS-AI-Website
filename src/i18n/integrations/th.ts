@@ -7,7 +7,7 @@ import type { IntegrationsCopy } from './en';
 const copy: IntegrationsCopy = {
 	ui: {
 		title: 'การเชื่อมต่อ',
-		metaTitle: 'การเชื่อมต่อของ EDDI: Slack, อีเมล, MCP, OpenAPI, SAP, vector store และ Kubernetes',
+		metaTitle: 'การเชื่อมต่อของ EDDI: Slack, MCP, OpenAPI, SAP, RAG',
 		description:
 			'EDDI เชื่อมต่อกับ Slack, อีเมล, Open WebUI, Keycloak, MCP และ A2A, REST API ใดก็ได้ผ่าน OpenAPI, SAP ผ่าน API ของ SAP, vector store หกประเภท, Kubernetes, OpenShift และ Ollama อย่างไร ทุกหน้ามีการตั้งค่าจริงให้ดู',
 		heroTitle: 'EDDI',
@@ -185,9 +185,9 @@ const copy: IntegrationsCopy = {
 			],
 			steps: [
 				'รันตัวติดตั้งด้วย <code>--with-auth</code> ตัวติดตั้งจะเริ่ม Keycloak และนำเข้า realm <code>eddi</code> ในการบูตครั้งแรก',
-				'ตั้งรหัสผ่านให้ผู้ใช้ <code>eddi</code> ในคอนโซลผู้ดูแลระบบของ Keycloak realm ที่มาพร้อมกันไม่มีรหัสผ่าน',
-				'ลงชื่อเข้าใช้ Manager มอบบทบาทที่จำเป็นให้ผู้ใช้ และเพิ่มผู้อนุมัติใน <code>eddi-approver</code>',
-				'หากมีผู้ให้บริการระบุตัวตนอยู่แล้ว ให้ตั้งตัวแปร <code>QUARKUS_OIDC_*</code> (เปิดใช้ tenant, auth server URL, client id, client secret)',
+				'ลงชื่อเข้าใช้เป็น <code>eddi</code> ด้วยรหัสผ่านใช้ครั้งเดียวที่ตัวติดตั้งแสดง แล้วตั้งรหัสผ่านของคุณเองเมื่อเข้าสู่ระบบครั้งแรก บัญชีอื่นมาโดยไม่มีรหัสผ่าน',
+				'ในคอนโซลผู้ดูแลระบบของ Keycloak ให้มอบบทบาทที่จำเป็นแก่ผู้ใช้ และเพิ่มผู้อนุมัติใน <code>eddi-approver</code>',
+				'หากมีผู้ให้บริการระบุตัวตนอยู่แล้ว ให้ตั้งตัวแปร <code>QUARKUS_OIDC_*</code> (เปิดใช้ tenant, auth server URL, client id) EDDI แค่ตรวจสอบโทเค็น จึงไม่ต้องใช้ client secret โทเค็นต้องมี audience <code>eddi-backend</code> และบทบาทจะอ่านจาก <code>realm_access/roles</code> เว้นแต่คุณกำหนดพาธอื่น Manager เข้าสู่ระบบผ่าน public client ที่มี id <code>eddi-frontend</code> และต้องใช้ <code>EDDI_KEYCLOAK_PUBLIC_URL</code> ซึ่งเป็นที่อยู่ Keycloak ที่เบราว์เซอร์ใช้',
 				'ในการเรียก HTTP ใช้ <code>${caller:token}</code> เพื่อเรียก API ด้วยโทเค็นของผู้ใช้ที่ลงชื่อเข้าใช้เอง แทนที่จะใช้ข้อมูลรับรองร่วมกันชุดเดียว',
 			],
 			captions: [
@@ -200,7 +200,7 @@ const copy: IntegrationsCopy = {
 				'เมื่อใช้ <code>${caller:token}</code> ร่องรอยการตรวจสอบจะบันทึกผู้ใช้จริง ข้อมูลรับรองแบบคงที่ที่ใช้ร่วมกันจะทำให้ทุกการกระทำรวมเป็นผู้กระทำคนเดียว',
 			],
 			goodToKnow: [
-				'การยืนยันตัวตนเป็นทางเลือกและปิดเป็นค่าเริ่มต้น Keycloak คือสิ่งที่ตัวติดตั้งจัดเตรียมให้ ผู้ให้บริการ OIDC รายอื่นใช้การตั้งค่าเดียวกัน แต่บางรายละเอียด (เช่น token endpoint ที่ประกาศสำหรับ A2A) จะสมมติเส้นทางแบบ Keycloak หากคุณไม่ได้กำหนดเอง',
+				'การยืนยันตัวตนเป็นทางเลือกและปิดเป็นค่าเริ่มต้น Keycloak คือสิ่งที่ตัวติดตั้งจัดเตรียมให้ และการเข้าสู่ระบบของ Manager ต้องใช้ Keycloak ผู้ให้บริการ OIDC รายอื่นออกโทเค็น API ได้ หรืออยู่หลัง Keycloak ในฐานะ identity provider และบางรายละเอียด (เช่น token endpoint ที่ประกาศสำหรับ A2A) จะสมมติเส้นทางแบบ Keycloak หากคุณไม่ได้กำหนดเอง',
 				'การนำเข้า realm ที่มาพร้อมกันเกิดขึ้นครั้งเดียว การแก้ไข JSON ภายหลังจะไม่ส่งผลต่อ Keycloak ที่กำลังทำงานอยู่',
 			],
 		},
@@ -341,7 +341,7 @@ const copy: IntegrationsCopy = {
 			],
 			governance: [
 				'รูปแบบการอนุมัติระบุได้ว่าเครื่องมือเรียกอะไร (<code>http.post:*</code>) ซึ่งยังถูกต้องแม้ operationId เปลี่ยน',
-				'แพลตฟอร์มป้องกันการเรียกขาออกจาก SSRF และ path traversal',
+				'การเรียกไปยังที่อยู่ cloud metadata ถูกบล็อกเสมอ หากต้องการบล็อกที่อยู่ private ด้วย ให้ตั้ง <code>eddi.security.ssrf-protection.enabled=true</code>',
 				'ผ่าน REST, <code>setup-api</code> รับ <code>hitlConfig</code> ได้ จึงจัดเตรียมเอเจนต์ที่มีเครื่องมือเขียนอยู่หลังประตูอนุมัติตั้งแต่เวอร์ชันแรก เครื่องมือ MCP ตั้งค่านี้ไม่ได้',
 				'การตัดสินถูกบันทึกลงในบัญชีตรวจสอบ',
 			],
@@ -368,7 +368,7 @@ const copy: IntegrationsCopy = {
 				'การเขียนรอคนอนุมัติ การอ่านผ่านไปได้',
 			],
 			governance: [
-				'การเขียนถูกพักไว้รอการอนุมัติ และการตัดสินถูกบันทึกในบัญชีตรวจสอบแบบเพิ่มต่อท้ายอย่างเดียวที่ลงลายเซ็น HMAC',
+				'การเขียนถูกพักไว้รอการอนุมัติ และการตัดสินใจถูกบันทึกใน audit ledger แบบเพิ่มต่อท้ายได้อย่างเดียว รายการจะลงลายเซ็น HMAC เมื่อกำหนด signing key แล้ว',
 				'ข้อมูลรับรองอยู่ในคลังความลับ และไม่ปรากฏในการตั้งค่าของเอเจนต์หรือไฟล์ส่งออก',
 				'รายการอนุญาตของ endpoint ทำให้การดำเนินการ SAP ที่ไม่ได้ประกาศไว้เรียกไม่ได้ ไม่ว่าผู้ใช้จะพิมพ์อะไร',
 			],
@@ -524,8 +524,8 @@ const copy: IntegrationsCopy = {
 			],
 			captions: [
 				'EDDI และ MongoDB ในคำสั่งเดียว pod จะรอจนกว่า Secret eddi-secrets จะมีอยู่',
-				'การติดตั้งด้วย Helm พร้อม master key ของคลังที่สร้างให้',
-				'Helm values ที่สลับที่เก็บข้อมูลเป็น PostgreSQL',
+				'การติดตั้งด้วย Helm จากการ clone repository ของ EDDI พร้อม vault master key และรหัสผ่าน MongoDB ที่สร้างให้ การตั้งค่า allow สองรายการจะปิดข้อกำหนดให้เข้าสู่ระบบ จึงควรใช้ผ่าน port-forward เท่านั้น สำหรับสิ่งที่คนอื่นเข้าถึงได้ ให้เปิด OIDC แทน',
+				'Helm values ที่สลับที่เก็บข้อมูลเป็น PostgreSQL chart ยังต้องการ <code>postgres.password</code> ด้วย',
 			],
 			governance: [
 				'ไม่มี manifest ใดเขียน Secret ของ master key ดังนั้นการ apply ซ้ำจะไม่แทนที่ key ที่ใช้งานอยู่ จนทำให้ความลับเดิมถอดรหัสไม่ได้',
@@ -538,29 +538,26 @@ const copy: IntegrationsCopy = {
 			],
 		},
 		openshift: {
-			summary: 'EDDI มีคอนเทนเนอร์อิมเมจที่ผ่านการรับรองจาก Red Hat สร้างบน UBI 10 ซึ่งรันแบบ non-root บน OpenShift 4.12 ขึ้นไป พร้อม Operator สำหรับ OperatorHub',
+			summary: 'EDDI มีคอนเทนเนอร์อิมเมจที่ผ่านการรับรองจาก Red Hat สร้างบน UBI 10 ซึ่งรันแบบ non-root บน OpenShift 4.12 ขึ้นไป ติดตั้งด้วย Helm chart',
 			gets: [
 				'อิมเมจที่ผ่านการรับรองจาก Red Hat',
 				'รันแบบ non-root ด้วย UID 185 บนฐาน UBI 10 พร้อม OpenJDK 25',
-				'Operator ที่สร้างอินสแตนซ์ EDDI และ route จาก custom resource',
+				'Helm chart เดียวกับบนคลัสเตอร์ Kubernetes ใดก็ได้ พร้อม MongoDB หรือ PostgreSQL',
 				'ตรวจสอบการรับรองใน CI ด้วย Red Hat preflight',
 			],
 			steps: [
-				'บน OpenShift 4.12 ขึ้นไป เปิด OperatorHub และติดตั้ง EDDI Operator',
-				'สร้างอินสแตนซ์ <code>Eddi</code> จาก Installed Operators พร้อมขนาดและพื้นที่จัดเก็บสำหรับ MongoDB',
-				'Operator จะสร้าง route ให้โดยอัตโนมัติ',
+				'บน OpenShift 4.12 ขึ้นไป ติดตั้ง Helm chart จาก repository ของ EDDI',
+				'เลือก MongoDB หรือ PostgreSQL ใน Helm values',
+				'เมื่อเปิดการยืนยันตัวตนแล้ว ให้สร้าง route ไปยังบริการ <code>eddi</code>',
 				'เพิ่มการยืนยันตัวตนและความลับเหมือนบนคลัสเตอร์อื่นทั่วไป',
 			],
-			captions: ['custom resource Eddi จากเอกสาร'],
+			captions: ['การติดตั้งด้วย Helm พร้อมรหัสผ่านที่สร้างให้และไม่มีการเข้าสู่ระบบ สำหรับใช้ผ่าน port-forward เท่านั้น สำหรับสิ่งที่คนอื่นเข้าถึงได้ ให้เปิด OIDC แทน'],
 			governance: [
 				'คอนเทนเนอร์รันด้วยผู้ใช้ที่ไม่ใช่ root และอิมเมจมีไฟล์ใบอนุญาตของบุคคลที่สามรวมอยู่',
 				'ทุกรุ่นที่ออกถูกตรวจสอบกับข้อกำหนดการรับรองของ Red Hat ใน CI',
 				'การเริ่มระบบแบบ production ยังคงต้องใช้ OIDC เว้นแต่คุณเลือกยกเว้นอย่างชัดเจน',
 			],
-			goodToKnow: [
-				'Operator กำลังถูกปรับปรุงสำหรับ EDDI 6 เพื่อรองรับทั้ง MongoDB และ PostgreSQL เส้นทาง Kubernetes ทั่วไปใช้ได้กับคลัสเตอร์ที่เป็นไปตามมาตรฐานทุกชนิด',
-				'โฮสต์ RHEL 8 ไม่รองรับอิมเมจ UBI 10 ต้องใช้ RHEL 9 ขึ้นไป',
-			],
+			goodToKnow: ['มี EDDI Operator อยู่ใน OperatorHub แต่ครอบคลุมเฉพาะ MongoDB และยังไม่ได้ตรวจสอบกับ EDDI 6 สำหรับ EDDI 6 ให้ใช้ Helm chart', 'chart รัน pod ด้วย user ID แบบตายตัว ซึ่งนโยบายความปลอดภัยเริ่มต้นของ OpenShift จะปฏิเสธ ให้อนุญาต ID เหล่านั้นสำหรับ service account เช่น ด้วย security context constraint <code>nonroot-v2</code>', 'โฮสต์ RHEL 8 ไม่รองรับอิมเมจ UBI 10 ต้องใช้ RHEL 9 ขึ้นไป'],
 		},
 		ollama: {
 			summary: 'รันโมเดลในเครื่องด้วย Ollama และเก็บพรอมต์กับเอกสารไว้บนฮาร์ดแวร์ของคุณเอง สำหรับการติดตั้งแบบ on-premises และ air-gapped',

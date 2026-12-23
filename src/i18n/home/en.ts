@@ -1,6 +1,7 @@
 /**
- * Copy for the homepage (HomeLanding.astro). English is the source. Until the other locales
- * have a file here, they keep the previous homepage (HomeContent.astro).
+ * Copy for the homepage (HomeLanding.astro). English is the source. Every other
+ * locale has a file with the same keys. Links to pages of this site are written without a locale:
+ * HomeLanding.astro adds it where the page exists in that language.
  *
  * Writing rules: say what is on by default and what has to be switched on, and leave other
  * products out of it. Benchmark figures come from src/data/eddi-benchmark.ts.
@@ -15,6 +16,9 @@ export const en = {
 	heroHighlight: 'Management System',
 	heroTagline: `Run teams of AI agents on your own infrastructure, limit what they may do, put a person in front of the decisions that matter, and keep a record of every step. Open source and self-hosted.`,
 	heroShotAlt: 'EDDI Manager showing a group of agents discussing whether to expand into the European market, with the phases of the discussion, two shared documents and a table of proposals',
+	quickNote: 'Needs Docker. Starts without login and is reachable only from your own computer.',
+	quickRelease: 'Current version',
+	shotNote: 'Screenshots: EDDI Manager 6.7 with sample data.',
 	enlarge: 'Enlarge screenshot',
 	close: 'Close',
 
@@ -23,13 +27,13 @@ export const en = {
 	pillars: {
 		run: {
 			title: 'Run',
-			text: `Agents work alone or as a team, with any of ${LLM_PROVIDERS} model providers or with local models. Everything runs on your own servers, from one Docker container to Kubernetes and OpenShift.`,
+			text: `Agents work alone or as a team, with any of ${LLM_PROVIDERS} model providers or with local models. Everything runs on your own servers, from Docker Compose on one machine to Kubernetes and OpenShift.`,
 			link: 'How agents work together',
 			alt: 'EDDI Manager agents page with a card for each agent, such as IT Helpdesk Bot, Support Agent and FAQ Agent, and where it is deployed',
 		},
 		limit: {
 			title: 'Limit',
-			text: 'An agent has only the tools its configuration grants. It cannot run code: there is no eval and no script engine. You can set limits per day and per minute, and a monthly budget. Once it is spent, EDDI stops calling the model.',
+			text: 'An agent has only the tools its configuration grants. EDDI itself runs no code written by a user or a model: there is no eval and no script engine. With quotas switched on, you set limits per day and per minute, and a monthly budget based on the model prices you enter. Once the budget is used up, EDDI refuses further turns.',
 			link: 'How security works',
 			alt: 'EDDI Manager quotas page with limits for conversations, API calls and monthly cost, next to the current usage',
 		},
@@ -66,7 +70,7 @@ export const en = {
 	worksPoint: `Your assistant can also build and run agents: EDDI has ${MCP_TOOLS} MCP tools to create, test and operate them. Configuration changes are saved as new versions, so you can review them or roll them back.`,
 	worksLink: 'How the MCP server works',
 
-	trustTitle: 'Open, Tested and Certified',
+	trustTitle: 'Open and Tested',
 	trust: [
 		{ value: 'Apache 2.0', label: 'open-source licence', href: 'https://github.com/labsai/EDDI/blob/main/LICENSE' },
 		{ value: TESTS, label: 'automated tests', href: 'https://github.com/labsai/EDDI/actions/workflows/ci.yml' },
@@ -86,7 +90,7 @@ export const en = {
 	faq: [
 		{
 			question: 'What is EDDI?',
-			answer: `EDDI is an open-source AI agent management system that you run on your own servers. You describe agents in JSON configuration instead of code, and EDDI runs them, limits them and records what they do. It comes with a management UI (the EDDI Manager), REST APIs, conversation storage, login through OpenID Connect, an audit ledger and ${MCP_TOOLS} MCP tools.`,
+			answer: `EDDI is an open-source AI agent management system that you run on your own servers. You describe agents in JSON configuration instead of code, and EDDI runs them, limits them and records what they do. It comes with a management UI (the EDDI Manager), REST APIs, conversation storage, optional login, an audit ledger and ${MCP_TOOLS} MCP tools.`,
 		},
 		{
 			question: 'How is EDDI different from AI libraries and frameworks?',
@@ -94,7 +98,7 @@ export const en = {
 		},
 		{
 			question: 'Is EDDI ready for production?',
-			answer: 'Yes. It runs on MongoDB or PostgreSQL, supports login and roles through OpenID Connect (Keycloak and others), and scales to several instances with NATS JetStream. The quick install is meant for trying it out: before others can reach it, switch on login, set a vault key and read the <a href="https://docs.labs.ai" target="_blank" rel="noopener">documentation</a> on security.',
+			answer: 'Yes. It runs on MongoDB or PostgreSQL, supports login and roles through Keycloak, which can also connect your existing identity provider, and scales to several instances with NATS JetStream. The quick install is meant for trying it out: before others can reach it, switch on login, set a vault key and follow the <a href="/guides/secure-eddi-with-keycloak-oidc/">guide to securing EDDI</a>.',
 		},
 		{
 			question: 'How does EDDI compare to Flowise or n8n?',
@@ -110,11 +114,11 @@ export const en = {
 		},
 		{
 			question: 'Does EDDI work with Open WebUI and other OpenAI clients?',
-			answer: 'Yes. EDDI has an OpenAI-compatible <code>/v1</code> API that presents your agents as models, so Open WebUI, the <code>openai</code> SDK, LangChain and LiteLLM can talk to them. Approval gates still apply. The API is off by default and has its own API keys.',
+			answer: 'Yes. EDDI has an OpenAI-compatible <code>/v1</code> API that presents your agents as models, so Open WebUI, the <code>openai</code> SDK, LangChain and LiteLLM can talk to them. Approval gates still apply. The API is off by default and is protected by its own API key or by OpenID Connect tokens.',
 		},
 		{
 			question: 'Can several users and teams share one EDDI?',
-			answer: 'Yes. Workspaces give every agent and configuration an owner, a personal or team space, and sharing at use, view, edit or own level. Agents can call external systems with a shared key or with each user\'s own account. Workspaces are optional, and existing agents stay available when you switch them on.',
+			answer: 'Yes. Workspaces give every agent and configuration an owner, a personal or team space, and sharing at use, view, edit or own level. Agents can call external systems with a shared key or with each user\'s own account. Workspaces are off by default and need login. Existing agents stay available when you switch them on.',
 		},
 		{
 			question: 'Is EDDI related to "Eddie AI" or other products named "Eddy"?',

@@ -100,6 +100,7 @@ const localeData = Object.fromEntries(
 		var dismissBtn = document.getElementById('lang-suggestion-dismiss');
 
 		textEl.textContent = nativeName + '?';
+		textEl.dir = 'auto';
 		switchBtn.textContent = nativeName;
 		switchBtn.href = switchUrl;
 
