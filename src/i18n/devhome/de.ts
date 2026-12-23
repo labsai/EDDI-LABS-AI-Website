@@ -22,7 +22,7 @@ const copy: DevHomeCopy = {
 		shotLabel: 'Manager-Screenshot',
 		shotAlts: {
 			rule: 'EDDI Manager: Detailseite eines Agents mit Umgebungen und Workflow',
-			llm: 'EDDI Manager: der LLM-Task-Editor mit Anbieter, Auslöse-Aktionen und System-Prompt',
+			llm: 'EDDI Manager: der LLM-Task-Editor mit Anbieter, Beschreibung und Auslöse-Aktionen',
 		},
 		example: 'Beispiel zur Veranschaulichung',
 		card: {

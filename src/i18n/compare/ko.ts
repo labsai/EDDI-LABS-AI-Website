@@ -18,7 +18,7 @@ const copy: CompareCopy = {
 		asOfNote: '다른 도구에 대한 내용은 2026년 10월 기준으로 공식 문서와 저장소를 확인한 것입니다. 이러한 프로젝트는 변화가 빠르므로, 결정하기 전에 해당 벤더에서 최신 동작을 확인하세요.',
 		backToHub: '전체 비교',
 		hubTitle: 'EDDI 비교: Dify, CrewAI, LangGraph, Microsoft Agent Framework, n8n 등',
-		hubMetaTitle: 'EDDI vs. Dify, CrewAI, LangGraph, Microsoft Agent Framework, n8n, Flowise, Rasa',
+		hubMetaTitle: 'EDDI vs. LangGraph, CrewAI, Dify, n8n 등',
 		hubDescription: 'EDDI와 Dify, CrewAI, LangChain 및 LangGraph, Microsoft Agent Framework(AutoGen 및 Semantic Kernel), n8n, Flowise, Rasa를 일대일로 균형 있게 비교합니다. 상대 도구가 더 나은 선택인 경우도 포함합니다.',
 		hubIntro: '각 페이지는 EDDI를 하나의 대안과 동일한 기준(아키텍처, 거버넌스, 라이선스, 운영)으로 비교합니다. 상대 도구가 더 나은 선택인 경우와, 옮기기로 결정했을 때의 마이그레이션 방법을 솔직하게 설명합니다.',
 		hubReadMore: '비교 읽기',
@@ -48,7 +48,7 @@ const copy: CompareCopy = {
 			tableHeaders: { dimension: '항목', them: 'LangChain / LangGraph', eddi: 'EDDI' },
 			rows: [
 				{ dimension: '형태', them: '애플리케이션에 가져와 쓰는 라이브러리', eddi: '배포 가능한 미들웨어, Docker가 동작하는 곳이면 어디서나 실행' },
-				{ dimension: '오케스트레이션 로직', them: '저장소에 있는 Python 또는 TypeScript 그래프', eddi: 'JSON 구성과 결정론적 behavior rules, 재배포 없이 변경' },
+				{ dimension: '오케스트레이션 로직', them: '저장소에 있는 Python 또는 TypeScript 그래프', eddi: 'JSON 구성과 결정론적 behavior rules, 서버를 다시 빌드하거나 재시작하지 않고 변경' },
 				{ dimension: 'Human in the loop', them: 'Interrupt로 상태를 검사하고 수정할 수 있으며, 승인 UI와 정책은 직접 구축', eddi: '턴, 도구 호출, 그룹 단계에 대한 게이트와 타임아웃 정책, Manager 및 Slack 승인' },
 				{ dimension: '내구성', them: '직접 구성하는 영속성을 갖춘 내구성 있는 실행', eddi: '플랫폼이 영속화하는 대화 메모리와 AWAITING_HUMAN 같은 명시적 상태' },
 				{ dimension: 'REST API와 라우팅', them: '직접 구축하거나 LangSmith Deployment에서 호스팅', eddi: '기본 제공, 그리고 OpenAPI 3.1, A2A 프로토콜, SSE 스트리밍' },
@@ -56,8 +56,8 @@ const copy: CompareCopy = {
 				{ dimension: '비개발자용 인터페이스', them: '직접 구축 (LangSmith Studio는 개발자를 대상으로 함)', eddi: 'EDDI Manager, 11개 언어를 지원하는 프로덕션급 React UI' },
 				{ dimension: '시크릿 관리', them: '직접 구축하거나 vault를 가져옴', eddi: '내장 AES-256-GCM Secrets Vault, ${vault:key}로 참조' },
 				{ dimension: '관측성', them: 'LangSmith(상용) 또는 직접 구성한 계측', eddi: 'Prometheus 메트릭과 자동 프로비저닝되는 Grafana 대시보드' },
-				{ dimension: '감사 및 규정 준수', them: '직접 구축', eddi: `HMAC 서명, 추가 전용, 순번 검증을 거치는 감사 원장, 정보 주체 권리 API, ${FRAMEWORKS}개 프레임워크 대응` },
-				{ dimension: '반복 개선 루프', them: '코드 변경, 리뷰, 테스트, 배포', eddi: 'UI 또는 API에서 구성 변경, 즉시 적용' },
+				{ dimension: '감사 및 규정 준수', them: '직접 구축', eddi: `추가 전용, 순번 검증 감사 원장, 서명 키를 설정하면 HMAC 서명. 정보 주체 권리 API, ${FRAMEWORKS}개 프레임워크 가이드` },
+				{ dimension: '반복 개선 루프', them: '코드 변경, 리뷰, 테스트, 배포', eddi: 'UI 또는 API에서 구성을 변경한 뒤 새 버전을 배포. 서버는 계속 실행' },
 				{ dimension: '제어의 상한', them: '없음. 코드로 표현할 수 있는 것은 모두 가능', eddi: '구성이 표현할 수 있는 범위로 제한됨, 의도된 설계' },
 			],
 			betterThemTitle: 'LangChain과 LangGraph가 더 나은 선택인 경우',
@@ -72,7 +72,7 @@ const copy: CompareCopy = {
 			betterEddi: [
 				'Day 2 운영 목록이 제품을 만드는 대신 팀이 하고 있는 작업이라는 점이 눈에 들어옵니다.',
 				'프롬프트 엔지니어와 운영 담당자가 풀 리퀘스트 없이 에이전트 동작을 바꿔야 합니다.',
-				'여러 팀이나 고객이 하나의 배포를 공유하며 격리, 쿼터, 비용 귀속이 필요합니다.',
+				'여러 팀이나 고객이 하나의 배포를 공유하며 워크스페이스, 쿼터, 비용 귀속이 필요합니다(워크스페이스와 쿼터는 구성에서 켭니다).',
 				'조달 부서가 출시 전에 감사 추적, 데이터 레지던시, 프레임워크 적용 범위에 대한 답을 요구합니다.',
 				'오케스트레이션 계층이 직접 유지하는 코드베이스가 아니라 업그레이드하는 의존성이기를 원합니다.',
 			],
@@ -108,7 +108,7 @@ const copy: CompareCopy = {
 				{
 					question: '구성은 코드보다 덜 강력한가요?',
 					answer:
-						'그렇습니다. 그리고 이 거래는 의도된 것입니다. 구성은 코드가 표현할 수 있는 모든 것을 표현할 수 없습니다. 그 대가로 재배포 없는 변경, 비엔지니어도 검토할 수 있는 동작, 보안 리뷰에서 방어해야 할 런타임 코드 실행이 없다는 점을 얻습니다. 코드가 제공하는 상한이 필요하다면 라이브러리를 사용하세요.',
+						'그렇습니다. 그리고 이 트레이드오프는 의도된 것입니다. 구성은 코드가 표현할 수 있는 모든 것을 표현하지는 못합니다. 그 대신 다시 빌드하거나 재시작하지 않는 변경, 비엔지니어도 검토할 수 있는 동작, 보안 리뷰에서 방어해야 할 런타임 코드 실행이 없다는 점을 얻습니다. 코드만큼의 표현력이 필요하다면 라이브러리를 사용하세요.',
 				},
 				{
 					question: 'LangChain을 유지하면서 EDDI도 쓸 수 있나요?',
@@ -143,7 +143,7 @@ const copy: CompareCopy = {
 				{ dimension: 'Human in the loop', them: '워크플로 수준의 human-in-the-loop 제어', eddi: '세 수준의 게이트: 턴(PAUSE_CONVERSATION), 도구 호출(toolApprovals), 그룹 단계, 타임아웃 정책 포함' },
 				{ dimension: '멀티 에이전트 패턴', them: '코드로 구현하는 순차, 동시, 핸드오프, 그룹 협업', eddi: '7가지 스타일(라운드 테이블, 동료 검토, devil\'s advocate, Delphi, 토론, 태스크 포스, 협상)의 그룹 토론, 기록되는 결정과 반대 의견' },
 				{ dimension: '상태와 복구', them: '워크플로 런타임의 체크포인팅과 타임 트래블', eddi: '플랫폼이 영속화하는 대화 메모리, AWAITING_HUMAN 같은 명시적 상태' },
-				{ dimension: '관측성과 감사', them: 'OpenTelemetry 추적과 미들웨어 훅, 데이터를 어디로 보낼지는 사용자에게 달려 있음', eddi: 'Prometheus 메트릭과 검증 엔드포인트를 갖춘 HMAC 서명, 추가 전용, 순번 검증 감사 원장' },
+				{ dimension: '관측성과 감사', them: 'OpenTelemetry 추적과 미들웨어 훅, 데이터를 어디로 보낼지는 사용자에게 달려 있음', eddi: 'Prometheus 메트릭과 추가 전용, 순번 검증 감사 원장, 서명 키를 설정하면 HMAC 서명, 검증 엔드포인트 제공' },
 				{ dimension: '시크릿과 ID', them: '사용 중인 플랫폼의 메커니즘(예: Azure 서비스)', eddi: '내장 AES-256-GCM Secrets Vault, eddi-admin 및 eddi-approver 역할을 갖춘 선택적 Keycloak/OIDC' },
 				{ dimension: '생태계 적합성', them: 'Foundry 호스팅 에이전트를 포함한 Microsoft 및 Azure와의 깊은 통합', eddi: `벤더 중립: ${LLM_PROVIDERS}개 LLM 제공자, Ollama 또는 Jlama를 통한 로컬 모델, ${MCP_TOOLS}개 MCP 도구` },
 			],
@@ -159,7 +159,7 @@ const copy: CompareCopy = {
 			betterEddi: [
 				'에이전트 동작이 검토자가 읽고 재빌드 없이 환경 간에 승격할 수 있는 구성이어야 합니다.',
 				'보안 리뷰에서 추론 시점에 어떤 코드가 실행되는지 물을 것이고, 플랫폼에는 없다는 답을 원합니다.',
-				'턴, 도구 호출, 그룹 단계 수준에서 승인이 존재해야 하며, 누가 무엇을 결정했는지 서명된 기록이 있어야 합니다.',
+				'턴, 도구 호출, 그룹 단계 수준의 승인이 있어야 하고, 누가 무엇을 결정했는지 기록이 남아야 합니다.',
 				'SDK를 중심으로 조립하는 대신 바로 쓸 수 있는 Manager UI, 시크릿 vault, API, 감사 원장이 필요합니다.',
 				'클라우드 중립을 유지하고 싶습니다: Kubernetes, OpenShift, 온프레미스 또는 로컬 모델을 쓰는 에어갭 환경.',
 			],
@@ -206,7 +206,7 @@ const copy: CompareCopy = {
 				'멀티 에이전트 시스템에서 EDDI와 CrewAI의 비교: Python의 역할 기반 crew와 flow 대 배포 가능한 플랫폼의 Config-as-Code, 코드 실행, Human-in-the-Loop, 거버넌스, 그리고 CrewAI가 더 나은 도구인 경우.',
 			summary: 'Python의 역할 기반 crew와 flow 대 플랫폼에서 통제되는 멀티 에이전트 구성.',
 			verdict:
-				'역할을 맡은 에이전트들이 하나의 작업에서 협업하도록 코드로 정의하고 조정하려는 Python 팀이라면 <strong>CrewAI</strong>를 고르세요. 멀티 에이전트 작업이 통제된 서비스로 실행되어야 한다면, 즉 LLM 주위의 결정론적 규칙, 승인 게이트, 서명된 감사 추적을 코딩이 아닌 구성으로 갖추어야 한다면 <strong>EDDI</strong>를 고르세요.',
+				'역할을 맡은 에이전트들이 하나의 작업에서 협업하도록 코드로 정의하고 조정하려는 Python 팀이라면 <strong>CrewAI</strong>를 고르세요. 멀티 에이전트 작업이 통제된 서비스로 실행되어야 한다면, 즉 LLM 주위의 결정론적 규칙, 승인 게이트, 감사 원장을 코딩이 아닌 구성으로 갖추어야 한다면 <strong>EDDI</strong>를 고르세요.',
 			whatItIsTitle: 'CrewAI란',
 			whatItIs:
 				'CrewAI는 에이전트, 태스크, crew, flow, 도구를 위한 자체 기본 요소를 갖춘 MIT 라이선스의 독립형 Python 프레임워크입니다. Crew는 하나의 작업에서 자율적으로 협업하는 역할 기반 에이전트 팀입니다. Flow는 실행 경로, 상태, 분기를 정밀하게 제어할 수 있는 이벤트 기반 워크플로입니다. 이 프로젝트는 실행 중 사람의 입력을 지원하며, 상용 CrewAI AMP Suite는 관리형 배포, 관측성, 거버넌스, 지원을 위한 컨트롤 플레인을 더합니다.',
@@ -222,9 +222,9 @@ const copy: CompareCopy = {
 				{ dimension: '제어 흐름', them: '에이전트가 런타임에 협업을 결정하며, Flow가 코드로 명시적 분기를 추가', eddi: '결정론적 behavior rules가 다음 동작을 선택하고, 그룹 스타일이 단계를 정의' },
 				{ dimension: '코드 실행', them: 'crewai-tools에서 코드 인터프리터 도구가 제거되었고 에이전트 수준 코드 실행은 더 이상 권장되지 않으며, 문서는 E2B나 Modal 같은 전용 샌드박스를 권장', eddi: '플랫폼에 런타임 eval() 또는 코드 실행 없음, 로직은 선언되거나 MCP 도구 또는 HTTP 호출 뒤에 있음' },
 				{ dimension: 'Human in the loop', them: '실행 중 사람의 입력 지원', eddi: '턴, 도구 호출, 그룹 단계에 대한 게이트, 타임아웃 정책, Manager, REST, MCP 또는 Slack에서의 승인' },
-				{ dimension: '멀티 에이전트 패턴', them: '코드로 구현하는 Crew 프로세스와 Flow', eddi: '7가지 스타일과 사용자 정의 스타일의 그룹 토론, 기록되는 결정, 집계, 반대 의견, 서명된 트랜스크립트 항목' },
+				{ dimension: '멀티 에이전트 패턴', them: '코드로 구현하는 Crew 프로세스와 Flow', eddi: '7가지 스타일과 사용자 정의 스타일의 그룹 토론, 기록되는 결정, 집계, 반대 의견, 서명할 수 있는 트랜스크립트 항목' },
 				{ dimension: '관리와 거버넌스', them: '상용 AMP Suite의 추적 및 거버넌스를 갖춘 컨트롤 플레인', eddi: '오픈소스 빌드에 포함된 Manager UI, 시크릿 vault, 선택적 Keycloak/OIDC, 감사 원장' },
-				{ dimension: '감사 추적', them: '컨트롤 플레인 또는 자체 도구를 통한 추적과 관측성', eddi: 'HMAC 서명, 추가 전용, 순번 검증 원장, GET /auditstore/verify/{conversationId}' },
+				{ dimension: '감사 추적', them: '컨트롤 플레인 또는 자체 도구를 통한 추적과 관측성', eddi: '추가 전용, 순번 검증 감사 원장, 서명 키를 설정하면 HMAC 서명. GET /auditstore/verify/{conversationId}' },
 				{ dimension: '모델', them: 'Python에서 다양한 제공자 지원', eddi: `${LLM_PROVIDERS}개 LLM 제공자와 Ollama 또는 Jlama를 통한 로컬 모델` },
 			],
 			betterThemTitle: 'CrewAI가 더 나은 선택인 경우',
@@ -238,7 +238,7 @@ const copy: CompareCopy = {
 			betterEddiTitle: 'EDDI가 더 나은 선택인 경우',
 			betterEddi: [
 				'멀티 에이전트 동작이 검토할 수 있을 만큼 예측 가능해야 합니다: 자유로운 자율성이 아니라 이름 있는 단계, 기록된 결정, 규칙.',
-				'사람이 특정 도구 호출이나 그룹 단계를 승인해야 하고, 그 결정이 서명된 원장에 기록되어야 합니다.',
+				'사람이 특정 도구 호출이나 그룹 단계를 승인해야 하고, 그 결정이 감사 원장에 기록되어야 합니다.',
 				'거버넌스, 관리 UI, 감사를 별도의 상용 티어가 아니라 오픈소스 빌드에서 쓰고 싶습니다.',
 				'보안 리뷰에서 추론 시점에 어떤 코드가 실행되는지 물을 것이고, 플랫폼이 아무것도 실행하지 않기를 원합니다.',
 				'비엔지니어가 풀 리퀘스트 없이 에이전트 동작을 바꿔야 합니다.',
@@ -304,8 +304,8 @@ const copy: CompareCopy = {
 				{ dimension: 'RAG', them: '문서 추출을 갖춘 내장 지식 파이프라인', eddi: `${EMBEDDING_PROVIDERS}개 임베딩 제공자, ${VECTOR_STORES}개 벡터 스토어, 그리고 인프라가 필요 없는 httpCall RAG` },
 				{ dimension: '멀티 에이전트', them: '캔버스에서 에이전트와 워크플로 노드를 조합', eddi: '7가지 스타일의 그룹 토론, 기록되는 결정과 반대 의견, 단계별 선택적 사람 승인' },
 				{ dimension: 'ID와 접근', them: '워크스페이스, Dify Enterprise를 통한 SSO와 RBAC', eddi: '오픈소스 빌드에서 eddi-admin 및 eddi-approver 역할을 갖춘 선택적 Keycloak/OIDC' },
-				{ dimension: '관측성과 감사', them: '로그와 모니터링, Langfuse, Opik, Arize Phoenix와의 통합', eddi: 'Prometheus 메트릭과 HMAC 서명, 추가 전용, 순번 검증 감사 원장' },
-				{ dimension: '배포', them: 'Dify Cloud, Docker Compose, 요청 시 Enterprise', eddi: 'Docker, Helm, Kustomize, OpenShift (Red Hat 인증 이미지, OperatorHub를 통한 Operator)' },
+				{ dimension: '관측성과 감사', them: '로그와 모니터링, Langfuse, Opik, Arize Phoenix와의 통합', eddi: 'Prometheus 메트릭과 추가 전용, 순번 검증 감사 원장, 서명 키를 설정하면 HMAC 서명' },
+				{ dimension: '배포', them: 'Dify Cloud, Docker Compose, 요청 시 Enterprise', eddi: 'Docker, Helm, Kustomize, OpenShift (Red Hat 인증 이미지)' },
 			],
 			betterThemTitle: 'Dify가 더 나은 선택인 경우',
 			betterThem: [
@@ -319,7 +319,7 @@ const copy: CompareCopy = {
 			betterEddi: [
 				'법무팀이 하나의 배포에서 많은 테넌트나 고객에게 서비스하는 경우를 포함해 조건 없는 Apache 2.0 라이선스를 요구합니다.',
 				'보안 리뷰가 샌드박스 여부와 관계없이 자동화 플랫폼 내부의 코드 실행을 금지합니다.',
-				'특정 도구 호출이나 그룹 단계에 사람의 결정이 필요하며, 이를 서명된 원장에 기록해야 합니다.',
+				'특정 도구 호출이나 그룹 단계에 사람의 결정이 필요하며, 이를 감사 원장에 기록해야 합니다.',
 				'에이전트 동작을 구성으로서 버전 관리하고, diff하고, 환경 간에 승격해야 합니다.',
 				'Kubernetes, OpenShift 또는 로컬 모델을 쓰는 에어갭 배포가 필요합니다.',
 			],
@@ -366,7 +366,7 @@ const copy: CompareCopy = {
 				'AI 에이전트 오케스트레이션에서 EDDI와 n8n의 비교: 런타임과 동시성 모델, 코드 실행과 보안 태세, 라이선스, 거버넌스, 그리고 n8n이 여전히 더 나은 도구인 경우.',
 			summary: '워크플로 자동화 플랫폼 대 AI 오케스트레이션 미들웨어.',
 			verdict:
-				'SaaS 시스템을 연결하고 업무 프로세스를 자동화하는 것이 일이고 AI가 더 큰 워크플로 안의 한 단계라면 <strong>n8n</strong>을 고르세요. AI 에이전트 <em>자체</em>가 제품이고 규제 데이터, 감사 의무, 테넌트별 격리, 에이전트가 할 수 있는 일에 대한 승인 게이트처럼 엔터프라이즈 보안 리뷰를 통과해야 한다면 <strong>EDDI</strong>를 고르세요.',
+				'SaaS 시스템을 연결하고 업무 프로세스를 자동화하는 것이 일이고 AI가 더 큰 워크플로 안의 한 단계라면 <strong>n8n</strong>을 고르세요. AI 에이전트 <em>자체</em>가 제품이고 규제 데이터, 감사 의무, 에이전트가 할 수 있는 일에 대한 승인 게이트처럼 엔터프라이즈 보안 리뷰를 통과해야 한다면 <strong>EDDI</strong>를 고르세요.',
 			whatItIsTitle: 'n8n이란',
 			whatItIs:
 				'n8n은 Node.js 기반의 워크플로 자동화 플랫폼으로, 비주얼 캔버스와 수백 개의 사전 구축된 통합을 갖추고 있습니다. 자체 호스팅이 가능하고, 크고 실제로 활발한 커뮤니티가 있으며, LangChain 기반 노드로 어떤 워크플로에든 LLM 호출을 넣을 수 있습니다. 시스템을 연결하는 가장 빠른 방법 중 하나입니다.',
@@ -376,14 +376,14 @@ const copy: CompareCopy = {
 			tableTitle: '아키텍처와 거버넌스',
 			tableHeaders: { dimension: '항목', them: 'n8n', eddi: 'EDDI' },
 			rows: [
-				{ dimension: '런타임', them: 'Node.js 단일 스레드 이벤트 루프', eddi: '가상 스레드(Project Loom)를 쓰는 JVM, I/O 바운드 LLM 호출을 위한 진정한 병렬성' },
+				{ dimension: '런타임', them: 'Node.js 단일 스레드 이벤트 루프', eddi: '가상 스레드(Project Loom)를 쓰는 JVM: 프로세스 하나가 모든 CPU 코어를 사용하며, 많은 대화가 동시에 모델의 응답을 기다릴 수 있음' },
 				{ dimension: '사용자 정의 로직', them: 'Code 노드가 런타임에 JavaScript 또는 Python을 실행', eddi: '런타임 코드 평가 전혀 없음, 에이전트 동작은 선언적 JSON뿐' },
 				{ dimension: '라이선스', them: 'Sustainable Use License(fair-code), OSI 미승인, 일부 상업적 사용에는 별도 조건', eddi: EDDI_LICENSE },
 				{ dimension: '통합 범위', them: '수백 개의 사전 구축된 SaaS 커넥터, 가장 강력한 자산', eddi: `${MCP_TOOLS}개 MCP 도구와 httpCall을 통한 모든 OpenAPI 또는 REST 엔드포인트` },
 				{ dimension: '인증', them: '내장 사용자 관리, SSO는 유료 티어', eddi: '오픈소스 빌드에서 eddi-admin 및 eddi-approver 역할을 갖춘 선택적 Keycloak/OIDC' },
-				{ dimension: '감사 추적', them: '실행 이력과 애플리케이션 로그', eddi: 'HMAC 서명, 추가 전용, 순번 검증 감사 원장' },
+				{ dimension: '감사 추적', them: '실행 이력과 애플리케이션 로그', eddi: '추가 전용, 순번 검증 감사 원장, 서명 키를 설정하면 HMAC 서명' },
 				{ dimension: '사람 승인', them: '워크플로 내부의 Wait 노드와 수동 트리거', eddi: '턴 수준 일시 중지, 도구 호출별 승인, 타임아웃 정책, Slack 승인, 모두 기록됨' },
-				{ dimension: '규정 준수 태세', them: '배포마다 구현', eddi: `GDPR, HIPAA, EU AI법 인프라 내장, ${FRAMEWORKS}개 프레임워크 대응` },
+				{ dimension: '규정 준수 태세', them: '배포마다 구현', eddi: `삭제, 내보내기, 감사, 승인 기능과 GDPR, HIPAA, EU AI법을 포함한 ${FRAMEWORKS}개 프레임워크 가이드` },
 			],
 			betterThemTitle: 'n8n이 더 나은 선택인 경우',
 			betterThem: [
@@ -395,8 +395,8 @@ const copy: CompareCopy = {
 			betterEddiTitle: 'EDDI가 더 나은 선택인 경우',
 			betterEddi: [
 				'에이전트가 규제 데이터를 다루며 보안 리뷰에서 추론 시점에 어떤 코드가 실행되는지 물을 것입니다. EDDI의 답은 없다는 것입니다.',
-				'하나의 배포에서 여러 고객에 걸친 테넌트별 격리, 쿼터, 비용 귀속이 필요합니다.',
-				'사람이 개별 도구 호출을 실행 전에 승인해야 하며, 승인이 서명된 원장에 기록되어야 합니다.',
+				'하나의 배포에서 워크스페이스, 테넌트 쿼터, 비용 귀속이 필요합니다. 워크스페이스와 쿼터는 구성에서 켭니다.',
+				'사람이 개별 도구 호출을 실행 전에 승인해야 하며, 승인이 감사 원장에 기록되어야 합니다.',
 				'에이전트 동작을 버전 관리하고, diff하고, 환경 간에 구성으로 승격해야 합니다.',
 				`재배포나 에어갭 배포를 위해 라이선스가 명확해야 합니다: ${EDDI_LICENSE}.`,
 			],
@@ -405,7 +405,7 @@ const copy: CompareCopy = {
 				'에이전트 형태의 n8n 워크플로 대부분은 깔끔하게 매핑됩니다. 그렇지 않은 부분은 대개 Code 노드이며, 이것이 바로 핵심입니다. 그들이 하는 일은 구성이나 선언된 도구가 되어야 합니다.',
 			migrationSteps: [
 				{ from: '워크플로', to: 'EDDI 패키지: 파이프라인, 프롬프트, 도구 바인딩의 버전 관리되는 번들' },
-				{ from: 'HTTP Request node', to: 'SSRF 보호와 경로 탐색 방어가 적용되는 httpCall 도구 정의' },
+				{ from: 'HTTP Request node', to: 'httpCall 도구 정의. 클라우드 메타데이터 주소는 항상 차단되며, 사설 주소 차단은 설정 항목' },
 				{ from: 'Code node', to: 'Behavior rules와 프롬프트 스니펫, 실제 로직이 필요하면 MCP 도구' },
 				{ from: '자격 증명 저장소', to: 'EDDI Secrets Vault(AES-256-GCM), vault 키로 참조' },
 				{ from: 'AI Agent node', to: '영속 메모리, 인텐트 라우팅, 모델 캐스케이딩을 갖춘 EDDI 에이전트' },
@@ -458,10 +458,10 @@ const copy: CompareCopy = {
 				{ dimension: '라이선스', them: 'Apache 2.0, EDDI와 동일', eddi: EDDI_LICENSE },
 				{ dimension: 'RAG', them: '폭넓은 로더와 벡터 스토어 선택, 플로마다 구성', eddi: `${EMBEDDING_PROVIDERS}개 임베딩 제공자, ${VECTOR_STORES}개 벡터 스토어, 그리고 인프라가 필요 없는 httpCall RAG` },
 				{ dimension: '사용자 정의 로직', them: 'Custom Function 및 Tool 노드가 런타임에 JavaScript를 실행', eddi: '런타임 코드 평가 전혀 없음, 로직은 실행되는 것이 아니라 선언됨' },
-				{ dimension: '멀티 테넌시', them: '엔터프라이즈 에디션의 워크스페이스', eddi: '오픈소스 빌드의 테넌트별 쿼터, 비용 귀속, 데이터 격리' },
+				{ dimension: '멀티 테넌시', them: '엔터프라이즈 에디션의 워크스페이스', eddi: '오픈소스 빌드의 테넌트별 쿼터, 비용 귀속, 사용자별 워크스페이스, 구성에서 켬' },
 				{ dimension: '메모리', them: '대화 버퍼와 외부 저장소 통합', eddi: '영속 사용자 메모리, 드림 통합, 롤링 요약, 토큰 인식 윈도잉' },
-				{ dimension: '감사 추적', them: '디버깅을 목적으로 한 실행 추적', eddi: '증거를 목적으로 한 HMAC 서명, 추가 전용 원장' },
-				{ dimension: '배포', them: 'Docker, 보통 단일 인스턴스', eddi: 'Docker, Helm, Kustomize, OpenShift (Red Hat 인증 이미지, OperatorHub를 통한 Operator)' },
+				{ dimension: '감사 추적', them: '디버깅을 목적으로 한 실행 추적', eddi: '추가 전용 감사 원장, 서명 키를 설정하면 HMAC 서명, 증거를 목적으로 함' },
+				{ dimension: '배포', them: 'Docker, 보통 단일 인스턴스', eddi: 'Docker, Helm, Kustomize, OpenShift (Red Hat 인증 이미지)' },
 			],
 			betterThemTitle: 'Flowise가 더 나은 선택인 경우',
 			betterThem: [
@@ -473,10 +473,10 @@ const copy: CompareCopy = {
 			betterEddiTitle: 'EDDI가 더 나은 선택인 경우',
 			betterEddi: [
 				'챗봇이 제품이 되었고 이제 SLA, 테넌시, 변경에 책임지는 사람이 필요합니다.',
-				'프롬프트 엔지니어가 재배포 없이 반복 개선해야 하고, 무엇이 출시되는지는 운영 부서가 통제합니다.',
+				'프롬프트 엔지니어가 다시 빌드하지 않고 에이전트를 바꿀 수 있어야 하고, 무엇이 출시되는지는 운영 부서가 통제해야 합니다.',
 				'대화가 재시작을 견뎌야 하고 몇 달 뒤 규제 기관을 위해 재구성할 수 있어야 합니다.',
 				'에이전트가 실행하기 전에 사람이 특정 도구 호출을 승인해야 합니다.',
-				`배포 대상이 Kubernetes 또는 에어갭 인프라이며 재현 가능함을 증명할 수 있어야 합니다. 병합할 때마다 ${TESTS}개의 테스트가 실행됩니다.`,
+				`배포 대상이 Kubernetes 또는 에어갭 인프라이며 재현 가능해야 합니다. EDDI는 Helm 차트와 Kustomize 오버레이를 제공하며, ${TESTS}개의 자동화된 테스트로 검증됩니다.`,
 			],
 			migrationTitle: 'Flowise에서 챗플로 옮기기',
 			migrationIntro:
@@ -500,7 +500,7 @@ const copy: CompareCopy = {
 				{
 					question: '둘 다 Apache 2.0입니다. 실제로 무엇이 다른가요?',
 					answer:
-						'라이선스는 같지만 운영 표면은 같지 않습니다. EDDI는 선택적 OIDC/Keycloak, 서명된 감사 원장, 테넌트별 쿼터, human-in-the-loop 승인 게이트를 엔터프라이즈 티어 뒤가 아니라 오픈소스 빌드에 포함해 제공합니다.',
+						'라이선스는 같지만 운영 범위는 같지 않습니다. EDDI는 선택적 OIDC/Keycloak, HMAC 서명이 있는 감사 원장, 선택적 테넌트별 쿼터, human-in-the-loop 승인 게이트를 엔터프라이즈 티어가 아니라 오픈소스 빌드에 포함해 제공합니다.',
 				},
 				{
 					question: 'EDDI에도 비주얼 빌더가 있나요?',
@@ -528,7 +528,7 @@ const copy: CompareCopy = {
 			tableHeaders: { dimension: '항목', them: 'Rasa', eddi: 'EDDI' },
 			rows: [
 				{ dimension: '이해', them: '학습된 NLU: 레이블 데이터에서 인텐트 분류와 엔터티 추출', eddi: 'LLM 이해와 인텐트 기반 에이전트 탐색 및 라우팅' },
-				{ dimension: '동작 변경', them: '학습 데이터 업데이트, 재학습, 평가, 재배포', eddi: 'JSON 구성 편집, 재학습도 재배포도 없음' },
+				{ dimension: '동작 변경', them: '학습 데이터 업데이트, 재학습, 평가, 재배포', eddi: 'JSON 구성 편집. 재학습이 없고 서버는 계속 실행' },
 				{ dimension: '결정론', them: '높음. 규칙과 정책이 플로를 반복 가능하고 테스트 가능하게 만듦', eddi: '본질적으로 낮음, behavior rules와 승인 게이트로 보완' },
 				{ dimension: '언어', them: 'Python, 사용자 정의 액션은 Python 코드', eddi: 'JVM 런타임, 에이전트 로직은 구성이고 도구는 선언됨' },
 				{ dimension: '도구 생태계', them: '직접 구축하고 호스팅하는 사용자 정의 액션 서버', eddi: `${MCP_TOOLS}개 MCP 도구, 내장 에이전트 도구, 그리고 모든 OpenAPI 엔드포인트` },
@@ -548,7 +548,7 @@ const copy: CompareCopy = {
 				'어시스턴트가 재학습 주기보다 빠르게 바뀌는 문서와 시스템을 바탕으로 답해야 합니다.',
 				'비즈니스 사용자가 ML 엔지니어, 학습 실행, 배포 없이 동작을 바꿔야 합니다.',
 				'하나의 평평한 인텐트 트리가 아니라 여러 전문 에이전트가 협업해야 하는 문제입니다.',
-				'LLM의 유연성을 원하지만, 출시 전에 규정 준수 담당자가 승인 게이트와 서명된 로그를 요구합니다.',
+				'LLM의 유연성을 원하지만, 출시 전에 규정 준수 담당자가 승인 게이트와 추가 전용 감사 원장을 요구합니다.',
 				`모델 계층의 종속을 피하고 싶습니다: ${LLM_PROVIDERS}개 제공자, 또는 Ollama나 Jlama를 통한 로컬 모델.`,
 			],
 			migrationTitle: 'Rasa에서 어시스턴트 옮기기',
@@ -571,7 +571,7 @@ const copy: CompareCopy = {
 				{
 					question: '규정 준수를 위해 결정론적 답변이 필요합니다. 그렇다면 EDDI는 제외되나요?',
 					answer:
-						'꼭 그렇지는 않지만, 이 거래는 명시적이어야 합니다. LLM 출력은 결정론적이지 않습니다. EDDI는 응답을 제약하는 behavior rules, 중대한 동작에 대한 사람 승인 게이트, 무엇을 왜 결정했는지 기록하는 서명된 감사 원장으로 이를 다룹니다. 의사결정에 언어 모델이 전혀 관여하지 않아야 한다는 것이 요구사항이라면 Rasa가 더 나은 답입니다.',
+						'꼭 그렇지는 않지만, 이 트레이드오프는 분명히 해야 합니다. LLM 출력은 결정론적이지 않습니다. EDDI는 응답을 제약하는 behavior rules, 중대한 동작에 대한 사람 승인 게이트, 무엇을 결정했는지 기록하는 감사 원장으로 이를 다룹니다. 의사결정에 언어 모델이 전혀 관여하지 않아야 한다는 것이 요구사항이라면 Rasa가 더 나은 답입니다.',
 				},
 				{
 					question: '전환 기간에 둘 다 운영할 수 있나요?',

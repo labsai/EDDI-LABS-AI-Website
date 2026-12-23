@@ -364,7 +364,6 @@ const blank = (external?: boolean) => (external ? { target: '_blank', rel: 'noop
 	}
 
 	.has-dropdown:hover .eddi-dropdown,
-	.has-dropdown:focus-within .eddi-dropdown,
 	.has-dropdown .eddi-nav-link[aria-expanded="true"] + .eddi-dropdown {
 		opacity: 1;
 		visibility: visible;
@@ -779,6 +778,15 @@ const blank = (external?: boolean) => (external ? { target: '_blank', rel: 'noop
 			}, { signal });
 		});
 
+		// Close a dropdown when keyboard focus moves on to something outside it. A null
+		// relatedTarget (window blur, click on plain text) is left to the click handler.
+		dropdownToggles.forEach(toggle => {
+			const item = toggle.closest('.eddi-nav-item');
+			item?.addEventListener('focusout', (e) => {
+				if (e.relatedTarget && !item.contains(e.relatedTarget)) toggle.setAttribute('aria-expanded', 'false');
+			}, { signal });
+		});
+
 		// Close dropdowns on outside click or Escape
 		document.addEventListener('click', (e) => {
 			if (!e.target.closest('.eddi-nav-item')) {
@@ -789,8 +797,9 @@ const blank = (external?: boolean) => (external ? { target: '_blank', rel: 'noop
 		document.addEventListener('keydown', (e) => {
 			if (e.key === 'Escape') {
 				dropdownToggles.forEach(t => {
+					// Back to the button, so keyboard users keep their place
+					if (t.closest('.eddi-nav-item')?.contains(document.activeElement)) t.focus();
 					t.setAttribute('aria-expanded', 'false');
-					t.blur();
 				});
 			}
 		}, { signal });

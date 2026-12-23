@@ -160,7 +160,7 @@ const consentNotice = t.newsletter.consentNotice.replaceAll('{privacyUrl}', loca
 
 		// Style legal links
 		document.querySelectorAll('.newsletter-form-wrapper .legal-consent-container a').forEach((el) => {
-			(el as HTMLElement).style.setProperty('color', 'var(--color-accent)', 'important');
+			(el as HTMLElement).style.setProperty('color', 'var(--color-accent-fg)', 'important');
 		});
 
 		// Style required asterisks
@@ -431,7 +431,7 @@ const consentNotice = t.newsletter.consentNotice.replaceAll('{privacyUrl}', loca
 		margin-bottom: 1.5rem;
 		border: 1px solid color-mix(in srgb, var(--color-accent) 30%, transparent);
 		background: color-mix(in srgb, var(--color-accent) 10%, transparent);
-		color: var(--color-accent);
+		color: var(--color-accent-fg);
 		box-shadow: 0 0 30px color-mix(in srgb, var(--color-accent) 15%, transparent);
 	}
 
@@ -492,7 +492,7 @@ const consentNotice = t.newsletter.consentNotice.replaceAll('{privacyUrl}', loca
 		cursor: pointer;
 		border: 1px solid color-mix(in srgb, var(--color-accent) 45%, transparent);
 		background: color-mix(in srgb, var(--color-accent) 12%, transparent);
-		color: var(--color-accent);
+		color: var(--color-accent-fg);
 		transition: background 0.2s, border-color 0.2s;
 	}
 

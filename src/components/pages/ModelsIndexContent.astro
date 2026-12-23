@@ -4,6 +4,7 @@
  * plus where models are hosted. Shared by the root and [lang] routes.
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import RelatedLinks from '../RelatedLinks.astro';
 import { localePath, type Locale, type TranslationSchema } from '../../i18n';
 import { getModelsCopy } from '../../i18n/models';
 import { MODELS, HOSTS, PROVIDER_LABELS, formatTokens } from '../../data/models';
@@ -100,6 +101,7 @@ const filters = [
 		</div>
 	</section>
 </article>
+<RelatedLinks lang={lang} />
 </BaseLayout>
 
 <script>
@@ -141,8 +143,8 @@ const filters = [
 	.mc-filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 	.mc-chip { font: inherit; font-size: 0.875rem; font-weight: 600; padding: 0.45rem 0.9rem; border-radius: 9999px; cursor: pointer; background: transparent; color: var(--color-text-muted); border: 1px solid var(--color-border, rgba(127, 127, 127, 0.3)); transition: all 0.2s; }
 	.mc-chip:hover { color: var(--color-text); border-color: var(--color-accent); }
-	.mc-chip.active { background: var(--color-accent); border-color: var(--color-accent); color: #fff; }
-	.mc-chip:focus-visible, .mc-search input:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+	.mc-chip.active { background: var(--color-accent); border-color: var(--color-accent); color: #111; }
+	.mc-chip:focus-visible, .mc-search input:focus-visible { outline: 2px solid var(--color-accent-fg); outline-offset: 2px; }
 	.mc-search input { font: inherit; font-size: 0.9375rem; width: min(22rem, 100%); padding: 0.55rem 0.9rem; border-radius: 0.6rem; background: transparent; color: var(--color-text); border: 1px solid var(--color-border, rgba(127, 127, 127, 0.3)); }
 	.mc-search { flex: 1 1 16rem; display: flex; justify-content: flex-end; }
 	.mc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 1.25rem; }
@@ -151,10 +153,10 @@ const filters = [
 	html[data-theme='dark'] .mc-card, html[data-theme='dark'] .mc-host { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); }
 	html[data-theme='light'] .mc-card, html[data-theme='light'] .mc-host { background: #f5f6f8; border: 1px solid rgba(0, 0, 0, 0.06); }
 	.mc-card:hover { transform: translateY(-3px); border-color: var(--color-accent); }
-	.mc-card:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+	.mc-card:focus-visible { outline: 2px solid var(--color-accent-fg); outline-offset: 2px; }
 	.mc-card-head { display: flex; justify-content: space-between; gap: 0.5rem; align-items: center; }
 	.mc-vendor { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-muted); }
-	.mc-badge { font-size: 0.6875rem; font-weight: 600; padding: 0.15rem 0.5rem; border-radius: 9999px; color: var(--color-accent); border: 1px solid var(--color-accent); white-space: nowrap; }
+	.mc-badge { font-size: 0.6875rem; font-weight: 600; padding: 0.15rem 0.5rem; border-radius: 9999px; color: var(--color-accent-fg); border: 1px solid var(--color-accent); white-space: nowrap; }
 	.mc-card h2 { font-size: 1.1875rem; font-weight: 700; color: var(--color-text); margin: 0; }
 	.mc-card p { font-size: 0.875rem; line-height: 1.55; color: var(--color-text-muted); margin: 0; flex-grow: 1; }
 	.mc-facts { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 1rem; margin: 0.25rem 0 0; font-size: 0.8125rem; }
@@ -172,7 +174,7 @@ const filters = [
 	.mc-host h3 { font-size: 1.0625rem; font-weight: 700; color: var(--color-text); margin: 0; }
 	.mc-host p { font-size: 0.875rem; color: var(--color-text-muted); line-height: 1.55; margin: 0; }
 	.mc-host ul { margin: 0.25rem 0 0; padding-inline-start: 1.1rem; font-size: 0.8125rem; color: var(--color-text-muted); line-height: 1.6; flex-grow: 1; }
-	.mc-link { font-size: 0.8125rem; font-weight: 600; color: var(--color-accent); text-decoration: none; }
+	.mc-link { font-size: 0.8125rem; font-weight: 600; color: var(--color-accent-fg); text-decoration: none; }
 	.mc-link:hover { text-decoration: underline; }
 	.mc-notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 2rem; }
 	.mc-notes h2 { font-size: 1.375rem; }

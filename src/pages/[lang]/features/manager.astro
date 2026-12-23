@@ -1,6 +1,6 @@
 ---
 import FeaturePage from '../../../layouts/FeaturePage.astro';
-import heroImage from '../../../assets/screenshots/eddi-v6-screenshot-agents-1.png';
+import heroImage from '../../../assets/screenshots/manager-67-agents.png';
 import { NON_DEFAULT_LOCALES, getTranslations, type Locale } from '../../../i18n';
 
 export async function getStaticPaths() {
@@ -10,10 +10,10 @@ const { lang } = Astro.params as { lang: Locale };
 const t = await getTranslations(lang);
 const p = t.pages.manager;
 import { Image } from 'astro:assets';
-import shotDashboard from '../../../assets/screenshots/eddi-v6-screenshot-dashboard-1.png';
-import shotGroups from '../../../assets/screenshots/eddi-v6-screenshot-group-conversations-1.png';
-import shotVault from '../../../assets/screenshots/eddi-v6-screenshot-secret-vault-1.png';
-import shotLogs from '../../../assets/screenshots/eddi-v6-screenshot-logs-1.png';
+import shotDashboard from '../../../assets/screenshots/manager-67-dashboard.png';
+import shotGroups from '../../../assets/screenshots/manager-67-group.png';
+import shotVault from '../../../assets/screenshots/manager-67-secrets.png';
+import shotLogs from '../../../assets/screenshots/manager-67-logs.png';
 const shots = [shotDashboard, shotGroups, shotVault, shotLogs];
 ---
 <FeaturePage title={p.title} description={p.description} heroImage={heroImage} lang={lang}>
@@ -42,7 +42,7 @@ const shots = [shotDashboard, shotGroups, shotVault, shotLogs];
 </FeaturePage>
 
 <style>
-	.shot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.25rem; margin: 1rem 0 2.5rem; }
+	.shot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 1.25rem; margin: 1rem 0 2.5rem; }
 	.shot { margin: 0; }
 	.shot :global(img) { width: 100%; height: auto; border-radius: 0.75rem; border: 1px solid var(--color-border); }
 	.shot figcaption { font-size: 0.8125rem; color: var(--color-text-muted); margin-top: 0.5rem; line-height: 1.5; }

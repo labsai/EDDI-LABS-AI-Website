@@ -4,6 +4,7 @@
  * category filter and search. Shared by the root and [lang] routes.
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import RelatedLinks from '../RelatedLinks.astro';
 import { localePath, type Locale } from '../../i18n';
 import { getIntegrationsCopy } from '../../i18n/integrations';
 import { INTEGRATIONS, CATEGORY_ORDER } from '../../data/integrations';
@@ -68,6 +69,7 @@ const filters = [{ id: 'all', label: ui.filterAll }, ...CATEGORY_ORDER.map((c) =
 		<a href={localePath(lang, '/getting-started/')} class="btn-cta-primary">{ui.getStarted}</a>
 	</section>
 </article>
+<RelatedLinks lang={lang} />
 </BaseLayout>
 
 <script>
@@ -109,8 +111,8 @@ const filters = [{ id: 'all', label: ui.filterAll }, ...CATEGORY_ORDER.map((c) =
 	.ic-filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 	.ic-chip { font: inherit; font-size: 0.875rem; font-weight: 600; padding: 0.45rem 0.9rem; border-radius: 9999px; cursor: pointer; background: transparent; color: var(--color-text-muted); border: 1px solid var(--color-border, rgba(127, 127, 127, 0.3)); transition: all 0.2s; }
 	.ic-chip:hover { color: var(--color-text); border-color: var(--color-accent); }
-	.ic-chip.active { background: var(--color-accent); border-color: var(--color-accent); color: #fff; }
-	.ic-chip:focus-visible, .ic-search input:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+	.ic-chip.active { background: var(--color-accent); border-color: var(--color-accent); color: #111; }
+	.ic-chip:focus-visible, .ic-search input:focus-visible { outline: 2px solid var(--color-accent-fg); outline-offset: 2px; }
 	.ic-search input { font: inherit; font-size: 0.9375rem; width: min(22rem, 100%); padding: 0.55rem 0.9rem; border-radius: 0.6rem; background: transparent; color: var(--color-text); border: 1px solid var(--color-border, rgba(127, 127, 127, 0.3)); }
 	.ic-search { flex: 1 1 16rem; display: flex; justify-content: flex-end; }
 	.ic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 1.25rem; }
@@ -119,16 +121,16 @@ const filters = [{ id: 'all', label: ui.filterAll }, ...CATEGORY_ORDER.map((c) =
 	html[data-theme='dark'] .ic-card { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); }
 	html[data-theme='light'] .ic-card { background: #f5f6f8; border: 1px solid rgba(0, 0, 0, 0.06); }
 	.ic-card:hover { transform: translateY(-3px); border-color: var(--color-accent); }
-	.ic-card:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+	.ic-card:focus-visible { outline: 2px solid var(--color-accent-fg); outline-offset: 2px; }
 	.ic-card-head { display: flex; justify-content: space-between; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
 	.ic-cat { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-muted); }
-	.ic-tag { font-size: 0.6875rem; font-weight: 600; padding: 0.15rem 0.5rem; border-radius: 9999px; color: var(--color-accent); border: 1px solid var(--color-accent); font-family: ui-monospace, monospace; overflow-wrap: anywhere; }
+	.ic-tag { font-size: 0.6875rem; font-weight: 600; padding: 0.15rem 0.5rem; border-radius: 9999px; color: var(--color-accent-fg); border: 1px solid var(--color-accent); font-family: ui-monospace, monospace; overflow-wrap: anywhere; }
 	.ic-card h2 { font-size: 1.1875rem; font-weight: 700; color: var(--color-text); margin: 0; }
 	.ic-card p { font-size: 0.875rem; line-height: 1.55; color: var(--color-text-muted); margin: 0; }
 	.ic-empty { text-align: center; color: var(--color-text-muted); padding: 2rem 0; }
 	.ic-note { margin-top: 3rem; padding: 1.25rem 1.5rem; border-radius: 0.9rem; border: 1px solid var(--color-border, rgba(127, 127, 127, 0.3)); }
 	.ic-note p { margin: 0; color: var(--color-text-muted); line-height: 1.65; font-size: 0.9375rem; }
-	.ic-note :global(a), .ic-cta :global(a:not(.btn-cta-primary)) { color: var(--color-accent); }
+	.ic-note :global(a), .ic-cta :global(a:not(.btn-cta-primary)) { color: var(--color-accent-fg); }
 	.ic-cta { margin-top: 4rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
 	.ic-cta h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; color: var(--color-text); margin: 0; }
 	.ic-cta p { color: var(--color-text-muted); max-width: 40rem; line-height: 1.6; margin: 0 0 0.5rem; }

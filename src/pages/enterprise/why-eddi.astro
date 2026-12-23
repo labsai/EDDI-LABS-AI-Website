@@ -13,7 +13,7 @@ const enterpriseCtaHref = SOLUTIONS_LIVE ? solutionsUrl('en') : localePath('en',
 <h2>{p.heading3}</h2><ul>{p.items2.map((item) => <li set:html={item} />)}</ul>
 
 <h2>{p.comparisonTitle}</h2>
-<div class="overflow-x-auto mb-8">
+<div class="overflow-x-auto mb-8" tabindex="0" role="region" aria-label={p.comparisonTitle}>
 <table>
 <thead><tr><th>{p.comparisonHeaders.dimension}</th><th>{p.comparisonHeaders.frameworks}</th><th>{p.comparisonHeaders.eddi}</th></tr></thead>
 <tbody>{p.comparisonRows.map((row) => <tr><td><strong>{row.dimension}</strong></td><td>{row.frameworks}</td><td>{row.eddi}</td></tr>)}</tbody>
@@ -22,7 +22,7 @@ const enterpriseCtaHref = SOLUTIONS_LIVE ? solutionsUrl('en') : localePath('en',
 
 <h2>{p.llmTitle}</h2>
 <p set:html={p.llmDesc} />
-<div class="overflow-x-auto mb-8">
+<div class="overflow-x-auto mb-8" tabindex="0" role="region" aria-label={p.llmTitle}>
 <table>
 <thead><tr><th>{p.llmHeaderCategory}</th><th>{p.llmHeaderProviders}</th></tr></thead>
 <tbody>{p.llmCategories.map((cat) => <tr><td><strong>{cat.category}</strong></td><td>{cat.providers}</td></tr>)}</tbody>
@@ -96,7 +96,7 @@ const enterpriseCtaHref = SOLUTIONS_LIVE ? solutionsUrl('en') : localePath('en',
 	font-weight: 700;
 	text-transform: uppercase;
 	letter-spacing: 0.08em;
-	color: var(--color-accent, hsl(45, 100%, 51%));
+	color: var(--color-accent-fg);
 }
 .rfp-question {
 	font-size: 1rem;

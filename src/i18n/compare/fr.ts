@@ -17,7 +17,7 @@ const copy: CompareCopy = {
 		asOfNote: 'Les informations sur l\'autre outil ont été vérifiées dans sa documentation officielle et son dépôt en octobre 2026. Ces projets évoluent vite : confirmez le comportement actuel auprès de l\'éditeur avant de décider.',
 		backToHub: 'Tous les comparatifs',
 		hubTitle: 'EDDI comparé : Dify, CrewAI, LangGraph, Microsoft Agent Framework, n8n et plus',
-		hubMetaTitle: 'EDDI vs. Dify, CrewAI, LangGraph, Microsoft Agent Framework, n8n, Flowise, Rasa',
+		hubMetaTitle: 'EDDI vs. LangGraph, CrewAI, Dify, n8n et d\'autres',
 		hubDescription: 'Comparatifs équilibrés d\'EDDI avec Dify, CrewAI, LangChain et LangGraph, Microsoft Agent Framework (AutoGen et Semantic Kernel), n8n, Flowise et Rasa, y compris les cas où l\'autre outil est le meilleur choix.',
 		hubIntro: 'Chaque page compare EDDI à une alternative sur les mêmes dimensions : architecture, gouvernance, licence et exploitation. Chacune dit clairement quand l\'autre outil est le meilleur choix et comment migrer si vous décidez de changer.',
 		hubReadMore: 'Lire le comparatif',
@@ -47,7 +47,7 @@ const copy: CompareCopy = {
 			tableHeaders: { dimension: 'Dimension', them: 'LangChain / LangGraph', eddi: 'EDDI' },
 			rows: [
 				{ dimension: 'Forme', them: 'Une bibliothèque importée dans votre application', eddi: 'Middleware déployable ; s\'exécute partout où Docker fonctionne' },
-				{ dimension: 'Logique d\'orchestration', them: 'Graphes Python ou TypeScript dans votre dépôt', eddi: 'Configuration JSON et règles de comportement déterministes, modifiées sans redéploiement' },
+				{ dimension: 'Logique d\'orchestration', them: 'Graphes Python ou TypeScript dans votre dépôt', eddi: 'Configuration JSON et règles de comportement déterministes, modifiées sans reconstruire ni redémarrer le serveur' },
 				{ dimension: 'Humain dans la boucle', them: 'Les interruptions permettent d\'inspecter et de modifier l\'état ; l\'interface d\'approbation et la politique sont à construire', eddi: 'Points de validation sur les tours, les appels d\'outils et les phases de groupe, avec politiques de délai, approbations dans le Manager et Slack' },
 				{ dimension: 'Durabilité', them: 'Exécution durable avec une persistance que vous configurez', eddi: 'Mémoire de conversation persistée par la plateforme, avec des états explicites tels que AWAITING_HUMAN' },
 				{ dimension: 'API REST et routage', them: 'À construire, ou hébergement sur LangSmith Deployment', eddi: 'Inclus, avec OpenAPI 3.1, protocole A2A et streaming SSE' },
@@ -55,8 +55,8 @@ const copy: CompareCopy = {
 				{ dimension: 'Interface pour non-développeurs', them: 'À construire (LangSmith Studio s\'adresse aux développeurs)', eddi: 'EDDI Manager, une interface React de production en 11 langues' },
 				{ dimension: 'Gestion des secrets', them: 'À construire, ou à brancher sur un coffre-fort', eddi: 'Secrets Vault intégré en AES-256-GCM, référencé par ${vault:key}' },
 				{ dimension: 'Observabilité', them: 'LangSmith (commercial) ou votre propre instrumentation', eddi: 'Métriques Prometheus et tableaux de bord Grafana provisionnés automatiquement' },
-				{ dimension: 'Audit et conformité', them: 'À construire', eddi: `Registre d\'audit signé HMAC, en ajout seul, à séquence vérifiée, API des droits des personnes concernées, ${FRAMEWORKS} référentiels couverts` },
-				{ dimension: 'Boucle d\'itération', them: 'Modifier le code, relire, tester, déployer', eddi: 'Modifier la configuration dans l\'interface ou l\'API ; effet immédiat' },
+				{ dimension: 'Audit et conformité', them: 'À construire', eddi: `Registre d'audit en ajout seul, à séquence vérifiée, signé HMAC dès qu'une clé de signature est définie ; API des droits des personnes concernées, guides pour ${FRAMEWORKS} référentiels` },
+				{ dimension: 'Boucle d\'itération', them: 'Modifier le code, relire, tester, déployer', eddi: 'Modifier la configuration dans l\'interface ou l\'API, puis déployer la nouvelle version ; le serveur continue de tourner' },
 				{ dimension: 'Plafond de contrôle', them: 'Aucun. Tout ce qui s\'exprime en code est disponible', eddi: 'Limité par ce que la configuration peut exprimer, par conception' },
 			],
 			betterThemTitle: 'Quand LangChain et LangGraph sont le meilleur choix',
@@ -71,7 +71,7 @@ const copy: CompareCopy = {
 			betterEddi: [
 				'Vous reconnaissez la liste des opérations Day 2 comme du travail que votre équipe fait au lieu de livrer le produit.',
 				'Les prompt engineers et les équipes d\'exploitation doivent changer le comportement de l\'agent sans pull request.',
-				'Plusieurs équipes ou clients partagent un même déploiement et ont besoin d\'isolation, de quotas et d\'imputation des coûts.',
+				'Plusieurs équipes ou clients partagent un même déploiement et ont besoin d\'espaces de travail, de quotas et d\'imputation des coûts (les espaces de travail et les quotas s\'activent dans la configuration).',
 				'Les achats exigent une réponse sur les pistes d\'audit, la résidence des données et la couverture des référentiels avant toute mise en production.',
 				'Vous voulez que la couche d\'orchestration soit une dépendance que vous mettez à jour, pas une base de code que vous maintenez.',
 			],
@@ -107,7 +107,7 @@ const copy: CompareCopy = {
 				{
 					question: 'La configuration est-elle moins puissante que le code ?',
 					answer:
-						'Oui, et ce compromis est délibéré. La configuration ne peut pas tout exprimer comme le code. En échange, vous obtenez des changements sans redéploiement, un comportement que des non-ingénieurs peuvent relire, et aucune exécution de code à l\'exécution à défendre lors d\'une revue de sécurité. Si vous avez besoin du plafond qu\'offre le code, utilisez la bibliothèque.',
+						'Oui, et ce compromis est délibéré. La configuration ne peut pas tout exprimer comme le code. En échange, vous obtenez des changements sans reconstruction ni redémarrage, un comportement que des non-ingénieurs peuvent relire, et aucune exécution de code à la volée à défendre lors d\'une revue de sécurité. Si vous avez besoin du plafond qu\'offre le code, utilisez la bibliothèque.',
 				},
 				{
 					question: 'Peut-on garder LangChain et utiliser quand même EDDI ?',
@@ -142,7 +142,7 @@ const copy: CompareCopy = {
 				{ dimension: 'Humain dans la boucle', them: 'Contrôle Humain dans la boucle au niveau du workflow', eddi: 'Points de validation à trois niveaux : tours (PAUSE_CONVERSATION), appels d\'outils (toolApprovals) et phases de groupe, avec politiques de délai' },
 				{ dimension: 'Modèles multi-agents', them: 'Collaboration séquentielle, concurrente, de passation et de groupe en code', eddi: 'Discussions de groupe avec 7 styles (table ronde, revue par les pairs, avocat du diable, Delphi, débat, task force, négociation), décisions et désaccords consignés' },
 				{ dimension: 'État et reprise', them: 'Points de contrôle et retour dans le temps dans le runtime de workflow', eddi: 'Mémoire de conversation persistée par la plateforme ; états explicites tels que AWAITING_HUMAN' },
-				{ dimension: 'Observabilité et audit', them: 'Traçage OpenTelemetry et hooks de middleware ; la destination des données vous appartient', eddi: 'Métriques Prometheus et registre d\'audit signé HMAC, en ajout seul, à séquence vérifiée, avec un point de terminaison de vérification' },
+				{ dimension: 'Observabilité et audit', them: 'Traçage OpenTelemetry et hooks de middleware ; la destination des données vous appartient', eddi: 'Métriques Prometheus et registre d\'audit en ajout seul, à séquence vérifiée, signé HMAC dès qu\'une clé de signature est définie, avec un point de terminaison de vérification' },
 				{ dimension: 'Secrets et identité', them: 'Les mécanismes de votre plateforme, par exemple les services Azure', eddi: 'Secrets Vault intégré en AES-256-GCM ; Keycloak/OIDC optionnel avec les rôles eddi-admin et eddi-approver' },
 				{ dimension: 'Adéquation à l\'écosystème', them: 'Intégration poussée avec Microsoft et Azure, y compris les agents hébergés sur Foundry', eddi: `Neutre vis-à-vis des éditeurs : ${LLM_PROVIDERS} fournisseurs LLM, modèles locaux via Ollama ou Jlama, ${MCP_TOOLS} outils MCP` },
 			],
@@ -158,7 +158,7 @@ const copy: CompareCopy = {
 			betterEddi: [
 				'Le comportement des agents doit être une configuration que les relecteurs peuvent lire et promouvoir entre environnements, sans reconstruction.',
 				'Une revue de sécurité demandera quel code s\'exécute au moment de l\'inférence, et vous voulez que la réponse soit : aucun dans la plateforme.',
-				'Des approbations doivent exister au niveau du tour, de l\'appel d\'outil et de la phase de groupe, avec une trace signée de qui a décidé quoi.',
+				'Des approbations doivent exister au niveau du tour, de l\'appel d\'outil et de la phase de groupe, avec une trace de qui a décidé quoi.',
 				'Vous avez besoin d\'une interface Manager, d\'un coffre-fort de secrets, d\'une API et d\'un registre d\'audit prêts à l\'emploi plutôt que de les assembler autour d\'un SDK.',
 				'Vous voulez rester neutre vis-à-vis du cloud : Kubernetes, OpenShift, sur site ou isolé du réseau (air-gapped) avec des modèles locaux.',
 			],
@@ -205,7 +205,7 @@ const copy: CompareCopy = {
 				'Comparaison d\'EDDI avec CrewAI pour les systèmes multi-agents : équipes (crews) et flows par rôles en Python ou config-as-code sur une plateforme déployable, exécution de code, Humain dans la boucle, gouvernance, et cas où CrewAI est le meilleur outil.',
 			summary: 'Équipes et flows par rôles en Python face à une configuration multi-agents gouvernée sur une plateforme.',
 			verdict:
-				'<strong>Choisissez CrewAI</strong> si vous êtes une équipe Python qui veut des agents jouant des rôles et collaborant sur une tâche, définis et ajustés en code. <strong>Choisissez EDDI</strong> lorsque le travail multi-agents doit s\'exécuter comme un service gouverné : règles déterministes autour du LLM, points d\'approbation et piste d\'audit signée, configurés plutôt que codés.',
+				'<strong>Choisissez CrewAI</strong> si vous êtes une équipe Python qui veut des agents jouant des rôles et collaborant sur une tâche, définis et ajustés en code. <strong>Choisissez EDDI</strong> lorsque le travail multi-agents doit s\'exécuter comme un service gouverné : règles déterministes autour du LLM, points d\'approbation et registre d\'audit, configurés plutôt que codés.',
 			whatItIsTitle: 'Ce qu\'est CrewAI',
 			whatItIs:
 				'CrewAI est un framework Python autonome sous licence MIT, avec ses propres primitives pour les agents, les tâches, les crews, les flows et les outils. Les crews sont des équipes d\'agents à rôles qui collaborent de façon autonome sur une tâche. Les flows sont des workflows pilotés par événements qui offrent un contrôle précis des chemins d\'exécution, de l\'état et des embranchements. Le projet prend en charge la saisie humaine pendant l\'exécution, et la suite commerciale CrewAI AMP Suite ajoute un plan de contrôle pour le déploiement géré, l\'observabilité, la gouvernance et le support.',
@@ -221,9 +221,9 @@ const copy: CompareCopy = {
 				{ dimension: 'Flux de contrôle', them: 'Les agents décident de la collaboration à l\'exécution ; les Flows ajoutent des embranchements explicites en code', eddi: 'Des règles de comportement déterministes choisissent l\'action suivante ; les styles de groupe définissent les phases' },
 				{ dimension: 'Exécution de code', them: 'L\'outil d\'interpréteur de code a été retiré de crewai-tools et l\'exécution de code au niveau de l\'agent est dépréciée ; la documentation recommande un bac à sable dédié comme E2B ou Modal', eddi: 'Aucun eval() ni exécution de code à l\'exécution dans la plateforme ; la logique est déclarée, ou se trouve derrière un outil MCP ou un appel HTTP' },
 				{ dimension: 'Humain dans la boucle', them: 'Saisie humaine prise en charge pendant l\'exécution', eddi: 'Points de validation sur les tours, les appels d\'outils et les phases de groupe, politiques de délai, approbations dans le Manager, REST, MCP ou Slack' },
-				{ dimension: 'Modèles multi-agents', them: 'Processus de crew et Flows en code', eddi: 'Discussions de groupe avec 7 styles plus personnalisé, décisions consignées, décomptes et désaccords, entrées de transcription signées' },
+				{ dimension: 'Modèles multi-agents', them: 'Processus de crew et Flows en code', eddi: 'Discussions de groupe avec 7 styles plus personnalisé, décisions consignées, décomptes et désaccords, entrées de transcription qui peuvent être signées' },
 				{ dimension: 'Gestion et gouvernance', them: 'Plan de contrôle avec traçage et gouvernance dans l\'AMP Suite commerciale', eddi: 'Interface Manager, coffre-fort de secrets, Keycloak/OIDC optionnel et registre d\'audit dans la version open source' },
-				{ dimension: 'Piste d\'audit', them: 'Traçage et observabilité via le plan de contrôle ou vos propres outils', eddi: 'Registre signé HMAC, en ajout seul, à séquence vérifiée ; GET /auditstore/verify/{conversationId}' },
+				{ dimension: 'Piste d\'audit', them: 'Traçage et observabilité via le plan de contrôle ou vos propres outils', eddi: 'Registre d\'audit en ajout seul, à séquence vérifiée, signé HMAC dès qu\'une clé de signature est définie ; GET /auditstore/verify/{conversationId}' },
 				{ dimension: 'Modèles', them: 'De nombreux fournisseurs depuis Python', eddi: `${LLM_PROVIDERS} fournisseurs LLM, plus des modèles locaux via Ollama ou Jlama` },
 			],
 			betterThemTitle: 'Quand CrewAI est le meilleur choix',
@@ -237,7 +237,7 @@ const copy: CompareCopy = {
 			betterEddiTitle: 'Quand EDDI est le meilleur choix',
 			betterEddi: [
 				'Le comportement multi-agents doit être assez prévisible pour être relu : phases nommées, décisions consignées et règles plutôt qu\'une autonomie libre.',
-				'Un humain doit approuver certains appels d\'outils ou certaines phases de groupe, et la décision doit être consignée dans un registre signé.',
+				'Un humain doit approuver certains appels d\'outils ou certaines phases de groupe, et la décision doit être consignée dans un registre d\'audit.',
 				'Vous voulez la gouvernance, une interface de gestion et l\'audit dans la version open source, pas dans une offre commerciale distincte.',
 				'Une revue de sécurité demandera quel code s\'exécute au moment de l\'inférence, et vous voulez que la plateforme n\'en exécute aucun.',
 				'Des non-ingénieurs doivent modifier le comportement des agents sans pull request.',
@@ -303,8 +303,8 @@ const copy: CompareCopy = {
 				{ dimension: 'RAG', them: 'Pipeline de connaissances intégré avec extraction de documents', eddi: `${EMBEDDING_PROVIDERS} fournisseurs d\'embeddings, ${VECTOR_STORES} magasins vectoriels, plus RAG httpCall sans infrastructure` },
 				{ dimension: 'Multi-agents', them: 'Agents et nœuds de workflow composés sur le canevas', eddi: 'Discussions de groupe avec 7 styles, décisions et désaccords consignés, approbation humaine optionnelle par phase' },
 				{ dimension: 'Identité et accès', them: 'Espaces de travail ; SSO et RBAC via Dify Enterprise', eddi: 'Keycloak/OIDC optionnel avec les rôles eddi-admin et eddi-approver dans la version open source' },
-				{ dimension: 'Observabilité et audit', them: 'Journaux et supervision, intégrations avec Langfuse, Opik et Arize Phoenix', eddi: 'Métriques Prometheus et registre d\'audit signé HMAC, en ajout seul, à séquence vérifiée' },
-				{ dimension: 'Déploiement', them: 'Dify Cloud, Docker Compose, Enterprise sur demande', eddi: 'Docker, Helm, Kustomize, OpenShift (image certifiée Red Hat, Operator via OperatorHub)' },
+				{ dimension: 'Observabilité et audit', them: 'Journaux et supervision, intégrations avec Langfuse, Opik et Arize Phoenix', eddi: 'Métriques Prometheus et registre d\'audit en ajout seul, à séquence vérifiée, signé HMAC dès qu\'une clé de signature est définie' },
+				{ dimension: 'Déploiement', them: 'Dify Cloud, Docker Compose, Enterprise sur demande', eddi: 'Docker, Helm, Kustomize, OpenShift (image certifiée Red Hat)' },
 			],
 			betterThemTitle: 'Quand Dify est le meilleur choix',
 			betterThem: [
@@ -318,7 +318,7 @@ const copy: CompareCopy = {
 			betterEddi: [
 				'Votre service juridique exige une licence Apache 2.0 simple, y compris pour servir de nombreux locataires ou clients depuis un seul déploiement.',
 				'La revue de sécurité interdit toute exécution de code dans la plateforme d\'automatisation, avec ou sans bac à sable.',
-				'Certains appels d\'outils ou phases de groupe exigent une décision humaine, consignée dans un registre signé.',
+				'Certains appels d\'outils ou phases de groupe exigent une décision humaine, consignée dans un registre d\'audit.',
 				'Le comportement des agents doit être versionné, comparé et promu entre environnements sous forme de configuration.',
 				'Vous avez besoin d\'un déploiement Kubernetes, OpenShift ou isolé du réseau (air-gapped) avec des modèles locaux.',
 			],
@@ -365,7 +365,7 @@ const copy: CompareCopy = {
 				'Comparaison d\'EDDI avec n8n pour l\'orchestration d\'agents IA : modèle d\'exécution et de concurrence, exécution de code et posture de sécurité, licence, gouvernance, et cas où n8n reste le meilleur outil.',
 			summary: 'Plateforme d\'automatisation de workflows face à un middleware d\'orchestration IA.',
 			verdict:
-				'<strong>Choisissez n8n</strong> lorsque la tâche consiste à relier des systèmes SaaS et à automatiser des processus métier, l\'IA n\'étant qu\'une étape d\'un workflow plus large. <strong>Choisissez EDDI</strong> lorsque l\'agent IA <em>est</em> le produit et doit passer une revue de sécurité d\'entreprise : données réglementées, obligations d\'audit, isolation par locataire et points d\'approbation sur ce que l\'agent a le droit de faire.',
+				'<strong>Choisissez n8n</strong> lorsque la tâche consiste à relier des systèmes SaaS et à automatiser des processus métier, l\'IA n\'étant qu\'une étape d\'un workflow plus large. <strong>Choisissez EDDI</strong> lorsque l\'agent IA <em>est</em> le produit et doit passer une revue de sécurité d\'entreprise : données réglementées, obligations d\'audit et points d\'approbation sur ce que l\'agent a le droit de faire.',
 			whatItIsTitle: 'Ce qu\'est n8n',
 			whatItIs:
 				'n8n est une plateforme d\'automatisation de workflows construite sur Node.js, avec un canevas visuel et des centaines d\'intégrations prêtes à l\'emploi. Elle peut être auto-hébergée, dispose d\'une communauté nombreuse et réellement active, et ses nœuds basés sur LangChain permettent d\'insérer des appels LLM dans n\'importe quel workflow. C\'est l\'un des moyens les plus rapides de relier des systèmes entre eux.',
@@ -375,14 +375,14 @@ const copy: CompareCopy = {
 			tableTitle: 'Architecture et gouvernance',
 			tableHeaders: { dimension: 'Dimension', them: 'n8n', eddi: 'EDDI' },
 			rows: [
-				{ dimension: 'Runtime', them: 'Boucle d\'événements Node.js monothread', eddi: 'JVM avec threads virtuels (Project Loom), vrai parallélisme pour les appels LLM limités par les E/S' },
+				{ dimension: 'Runtime', them: 'Boucle d\'événements Node.js monothread', eddi: 'JVM avec threads virtuels (Project Loom) : un seul processus utilise tous les cœurs du CPU, et de nombreuses conversations peuvent attendre un modèle en même temps' },
 				{ dimension: 'Logique personnalisée', them: 'Les nœuds Code exécutent du JavaScript ou du Python à l\'exécution', eddi: 'Zéro évaluation de code à l\'exécution, le comportement des agents est uniquement du JSON déclaratif' },
 				{ dimension: 'Licence', them: 'Sustainable Use License (fair-code), non approuvée par l\'OSI ; conditions séparées pour certains usages commerciaux', eddi: EDDI_LICENSE },
 				{ dimension: 'Étendue des intégrations', them: 'Des centaines de connecteurs SaaS prêts à l\'emploi, son principal atout', eddi: `${MCP_TOOLS} outils MCP plus tout point de terminaison OpenAPI ou REST via httpCall` },
 				{ dimension: 'Authentification', them: 'Gestion des utilisateurs intégrée ; SSO dans les offres payantes', eddi: 'Keycloak/OIDC optionnel avec les rôles eddi-admin et eddi-approver dans la version open source' },
-				{ dimension: 'Piste d\'audit', them: 'Historique d\'exécution et journaux applicatifs', eddi: 'Registre d\'audit signé HMAC, en ajout seul, à séquence vérifiée' },
+				{ dimension: 'Piste d\'audit', them: 'Historique d\'exécution et journaux applicatifs', eddi: 'Registre d\'audit en ajout seul, à séquence vérifiée, signé HMAC dès qu\'une clé de signature est définie' },
 				{ dimension: 'Approbation humaine', them: 'Nœuds Wait et déclencheurs manuels dans un workflow', eddi: 'Pause au niveau du tour, validation par appel d\'outil, politiques de délai, approbations Slack, le tout journalisé' },
-				{ dimension: 'Posture de conformité', them: 'Mise en œuvre par déploiement', eddi: `Infrastructure RGPD, HIPAA et AI Act de l\'UE intégrée, ${FRAMEWORKS} référentiels couverts` },
+				{ dimension: 'Posture de conformité', them: 'Mise en œuvre par déploiement', eddi: `Fonctions d'effacement, d'export, d'audit et d'approbation, avec des guides pour ${FRAMEWORKS} référentiels, dont le RGPD, HIPAA et l'AI Act de l'UE` },
 			],
 			betterThemTitle: 'Quand n8n est le meilleur choix',
 			betterThem: [
@@ -394,8 +394,8 @@ const copy: CompareCopy = {
 			betterEddiTitle: 'Quand EDDI est le meilleur choix',
 			betterEddi: [
 				'L\'agent touche à des données réglementées et une revue de sécurité demandera quel code s\'exécute au moment de l\'inférence. EDDI répond : aucun.',
-				'Vous avez besoin d\'isolation par locataire, de quotas et d\'imputation des coûts entre de nombreux clients sur un même déploiement.',
-				'Un humain doit approuver chaque appel d\'outil avant son exécution, avec l\'approbation consignée dans un registre signé.',
+				'Vous avez besoin d\'espaces de travail, de quotas par locataire et d\'imputation des coûts sur un même déploiement. Les espaces de travail et les quotas s\'activent dans la configuration.',
+				'Un humain doit approuver des appels d\'outils individuels avant leur exécution, avec l\'approbation consignée dans un registre d\'audit.',
 				'Le comportement des agents doit être versionné, comparé et promu entre environnements sous forme de configuration.',
 				`La licence doit être sans ambiguïté pour la redistribution ou le déploiement isolé du réseau (air-gapped) : ${EDDI_LICENSE}.`,
 			],
@@ -404,7 +404,7 @@ const copy: CompareCopy = {
 				'La plupart des workflows n8n en forme d\'agent se transposent proprement. Les parties qui ne le font pas sont généralement les nœuds Code, ce qui est précisément le but : ce qu\'ils font doit devenir soit de la configuration, soit un outil déclaré.',
 			migrationSteps: [
 				{ from: 'Workflow', to: 'Package EDDI : un lot versionné de pipeline, de prompts et de liaisons d\'outils' },
-				{ from: 'HTTP Request node', to: 'Définition d\'outil httpCall, avec protection SSRF et garde-fous contre le path traversal appliqués' },
+				{ from: 'HTTP Request node', to: 'Définition d\'outil httpCall. Les adresses de métadonnées cloud sont toujours bloquées ; le blocage des adresses privées est un réglage' },
 				{ from: 'Code node', to: 'Règles de comportement et extraits de prompts, ou un outil MCP si une vraie logique est nécessaire' },
 				{ from: 'Magasin d\'identifiants', to: 'EDDI Secrets Vault (AES-256-GCM), référencé par clé de coffre-fort' },
 				{ from: 'AI Agent node', to: 'Agent EDDI avec mémoire persistante, routage par intention et cascade de modèles' },
@@ -457,10 +457,10 @@ const copy: CompareCopy = {
 				{ dimension: 'Licence', them: 'Apache 2.0, comme EDDI', eddi: EDDI_LICENSE },
 				{ dimension: 'RAG', them: 'Large choix de chargeurs et de magasins vectoriels, configurés par flow', eddi: `${EMBEDDING_PROVIDERS} fournisseurs d\'embeddings, ${VECTOR_STORES} magasins vectoriels, plus RAG httpCall sans infrastructure` },
 				{ dimension: 'Logique personnalisée', them: 'Les nœuds Custom Function et Tool exécutent du JavaScript à l\'exécution', eddi: 'Zéro évaluation de code à l\'exécution ; la logique est déclarée, pas exécutée' },
-				{ dimension: 'Multi-location', them: 'Espaces de travail dans l\'édition entreprise', eddi: 'Quotas par locataire, imputation des coûts et isolation des données dans la version open source' },
+				{ dimension: 'Multi-location', them: 'Espaces de travail dans l\'édition entreprise', eddi: 'Quotas par locataire, imputation des coûts et espaces de travail par utilisateur dans la version open source, activés dans la configuration' },
 				{ dimension: 'Mémoire', them: 'Tampons de conversation et intégrations de magasins externes', eddi: 'Mémoire utilisateur persistante, consolidation onirique, résumés continus, fenêtrage tenant compte des tokens' },
-				{ dimension: 'Piste d\'audit', them: 'Traces d\'exécution, orientées débogage', eddi: 'Registre signé HMAC, en ajout seul, orienté preuve' },
-				{ dimension: 'Déploiement', them: 'Docker, en général une instance unique', eddi: 'Docker, Helm, Kustomize et OpenShift (image certifiée Red Hat, Operator via OperatorHub)' },
+				{ dimension: 'Piste d\'audit', them: 'Traces d\'exécution, orientées débogage', eddi: 'Registre d\'audit en ajout seul, signé HMAC dès qu\'une clé de signature est définie, orienté preuve' },
+				{ dimension: 'Déploiement', them: 'Docker, en général une instance unique', eddi: 'Docker, Helm, Kustomize et OpenShift (image certifiée Red Hat)' },
 			],
 			betterThemTitle: 'Quand Flowise est le meilleur choix',
 			betterThem: [
@@ -472,10 +472,10 @@ const copy: CompareCopy = {
 			betterEddiTitle: 'Quand EDDI est le meilleur choix',
 			betterEddi: [
 				'Le chatbot est devenu un produit et exige désormais des SLA, de la multi-location et un responsable des modifications.',
-				'Les prompt engineers doivent itérer sans redéploiement, tandis que l\'exploitation garde la maîtrise de ce qui est livré.',
+				'Les ingénieurs de prompts doivent pouvoir modifier les agents sans reconstruction, tandis que l\'exploitation garde la maîtrise de ce qui est livré.',
 				'Les conversations doivent survivre aux redémarrages et pouvoir être reconstituées des mois plus tard pour un régulateur.',
 				'Un humain doit approuver certains appels d\'outils avant que l\'agent n\'agisse.',
-				`La cible de déploiement est Kubernetes ou une infrastructure isolée du réseau (air-gapped) et doit être reproductible de façon démontrable. ${TESTS} tests s\'exécutent à chaque fusion.`,
+				`La cible de déploiement est Kubernetes ou une infrastructure isolée (air-gapped) et doit être reproductible. EDDI fournit un chart Helm et des overlays Kustomize, et est couvert par ${TESTS} tests automatisés.`,
 			],
 			migrationTitle: 'Migrer un chatflow depuis Flowise',
 			migrationIntro:
@@ -499,7 +499,7 @@ const copy: CompareCopy = {
 				{
 					question: 'Les deux sont sous Apache 2.0. Qu\'est-ce qui diffère réellement ?',
 					answer:
-						'La licence est la même ; la surface d\'exploitation ne l\'est pas. EDDI fournit OIDC/Keycloak optionnel, un registre d\'audit signé, des quotas par locataire et une validation d\'approbation Humain dans la boucle dans la version open source plutôt que derrière une offre entreprise.',
+						'La licence est la même ; la surface d\'exploitation ne l\'est pas. EDDI fournit dans la version open source, et non derrière une offre entreprise, OIDC/Keycloak en option, un registre d\'audit avec signatures HMAC, des quotas par locataire en option et la validation humaine dans la boucle.',
 				},
 				{
 					question: 'EDDI dispose-t-il d\'un constructeur visuel ?',
@@ -527,7 +527,7 @@ const copy: CompareCopy = {
 			tableHeaders: { dimension: 'Dimension', them: 'Rasa', eddi: 'EDDI' },
 			rows: [
 				{ dimension: 'Compréhension', them: 'NLU entraîné : classification des intentions et extraction d\'entités à partir de données étiquetées', eddi: 'Compréhension par LLM plus découverte et routage d\'agents par intention' },
-				{ dimension: 'Modifier le comportement', them: 'Mettre à jour les données d\'entraînement, réentraîner, évaluer, redéployer', eddi: 'Modifier la configuration JSON ; ni réentraînement ni redéploiement' },
+				{ dimension: 'Modifier le comportement', them: 'Mettre à jour les données d\'entraînement, réentraîner, évaluer, redéployer', eddi: 'Modifier la configuration JSON ; aucun réentraînement, et le serveur continue de tourner' },
 				{ dimension: 'Déterminisme', them: 'Élevé. Les règles et les politiques rendent les flux reproductibles et testables', eddi: 'Plus faible par nature, compensé par les règles de comportement et les points d\'approbation' },
 				{ dimension: 'Langage', them: 'Python ; les actions personnalisées sont du code Python', eddi: 'Runtime JVM ; la logique des agents est de la configuration, les outils sont déclarés' },
 				{ dimension: 'Écosystème d\'outils', them: 'Un serveur d\'actions personnalisé que vous construisez et hébergez', eddi: `${MCP_TOOLS} outils MCP, outils d\'agent intégrés, plus tout point de terminaison OpenAPI` },
@@ -547,7 +547,7 @@ const copy: CompareCopy = {
 				'L\'assistant doit répondre à partir de documents et de systèmes qui changent plus vite qu\'un cycle de réentraînement.',
 				'Les utilisateurs métier doivent changer le comportement sans ingénieur ML, sans entraînement ni déploiement.',
 				'Le problème exige que plusieurs agents spécialisés collaborent plutôt qu\'un arbre d\'intentions plat.',
-				'Vous voulez la souplesse d\'un LLM, mais un responsable conformité exige des points d\'approbation et des journaux signés avant la mise en production.',
+				'Vous voulez la souplesse d\'un LLM, mais un responsable conformité exige des points d\'approbation et un registre d\'audit en ajout seul avant la mise en production.',
 				`Vous voulez éviter l\'enfermement au niveau du modèle : ${LLM_PROVIDERS} fournisseurs, ou un modèle local via Ollama ou Jlama.`,
 			],
 			migrationTitle: 'Migrer un assistant depuis Rasa',
@@ -570,7 +570,7 @@ const copy: CompareCopy = {
 				{
 					question: 'Nous avons besoin de réponses déterministes pour la conformité. Cela exclut-il EDDI ?',
 					answer:
-						'Pas nécessairement, mais le compromis doit être explicite. La sortie d\'un LLM n\'est pas déterministe. EDDI y répond par des règles de comportement qui contraignent les réponses, des points d\'approbation humaine sur les actions importantes et un registre d\'audit signé qui consigne ce qui a été décidé et pourquoi. Si votre exigence est qu\'aucun modèle de langage ne participe à la décision, Rasa est la meilleure réponse.',
+						'Pas nécessairement, mais le compromis doit être explicite. La sortie d\'un LLM n\'est pas déterministe. EDDI y répond par des règles de comportement qui contraignent les réponses, des points d\'approbation humaine sur les actions importantes et un registre d\'audit qui consigne ce qui a été décidé. Si votre exigence est qu\'aucun modèle de langage ne participe à la décision, Rasa est la meilleure réponse.',
 				},
 				{
 					question: 'Peut-on faire tourner les deux pendant une transition ?',

@@ -77,8 +77,8 @@ Do not export credentials. Re-enter them into EDDI's vault instead. A migration 
 | --- | --- |
 | Workflow | Package: a versioned bundle of pipeline, prompts, and tool bindings |
 | AI Agent node | Agent, with persistent memory, intent routing, and model cascading |
-| Chat Model node | LLM configuration, switchable across 12 providers |
-| HTTP Request node | `httpCall` tool definition, with SSRF and path traversal guards applied |
+| Chat Model node | LLM configuration, switchable across 19 providers |
+| HTTP Request node | `httpCall` tool definition; cloud metadata addresses are always blocked, private addresses if you switch it on |
 | Connector node | `httpCall` against the vendor API, or an MCP tool |
 | Credentials store | Secrets Vault (AES-256-GCM), referenced by vault key |
 | Memory node | Persistent user memory with commit-flag memory policy |

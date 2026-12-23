@@ -18,7 +18,7 @@ const copy: CompareCopy = {
 		asOfNote: '关于对方工具的信息，已于 2026 年 10 月对照其官方文档和代码仓库核实。这些项目更新很快，决策前请向厂商确认当前行为。',
 		backToHub: '全部对比',
 		hubTitle: 'EDDI 对比：Dify、CrewAI、LangGraph、Microsoft Agent Framework、n8n 等',
-		hubMetaTitle: 'EDDI vs. Dify、CrewAI、LangGraph、Microsoft Agent Framework、n8n、Flowise、Rasa',
+		hubMetaTitle: 'EDDI vs. LangGraph、CrewAI、Dify、n8n 等',
 		hubDescription: 'EDDI 与 Dify、CrewAI、LangChain 和 LangGraph、Microsoft Agent Framework（AutoGen 和 Semantic Kernel）、n8n、Flowise 以及 Rasa 的客观一对一对比，包括对方工具更合适的场景。',
 		hubIntro: '每个页面都在相同维度上将 EDDI 与一个替代方案进行比较：架构、治理、许可证和运维。每页都会坦率说明对方工具在哪些情况下是更好的选择，以及决定迁移时该如何操作。',
 		hubReadMore: '阅读对比',
@@ -48,7 +48,7 @@ const copy: CompareCopy = {
 			tableHeaders: { dimension: '维度', them: 'LangChain / LangGraph', eddi: 'EDDI' },
 			rows: [
 				{ dimension: '形态', them: '导入到你的应用中的代码库', eddi: '可部署的中间件；能运行 Docker 的地方就能运行' },
-				{ dimension: '编排逻辑', them: '位于你代码仓库中的 Python 或 TypeScript 图', eddi: 'JSON 配置和确定性的行为规则（behavior rules），无需重新部署即可修改' },
+				{ dimension: '编排逻辑', them: '位于你代码仓库中的 Python 或 TypeScript 图', eddi: 'JSON 配置和确定性的行为规则（behavior rules），无需重新构建或重启服务器即可修改' },
 				{ dimension: '人工介入', them: '中断机制可让你检查和修改状态；审批界面和策略需要自行构建', eddi: '对话轮次、工具调用和群组阶段均可设置审批关卡，带超时策略，并支持 Manager 和 Slack 审批' },
 				{ dimension: '持久性', them: '持久化执行，持久化方案由你配置', eddi: '对话记忆由平台持久化，并带有 AWAITING_HUMAN 等明确的状态' },
 				{ dimension: 'REST API 与路由', them: '自行构建，或托管在 LangSmith Deployment', eddi: '内置，另含 OpenAPI 3.1、A2A 协议和 SSE 流式传输' },
@@ -56,8 +56,8 @@ const copy: CompareCopy = {
 				{ dimension: '面向非开发人员的界面', them: '自行构建（LangSmith Studio 面向开发者）', eddi: 'EDDI Manager，支持 11 种语言的生产级 React 界面' },
 				{ dimension: '密钥管理', them: '自行构建，或接入外部保险库', eddi: '内置 AES-256-GCM Secrets Vault，以 ${vault:key} 引用' },
 				{ dimension: '可观测性', them: 'LangSmith（商业产品）或自行埋点', eddi: 'Prometheus 指标和自动配置的 Grafana 仪表盘' },
-				{ dimension: '审计与合规', them: '自行构建', eddi: `HMAC 签名、仅追加、带序号校验的审计账本，数据主体权利 API，涵盖 ${FRAMEWORKS} 个合规框架` },
-				{ dimension: '迭代流程', them: '修改代码、评审、测试、部署', eddi: '在界面或 API 中修改配置，即时生效' },
+				{ dimension: '审计与合规', them: '自行构建', eddi: `仅追加、带序号校验的审计账本，设置签名密钥后以 HMAC 签名；数据主体权利 API，涵盖 ${FRAMEWORKS} 个合规框架的指南` },
+				{ dimension: '迭代流程', them: '修改代码、评审、测试、部署', eddi: '在界面或 API 中修改配置，然后部署新版本；服务器持续运行' },
 				{ dimension: '控制能力上限', them: '没有上限。凡是代码能表达的都可以实现', eddi: '设计上受限于配置所能表达的范围' },
 			],
 			betterThemTitle: 'LangChain 和 LangGraph 更合适的场景',
@@ -72,7 +72,7 @@ const copy: CompareCopy = {
 			betterEddi: [
 				'你发现 Day 2 运营清单上的事项，正在占用团队本该用于交付产品的时间。',
 				'提示词工程师和运营人员需要在不提交 pull request 的情况下修改智能体行为。',
-				'多个团队或客户共用一套部署，并需要隔离、配额和成本归属。',
+				'多个团队或客户共用一套部署，并需要工作空间、配额和成本归属（工作空间和配额需在配置中开启）。',
 				'采购方要求在上线前就审计追踪、数据驻留和框架覆盖范围给出答复。',
 				'你希望编排层是一个可以升级的依赖，而不是需要自己维护的代码库。',
 			],
@@ -108,7 +108,7 @@ const copy: CompareCopy = {
 				{
 					question: '配置的能力比代码弱吗？',
 					answer:
-						'是的，而且这是有意为之的取舍。配置无法表达代码能表达的一切。作为交换，你可以无需重新部署即可修改，非工程师也能评审行为，并且在安全评审中无需为运行时代码执行辩护。如果你需要代码提供的控制上限，请使用代码库。',
+						'是的，而且这是有意为之的取舍。配置无法表达代码能表达的一切。作为交换，你可以无需重新构建或重启即可修改，非工程师也能评审行为，并且在安全评审中无需为运行时代码执行辩护。如果你需要代码提供的控制上限，请使用代码库。',
 				},
 				{
 					question: '我们能在保留 LangChain 的同时使用 EDDI 吗？',
@@ -143,7 +143,7 @@ const copy: CompareCopy = {
 				{ dimension: '人工介入', them: '工作流层面的人工介入控制', eddi: '三个层级的关卡：对话轮次（PAUSE_CONVERSATION）、工具调用（toolApprovals）和群组阶段，带超时策略' },
 				{ dimension: '多智能体模式', them: '以代码实现的顺序、并发、交接和群组协作', eddi: '支持 7 种风格的群组讨论（圆桌会议、同行评审、魔鬼代言人、德尔菲法、辩论、专项小组、谈判），并记录决策与异议' },
 				{ dimension: '状态与恢复', them: '工作流运行时中的检查点和时间回溯', eddi: '对话记忆由平台持久化；带有 AWAITING_HUMAN 等明确状态' },
-				{ dimension: '可观测性与审计', them: 'OpenTelemetry 追踪和中间件钩子；数据流向由你决定', eddi: 'Prometheus 指标，外加 HMAC 签名、仅追加、带序号校验并提供验证端点的审计账本' },
+				{ dimension: '可观测性与审计', them: 'OpenTelemetry 追踪和中间件钩子；数据流向由你决定', eddi: 'Prometheus 指标，外加仅追加、带序号校验的审计账本，设置签名密钥后以 HMAC 签名，并提供验证端点' },
 				{ dimension: '密钥与身份', them: '使用你所在平台的机制，例如 Azure 服务', eddi: '内置 AES-256-GCM Secrets Vault；可选的 Keycloak/OIDC，含 eddi-admin 和 eddi-approver 角色' },
 				{ dimension: '生态契合度', them: '与 Microsoft 和 Azure 深度集成，包括 Foundry 托管智能体', eddi: `厂商中立：${LLM_PROVIDERS} 个 LLM 提供商，可通过 Ollama 或 Jlama 使用本地模型，${MCP_TOOLS} 个 MCP 工具` },
 			],
@@ -159,7 +159,7 @@ const copy: CompareCopy = {
 			betterEddi: [
 				'智能体行为必须是评审人员可以阅读、并能在各环境之间推进的配置，无需重新构建。',
 				'安全评审会询问推理时运行了什么代码，而你希望平台给出的答案是“没有”。',
-				'审批必须存在于对话轮次、工具调用和群组阶段层面，并有谁做出了什么决定的签名记录。',
+				'审批必须存在于对话轮次、工具调用和群组阶段层面，并记录谁做出了什么决定。',
 				'你需要现成的 Manager 界面、密钥保险库、API 和审计账本，而不是围绕 SDK 自行拼装。',
 				'你希望保持云中立：Kubernetes、OpenShift、本地部署，或搭配本地模型的离线隔离环境。',
 			],
@@ -206,7 +206,7 @@ const copy: CompareCopy = {
 				'EDDI 与 CrewAI 在多智能体系统方面的对比：Python 中基于角色的 crew 和 flow，与可部署平台上的配置即代码；代码执行、人工介入、治理，以及何时 CrewAI 是更好的工具。',
 			summary: 'Python 中基于角色的 crew 和 flow，对比平台上受治理的多智能体配置。',
 			verdict:
-				'如果你是 Python 团队，希望角色扮演式的智能体围绕任务协作，并以代码定义和调优，<strong>选择 CrewAI</strong>。如果多智能体工作必须作为受治理的服务运行：LLM 周围有确定性规则、审批关卡和签名审计轨迹，且通过配置而非编码实现，<strong>选择 EDDI</strong>。',
+				'如果你是 Python 团队，希望角色扮演式的智能体围绕任务协作，并以代码定义和调优，<strong>选择 CrewAI</strong>。如果多智能体工作必须作为受治理的服务运行：LLM 周围有确定性规则、审批关卡和审计账本，且通过配置而非编码实现，<strong>选择 EDDI</strong>。',
 			whatItIsTitle: 'CrewAI 是什么',
 			whatItIs:
 				'CrewAI 是采用 MIT 许可证的独立 Python 框架，拥有自己的智能体、任务、crew、flow 和工具原语。Crew 是由基于角色的智能体组成的团队，围绕一项任务自主协作。Flow 是事件驱动的工作流，可精确控制执行路径、状态和分支。该项目支持执行期间的人工输入，商业版 CrewAI AMP Suite 则增加了用于托管部署、可观测性、治理和支持的控制平面。',
@@ -222,9 +222,9 @@ const copy: CompareCopy = {
 				{ dimension: '控制流', them: '智能体在运行时决定如何协作；Flow 在代码中增加显式分支', eddi: '确定性的行为规则选择下一步动作；群组风格定义各阶段' },
 				{ dimension: '代码执行', them: '代码解释器工具已从 crewai-tools 中移除，智能体级别的代码执行已被弃用；文档建议使用 E2B 或 Modal 等专用沙箱', eddi: '平台内没有运行时 eval() 或代码执行；逻辑通过声明实现，或放在 MCP 工具或 HTTP 调用之后' },
 				{ dimension: '人工介入', them: '支持执行期间的人工输入', eddi: '对话轮次、工具调用和群组阶段均有关卡，带超时策略，可在 Manager、REST、MCP 或 Slack 中审批' },
-				{ dimension: '多智能体模式', them: '代码中的 crew 流程和 Flow', eddi: '支持 7 种风格外加自定义的群组讨论，记录决策、计票和异议，转录条目带签名' },
+				{ dimension: '多智能体模式', them: '代码中的 crew 流程和 Flow', eddi: '支持 7 种风格外加自定义的群组讨论，记录决策、计票和异议，转录条目可签名' },
 				{ dimension: '管理与治理', them: '追踪和治理由商业版 AMP Suite 中的控制平面提供', eddi: 'Manager 界面、密钥保险库、可选的 Keycloak/OIDC 和审计账本均包含在开源版本中' },
-				{ dimension: '审计轨迹', them: '通过控制平面或你自己的工具实现追踪和可观测性', eddi: 'HMAC 签名、仅追加、带序号校验的账本；GET /auditstore/verify/{conversationId}' },
+				{ dimension: '审计轨迹', them: '通过控制平面或你自己的工具实现追踪和可观测性', eddi: '仅追加、带序号校验的审计账本，设置签名密钥后以 HMAC 签名；GET /auditstore/verify/{conversationId}' },
 				{ dimension: '模型', them: '可从 Python 使用多种提供商', eddi: `${LLM_PROVIDERS} 个 LLM 提供商，外加通过 Ollama 或 Jlama 使用的本地模型` },
 			],
 			betterThemTitle: 'CrewAI 更合适的场景',
@@ -238,7 +238,7 @@ const copy: CompareCopy = {
 			betterEddiTitle: 'EDDI 更合适的场景',
 			betterEddi: [
 				'多智能体行为必须可预测到足以评审：有命名的阶段、记录在案的决策，以及规则，而不是自由发挥的自主性。',
-				'某些工具调用或群组阶段必须由人工批准，且决策必须记录在带签名的账本中。',
+				'某些工具调用或群组阶段必须由人工批准，且决策必须记录在审计账本中。',
 				'你希望治理、管理界面和审计包含在开源版本中，而不是放在单独的商业层级里。',
 				'安全评审会询问推理时运行了什么代码，而你希望平台不运行任何代码。',
 				'非工程师需要在不提交 pull request 的情况下修改智能体行为。',
@@ -304,8 +304,8 @@ const copy: CompareCopy = {
 				{ dimension: 'RAG', them: '内置知识管道，含文档提取', eddi: `${EMBEDDING_PROVIDERS} 个嵌入提供商、${VECTOR_STORES} 个向量存储，外加零基础设施的 httpCall RAG` },
 				{ dimension: '多智能体', them: '在画布上组合智能体和工作流节点', eddi: '支持 7 种风格的群组讨论，记录决策和异议，每个阶段可选人工审批' },
 				{ dimension: '身份与访问', them: '工作空间；SSO 和 RBAC 通过 Dify Enterprise 提供', eddi: '开源版本中提供可选的 Keycloak/OIDC，含 eddi-admin 和 eddi-approver 角色' },
-				{ dimension: '可观测性与审计', them: '日志和监控，与 Langfuse、Opik 和 Arize Phoenix 集成', eddi: 'Prometheus 指标，外加 HMAC 签名、仅追加、带序号校验的审计账本' },
-				{ dimension: '部署', them: 'Dify Cloud、Docker Compose，企业版按需提供', eddi: 'Docker、Helm、Kustomize、OpenShift（Red Hat 认证镜像，通过 OperatorHub 提供 Operator）' },
+				{ dimension: '可观测性与审计', them: '日志和监控，与 Langfuse、Opik 和 Arize Phoenix 集成', eddi: 'Prometheus 指标，外加仅追加、带序号校验的审计账本，设置签名密钥后以 HMAC 签名' },
+				{ dimension: '部署', them: 'Dify Cloud、Docker Compose，企业版按需提供', eddi: 'Docker、Helm、Kustomize、OpenShift（Red Hat 认证镜像）' },
 			],
 			betterThemTitle: 'Dify 更合适的场景',
 			betterThem: [
@@ -319,7 +319,7 @@ const copy: CompareCopy = {
 			betterEddi: [
 				'你的法务团队需要一份明确的 Apache 2.0 许可证，包括在一套部署中服务众多租户或客户的情形。',
 				'安全评审禁止在自动化平台内部执行代码，无论是否有沙箱。',
-				'特定的工具调用或群组阶段需要人工决策，并记录在带签名的账本中。',
+				'特定的工具调用或群组阶段需要人工决策，并记录在审计账本中。',
 				'智能体行为必须作为配置进行版本管理、差异比较，并在各环境之间推进。',
 				'你需要 Kubernetes、OpenShift 或搭配本地模型的离线隔离部署。',
 			],
@@ -366,7 +366,7 @@ const copy: CompareCopy = {
 				'EDDI 与 n8n 在 AI 智能体编排方面的对比：运行时和并发模型、代码执行与安全态势、许可证、治理，以及何时 n8n 仍是更好的工具。',
 			summary: '工作流自动化平台，对比 AI 编排中间件。',
 			verdict:
-				'如果任务是连接 SaaS 系统并自动化业务流程，AI 只是更大工作流中的一个步骤，<strong>选择 n8n</strong>。如果 AI 智能体<em>本身就是</em>产品，并且必须通过企业安全评审：受监管的数据、审计义务、按租户隔离，以及对智能体可执行操作的审批关卡，<strong>选择 EDDI</strong>。',
+				'如果任务是连接 SaaS 系统并自动化业务流程，AI 只是更大工作流中的一个步骤，<strong>选择 n8n</strong>。如果 AI 智能体<em>本身就是</em>产品，并且必须通过企业安全评审：受监管的数据、审计义务，以及对智能体可执行操作的审批关卡，<strong>选择 EDDI</strong>。',
 			whatItIsTitle: 'n8n 是什么',
 			whatItIs:
 				'n8n 是基于 Node.js 构建的工作流自动化平台，拥有可视化画布和数百个预置集成。它可以自行托管，社区庞大且确实活跃，其基于 LangChain 的节点可以让你把 LLM 调用放入任何工作流。它是把各系统连接起来最快的方式之一。',
@@ -376,14 +376,14 @@ const copy: CompareCopy = {
 			tableTitle: '架构与治理',
 			tableHeaders: { dimension: '维度', them: 'n8n', eddi: 'EDDI' },
 			rows: [
-				{ dimension: '运行时', them: 'Node.js 单线程事件循环', eddi: '带虚拟线程（Project Loom）的 JVM，为受 I/O 限制的 LLM 调用提供真正的并行' },
+				{ dimension: '运行时', them: 'Node.js 单线程事件循环', eddi: '带虚拟线程（Project Loom）的 JVM：一个进程使用所有 CPU 核心，许多对话可以同时等待模型' },
 				{ dimension: '自定义逻辑', them: 'Code node 在运行时执行 JavaScript 或 Python', eddi: '零运行时代码求值，智能体行为仅为声明式 JSON' },
 				{ dimension: '许可证', them: 'Sustainable Use License（fair-code），未获 OSI 认证；部分商业用途适用单独条款', eddi: EDDI_LICENSE },
 				{ dimension: '集成广度', them: '数百个预置 SaaS 连接器，这是它最强的资产', eddi: `${MCP_TOOLS} 个 MCP 工具，外加通过 httpCall 接入的任何 OpenAPI 或 REST 端点` },
 				{ dimension: '身份认证', them: '内置用户管理；SSO 在付费层级提供', eddi: '开源版本中提供可选的 Keycloak/OIDC，含 eddi-admin 和 eddi-approver 角色' },
-				{ dimension: '审计轨迹', them: '执行历史和应用日志', eddi: 'HMAC 签名、仅追加、带序号校验的审计账本' },
+				{ dimension: '审计轨迹', them: '执行历史和应用日志', eddi: '仅追加、带序号校验的审计账本，设置签名密钥后以 HMAC 签名' },
 				{ dimension: '人工审批', them: '工作流内的等待节点和手动触发器', eddi: '对话轮次级暂停、逐个工具调用的签核、超时策略、Slack 审批，全部有记录' },
-				{ dimension: '合规态势', them: '按部署各自实现', eddi: `内置 GDPR、HIPAA 和欧盟 AI 法案基础设施，涵盖 ${FRAMEWORKS} 个合规框架` },
+				{ dimension: '合规态势', them: '按部署各自实现', eddi: `擦除、导出、审计和审批功能，并提供涵盖 ${FRAMEWORKS} 个框架的指南，包括 GDPR、HIPAA 和欧盟 AI 法案` },
 			],
 			betterThemTitle: 'n8n 更合适的场景',
 			betterThem: [
@@ -395,8 +395,8 @@ const copy: CompareCopy = {
 			betterEddiTitle: 'EDDI 更合适的场景',
 			betterEddi: [
 				'智能体接触受监管数据，安全评审会询问推理时运行了什么代码。EDDI 的回答是：没有。',
-				'你需要在一套部署中，对众多客户实现按租户隔离、配额和成本归属。',
-				'人工必须在单个工具调用执行之前批准它，且批准记录在带签名的账本中。',
+				'你需要在一套部署中使用工作空间、租户配额和成本归属。工作空间和配额需在配置中开启。',
+				'人工必须在单个工具调用执行之前批准它，且批准记录在审计账本中。',
 				'智能体行为必须作为配置进行版本控制、差异比较，并在各环境之间推进。',
 				`在再分发或离线隔离部署方面，许可证必须明确无疑：${EDDI_LICENSE}。`,
 			],
@@ -405,7 +405,7 @@ const copy: CompareCopy = {
 				'大多数偏智能体型的 n8n 工作流都能顺利映射。无法映射的部分通常是 Code node，这恰恰是关键所在：它们所做的事情必须变为配置或已声明的工具。',
 			migrationSteps: [
 				{ from: '工作流', to: 'EDDI package：由管道、提示词和工具绑定组成的带版本捆绑包' },
-				{ from: 'HTTP Request node', to: 'httpCall 工具定义，并应用 SSRF 防护和路径遍历防护' },
+				{ from: 'HTTP Request node', to: 'httpCall 工具定义。云元数据地址一律被阻止；阻止私有地址是一项可设置的选项' },
 				{ from: 'Code node', to: '行为规则和提示词片段；如果需要真正的逻辑，则使用 MCP 工具' },
 				{ from: '凭据存储', to: 'EDDI Secrets Vault（AES-256-GCM），通过保险库键引用' },
 				{ from: 'AI Agent node', to: '具备持久记忆、意图路由和模型级联的 EDDI 智能体' },
@@ -458,10 +458,10 @@ const copy: CompareCopy = {
 				{ dimension: '许可证', them: 'Apache 2.0，与 EDDI 相同', eddi: EDDI_LICENSE },
 				{ dimension: 'RAG', them: '丰富的加载器和向量存储选择，按流程配置', eddi: `${EMBEDDING_PROVIDERS} 个嵌入提供商、${VECTOR_STORES} 个向量存储，外加零基础设施的 httpCall RAG` },
 				{ dimension: '自定义逻辑', them: 'Custom Function 和 Tool 节点在运行时执行 JavaScript', eddi: '零运行时代码求值；逻辑是声明的，而非执行的' },
-				{ dimension: '多租户', them: '企业版提供工作空间', eddi: '开源版本中提供按租户的配额、成本归属和数据隔离' },
+				{ dimension: '多租户', them: '企业版提供工作空间', eddi: '开源版本中提供按租户的配额、成本归属和按用户工作空间，需在配置中开启' },
 				{ dimension: '记忆', them: '对话缓冲区和外部存储集成', eddi: '持久化的用户记忆、dream consolidation、滚动摘要、感知 token 的窗口管理' },
-				{ dimension: '审计轨迹', them: '执行追踪，面向调试', eddi: 'HMAC 签名、仅追加的账本，面向留存证据' },
-				{ dimension: '部署', them: 'Docker，通常是单实例', eddi: 'Docker、Helm、Kustomize 和 OpenShift（Red Hat 认证镜像，通过 OperatorHub 提供 Operator）' },
+				{ dimension: '审计轨迹', them: '执行追踪，面向调试', eddi: '仅追加的审计账本，设置签名密钥后以 HMAC 签名，面向留存证据' },
+				{ dimension: '部署', them: 'Docker，通常是单实例', eddi: 'Docker、Helm、Kustomize 和 OpenShift（Red Hat 认证镜像）' },
 			],
 			betterThemTitle: 'Flowise 更合适的场景',
 			betterThem: [
@@ -473,10 +473,10 @@ const copy: CompareCopy = {
 			betterEddiTitle: 'EDDI 更合适的场景',
 			betterEddi: [
 				'聊天机器人已成为产品，现在需要 SLA、多租户，以及对变更负责的人。',
-				'提示词工程师必须无需重新部署即可迭代，同时运维人员保有对上线内容的控制。',
+				'提示词工程师必须无需重新构建即可修改智能体，同时运维人员保有对上线内容的控制。',
 				'对话必须能在重启后保留，并在数月之后仍可为监管机构重建。',
 				'人工必须在智能体据此行动之前批准特定的工具调用。',
-				`部署目标是 Kubernetes 或离线隔离的基础设施，并且必须可证明地可复现。每次合并都会运行 ${TESTS} 项测试。`,
+				`部署目标是 Kubernetes 或离线隔离的基础设施，并且必须可复现。EDDI 提供 Helm chart 和 Kustomize overlay，并有 ${TESTS} 项自动化测试覆盖。`,
 			],
 			migrationTitle: '从 Flowise 迁移 chatflow',
 			migrationIntro:
@@ -500,7 +500,7 @@ const copy: CompareCopy = {
 				{
 					question: '两者都是 Apache 2.0。实际区别在哪里？',
 					answer:
-						'许可证相同；运营能力不同。EDDI 在开源版本中提供可选的 OIDC/Keycloak、带签名的审计账本、按租户的配额，以及人工介入的审批关卡，而不是放在企业版之后。',
+						'许可证相同；运营能力不同。EDDI 在开源版本中提供可选的 OIDC/Keycloak、带 HMAC 签名的审计账本、可选的按租户配额，以及人工介入的审批关卡，而不是放在企业版之后。',
 				},
 				{
 					question: 'EDDI 有可视化构建器吗？',
@@ -528,7 +528,7 @@ const copy: CompareCopy = {
 			tableHeaders: { dimension: '维度', them: 'Rasa', eddi: 'EDDI' },
 			rows: [
 				{ dimension: '理解方式', them: '训练式 NLU：基于标注数据的意图分类和实体提取', eddi: 'LLM 理解，外加基于意图的智能体发现与路由' },
-				{ dimension: '修改行为', them: '更新训练数据、重新训练、评估、重新部署', eddi: '编辑 JSON 配置；无需重新训练，也无需重新部署' },
+				{ dimension: '修改行为', them: '更新训练数据、重新训练、评估、重新部署', eddi: '编辑 JSON 配置；无需重新训练，服务器持续运行' },
 				{ dimension: '确定性', them: '高。规则和策略让流程可重复、可测试', eddi: '本质上较低，通过行为规则和审批关卡予以弥补' },
 				{ dimension: '语言', them: 'Python；自定义动作是 Python 代码', eddi: 'JVM 运行时；智能体逻辑是配置，工具是声明式的' },
 				{ dimension: '工具生态', them: '需要你自行构建和托管的自定义动作服务器', eddi: `${MCP_TOOLS} 个 MCP 工具、内置智能体工具，外加任何 OpenAPI 端点` },
@@ -548,7 +548,7 @@ const copy: CompareCopy = {
 				'助手必须基于变化速度快于重新训练周期的文档和系统来回答。',
 				'业务人员需要在没有机器学习工程师、没有训练运行、也没有部署的情况下修改行为。',
 				'问题需要多个专业智能体协作，而不是一棵扁平的意图树。',
-				'你想要 LLM 的灵活性，但合规官要求在上线前具备审批关卡和带签名的日志。',
+				'你想要 LLM 的灵活性，但合规官要求在上线前具备审批关卡和仅追加的审计账本。',
 				`你想避免模型层的锁定：${LLM_PROVIDERS} 个提供商，或通过 Ollama 或 Jlama 使用的本地模型。`,
 			],
 			migrationTitle: '从 Rasa 迁移助手',
@@ -571,7 +571,7 @@ const copy: CompareCopy = {
 				{
 					question: '我们出于合规需要确定性的答案。这是否排除了 EDDI？',
 					answer:
-						'不一定，但这一取舍应当明确。LLM 的输出不是确定性的。EDDI 的应对方式是：用行为规则约束响应，对重大操作设置人工审批关卡，并用带签名的审计账本记录做出了什么决定以及原因。如果你的要求是决策中完全不能有语言模型参与，Rasa 是更好的答案。',
+						'不一定，但这一取舍应当明确。LLM 的输出不是确定性的。EDDI 的应对方式是：用行为规则约束响应，对重大操作设置人工审批关卡，并用审计账本记录做出了什么决定。如果你的要求是决策中完全不能有语言模型参与，Rasa 是更好的答案。',
 				},
 				{
 					question: '过渡期间可以同时运行两者吗？',

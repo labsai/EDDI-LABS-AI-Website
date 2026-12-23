@@ -54,7 +54,7 @@ const copy: DevHomeCopy = {
 		shotLabel: 'Manager screenshot',
 		shotAlts: {
 			rule: 'EDDI Manager: the detail page of an agent with its environments and workflow',
-			llm: 'EDDI Manager: the LLM task editor with provider, trigger actions and system prompt',
+			llm: 'EDDI Manager: the LLM task editor with provider, description and trigger actions',
 		},
 		example: 'Illustrative example',
 		card: {

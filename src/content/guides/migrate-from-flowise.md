@@ -45,7 +45,7 @@ Move when the prototype has picked up production requirements:
 
 - **Several teams or customers share it** and need isolation, quotas, or cost attribution.
 - **Conversations must be reconstructable** months later, for a regulator or an incident review.
-- **Prompt engineers need to iterate** without a redeploy, while operations keeps control of what ships.
+- **Prompt engineers need to change agents** without a rebuild, while operations keeps control of what ships.
 - **A human must approve specific actions** before the agent takes them.
 - **It needs an SLA**, which means it needs someone accountable for changes and a way to know what changed.
 

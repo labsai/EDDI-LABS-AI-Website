@@ -2,9 +2,8 @@
 /**
  * "Config and UI, side by side": three tabs (Behavior rule, LLM task, Human
  * approval). Each shows a real EDDI JSON document on the start side and the
- * matching Manager screenshot on the other. EDDI has no screenshot of the
- * approvals page in src/assets/screenshots, so the third tab shows a stylised,
- * labelled approval card instead of a wrong screenshot.
+ * matching Manager screenshot on the other. The third tab shows a stylised,
+ * labelled approval card.
  * All panels are in the DOM; the first is visible without JS.
  */
 import { Image } from 'astro:assets';
@@ -12,8 +11,8 @@ import JsonBlock from './JsonBlock.astro';
 import { toJson } from '../data/highlight';
 import { getDevHomeCopy } from '../i18n/devhome';
 import type { Locale } from '../i18n';
-import agentDetail from '../assets/screenshots/eddi-v6-screenshot-agents-detail-1.png';
-import llmConfig from '../assets/screenshots/eddi-v6-screenshot-agents-llm-config-1.png';
+import agentDetail from '../assets/screenshots/manager-67-agent.png';
+import llmConfig from '../assets/screenshots/manager-67-llm.png';
 
 interface Props {
 	lang: Locale;
@@ -69,8 +68,8 @@ const pauseJson = toJson({
 });
 
 const tabs = [
-	{ id: 'rule', label: c.tabs.rule, caption: c.captions.rule, json: ruleJson, file: 'behavior.json' },
 	{ id: 'llm', label: c.tabs.llm, caption: c.captions.llm, json: llmJson, file: 'langchain.json' },
+	{ id: 'rule', label: c.tabs.rule, caption: c.captions.rule, json: ruleJson, file: 'behavior.json' },
 	{ id: 'approval', label: c.tabs.approval, caption: c.captions.approval, json: pauseJson, file: 'behavior.json' },
 ] as const;
 ---
@@ -150,7 +149,7 @@ const tabs = [
 	}
 	.sbs-tab:hover { color: var(--color-text); }
 	.sbs-tab[aria-selected='true'] { background: color-mix(in srgb, var(--color-accent) 18%, transparent); color: var(--color-accent-text); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-accent) 40%, transparent); }
-	.sbs-tab:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+	.sbs-tab:focus-visible { outline: 2px solid var(--color-accent-fg); outline-offset: 2px; }
 
 	.sbs-panel[hidden] { display: none; }
 	.sbs-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; align-items: stretch; }

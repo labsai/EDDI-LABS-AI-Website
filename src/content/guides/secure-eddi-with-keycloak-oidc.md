@@ -18,7 +18,7 @@ docsLinks:
 faq:
   - question: Do I have to use Keycloak specifically?
     answer: >-
-      No. Keycloak is what the installer provisions because it is open source and self-hostable, which suits the same audience that self-hosts EDDI. Any OIDC-compliant provider works, including Okta, Auth0, Microsoft Entra ID, and Google Workspace. What changes is where you configure the client and how group claims are named.
+      For the API, no: EDDI checks standard OIDC tokens, and you can set which claim holds the roles. The Manager's login is built for Keycloak. If your organization uses Okta, Auth0, Microsoft Entra ID or another provider, run Keycloak next to EDDI and connect that provider to it as an identity provider.
   - question: Can I enable auth on a deployment that is already running?
     answer: >-
       Yes, and it is a configuration change rather than a reinstall. The ordering is just less pleasant than enabling it up front, because you have to reconcile existing agents and any scripts that were calling the API unauthenticated.
@@ -52,48 +52,51 @@ On a fresh install, the flag does the work:
 curl -fsSL https://raw.githubusercontent.com/labsai/EDDI/main/install.sh | bash -s -- --with-auth
 ```
 
-Or `--full`, which brings up the database, authentication, and monitoring together. This is the path worth taking if you do not already have an identity provider you are required to use, because it gets you a working realm, client, and role mapping without hand-assembly.
+Or `--full`, which brings up PostgreSQL, authentication, and monitoring together. This is the path worth taking if you do not already have an identity provider you are required to use, because it gets you a working realm, client, and role mapping without hand-assembly. The installer prints a one-time password for the `eddi` user, which you change at the first login.
 
 ## Option B: connect an existing identity provider
 
-If your organization already runs Okta, Entra ID, Auth0, or a Keycloak you do not control, you are registering EDDI as a client rather than standing up a new provider.
+If your organization already runs Keycloak, you register EDDI there rather than standing up a new one. With Okta, Entra ID or Auth0, EDDI can check that provider's tokens on the API directly, but the Manager's login needs a Keycloak in between that brokers it.
 
-The shape of the work is the same in every provider:
+The steps:
 
-1. **Create a confidential client** for EDDI. It needs a client ID, a client secret, and the redirect URI for your EDDI host.
-2. **Add a groups or roles claim** to the token. EDDI reads roles from the token, so if your provider does not include group membership by default you have to add the claim mapper. This is the step people most often miss, and the symptom is a successful login with no permissions.
-3. **Create three groups** matching EDDI's roles, described below.
-4. **Point EDDI at the provider** through its OIDC environment configuration: issuer URL, client ID, and client secret. Put the secret in the vault rather than in the compose file.
+1. **Register the API** as `eddi-backend`. EDDI only checks the tokens it receives and never starts a login itself, so this client needs no secret and no redirect URI.
+2. **Create a public client for the Manager** with the ID `eddi-frontend` and the redirect URI of your EDDI host. The Manager signs in through it in the browser, and the ID is fixed.
+3. **Put `eddi-backend` into the token's audience.** EDDI answers 401 to tokens without it. In Keycloak this is an audience mapper on every client whose tokens EDDI should accept.
+4. **Put the roles into the token.** EDDI reads them from `realm_access/roles`, which is where Keycloak puts realm roles. For another provider, set `quarkus.oidc.roles.role-claim-path` to the claim that holds them. The symptom of a miss is a successful login with no permissions.
+5. **Point EDDI at the provider** with `QUARKUS_OIDC_TENANT_ENABLED=true`, `QUARKUS_OIDC_AUTH_SERVER_URL` and `QUARKUS_OIDC_CLIENT_ID=eddi-backend`. Also set `EDDI_KEYCLOAK_PUBLIC_URL` to the Keycloak address the browser uses, without the realm path. Without it, the Manager looks for Keycloak at `http://localhost:8180`. If EDDI reaches Keycloak under a different address than the browser does, set `QUARKUS_OIDC_TOKEN_ISSUER` to the public issuer as well.
 
-The exact environment variable names and the full OIDC configuration surface are in the deployment reference linked at the end. They change more often than the concepts do, which is why this guide does not reproduce them.
+The full list of OIDC settings is in the reference linked at the end.
 
-## The three roles
+## The five roles
 
-EDDI's RBAC is deliberately small, which makes it easy to map onto whatever group structure you already have:
+No role includes another, so give a person every role they need:
 
 | Role | Can do | Give it to |
 | --- | --- | --- |
-| `admin` | Everything, including vault access and user management | Platform owners, a short list |
-| `editor` | Create and modify agents, prompts, and tools; deploy changes | Prompt engineers, developers |
-| `viewer` | Read agents, conversations, and metrics; change nothing | Analysts, support, auditors |
+| `eddi-admin` | Everything, including agent setup, the vault, data requests, logs and the audit ledger | Platform owners, a short list |
+| `eddi-editor` | Create and change agents, prompts and tools; deploy them | Prompt engineers, developers |
+| `eddi-user` | Hold conversations with agents | People who use the agents |
+| `eddi-viewer` | Read and converse over MCP; over REST only the documentation, usage and workspace listings | MCP clients that must not change anything |
+| `eddi-approver` | Decide pending approvals | People who sign off agent actions |
 
 Two things worth deciding deliberately rather than by default.
 
-**Vault access follows `admin`.** If a prompt engineer needs to reference a secret, they reference it by vault key; they do not need to read its value. Resist the pull to hand out `admin` so someone can check whether a key is set.
+**Vault access follows `eddi-admin`.** If a prompt engineer needs to reference a secret, they reference it by vault key; they do not need to read its value. Resist the pull to hand out `eddi-admin` so someone can check whether a key is set.
 
-**`viewer` sees conversations.** That is the point of the role for support and audit work, but conversations contain whatever users typed. Treat `viewer` as data access, not as a harmless read-only tier, and scope it the way your data policy requires.
+**`eddi-viewer` is not an auditor role.** It sees only its own conversations. Reading the audit ledger or the logs of other people takes `eddi-admin`, and scraping metrics takes `eddi-admin` or `eddi-metrics`.
 
 ## Verify it actually works
 
 The check that matters is negative: confirm the unauthenticated path is closed.
 
 ```bash
-curl -i http://localhost:7070/administration/agents/setup
+curl -i http://localhost:7070/agentstore/agents/descriptors
 ```
 
-You want a 401. If you get anything that looks like a normal API response, authentication is not applied to the administration surface, and you should stop and fix that before going further.
+You want a 401. If you get anything that looks like a normal API response, authentication is not applied to the management API, and you should stop and fix that before going further.
 
-Then confirm the positive path: log in through the browser, and confirm each of the three roles behaves as it should. The useful test is not that `admin` works, it is that `viewer` is genuinely unable to modify an agent. Role mappings that silently grant more than intended are the common failure, and they only show up if you test for refusal rather than for success.
+Then confirm the positive path: log in to the Manager through the browser, and confirm each role you hand out behaves as it should. The useful test is not that `eddi-admin` works, but that `eddi-user` cannot modify an agent. Role mappings that silently grant more than intended are the common failure, and they only show up if you test for refusal rather than for success.
 
 ## Machine clients
 
@@ -103,6 +106,6 @@ This matters more than it sounds. A pipeline authenticating as a departed employ
 
 ## Once this is done
 
-Every authenticated action lands in the immutable audit ledger with an identity attached, which is what makes the ledger useful as evidence rather than as a log. Before authentication, the ledger can tell you what happened; after it, the ledger can tell you who.
+Administrative changes and agent turns now land in the append-only audit ledger with an identity attached. Before authentication, the ledger can tell you what happened; after it, who did it. Reads are not recorded. If you need a record of who looked at what, take it from your reverse proxy's access log.
 
-If this deployment handles regulated data, the compliance page covers which frameworks the platform addresses and what remains your responsibility. Authentication is a precondition for most of them, not a nice-to-have.
+If this deployment handles regulated data, the compliance page covers which frameworks the platform addresses and what remains your responsibility. Authentication is a precondition for most of them.

@@ -36,7 +36,7 @@ An agent that can only talk is a chatbot. An agent that can call your systems is
 
 **httpCall** declares an HTTP request that EDDI makes on the agent's behalf: method, URL, headers, body, and how the response maps back into the conversation. Use it for your own REST endpoints and anything with an OpenAPI description.
 
-**MCP tools** are capabilities exposed over the Model Context Protocol. EDDI ships 108 of them covering the platform itself, plus 12 built-in agent tools for common jobs like web search, calculation, scraping, and PDF reading. External MCP servers plug in the same way.
+**MCP tools** are capabilities exposed over the Model Context Protocol. EDDI ships 108 of them covering the platform itself, plus 12 built-in agent tools for common jobs like web search, calculation, scraping, and PDF reading. The built-in tools are off until you enable them for an agent. External MCP servers plug in the same way.
 
 The rule of thumb: httpCall for your APIs, MCP when something already speaks the protocol. Do not build an MCP server to expose a REST endpoint you could declare directly.
 
@@ -60,17 +60,17 @@ The exact schema for `httpCall` definitions lives in the agent configuration ref
 
 **Parameters need types and constraints.** The tighter the parameter schema, the less room there is for the model to invent a plausible value. An enum beats a free-text string every time the set is actually closed.
 
-**Credentials go in the vault.** Reference them by vault key in the tool definition, never as a literal. Beyond the obvious, this is what keeps configuration exports and environment promotions safe, because EDDI scrubs vault references and cannot scrub a pasted string.
+**Credentials go in the vault.** Reference them by vault key in the tool definition, never as a literal. Beyond the obvious, this is what keeps configuration exports and environment promotions safe, because a reference contains no secret. EDDI removes plaintext keys it recognizes on export, but it cannot recognize every pasted string.
 
 ## The guardrails that matter
 
-EDDI applies SSRF protection and path traversal guards to outbound calls, which handles a category of attack where a crafted input turns your agent into a proxy into your internal network. That is platform-level and automatic.
+A crafted input can try to turn your agent into a proxy into your internal network. EDDI always checks URLs the model chooses, and always blocks cloud metadata addresses. For httpCall, MCP and A2A targets that you configure, private addresses are allowed by default, because those often are internal services. Set `eddi.security.ssrf-protection.enabled=true` to block them too, in particular if any part of a configured URL comes from user input.
 
 The part that is yours to configure:
 
 **Declare only what the agent should have.** This is the strongest control available and the easiest to get lazy about. An endpoint that is not declared cannot be called, no matter what a user types. Resist declaring a general-purpose "call any URL" tool, which discards the entire boundary.
 
-**Gate the consequential calls.** EDDI supports per-tool-call human approval: the agent proposes the call, a human approves or rejects it, and the decision is recorded in the immutable audit ledger. Timeout policies decide what happens when nobody responds, and the options include auto-reject and abort, not just auto-approve.
+**Gate the consequential calls.** EDDI supports per-tool-call human approval: the agent proposes the call, a human approves or rejects it, and the decision is recorded in the append-only audit ledger. Timeout policies decide what happens when nobody responds, and the options include auto-reject and abort, not just auto-approve.
 
 The line worth drawing is reads versus writes, or more precisely reversible versus not. Looking up an order needs no gate. Issuing a refund does.
 

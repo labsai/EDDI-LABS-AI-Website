@@ -203,6 +203,9 @@ const p = t.legal.privacy;
 		-webkit-text-fill-color: transparent;
 		background-clip: text;
 	}
+	html[data-theme='light'] .legal-hero h1 {
+		background-image: linear-gradient(135deg, var(--color-accent-600), var(--color-accent-700));
+	}
 
 	.legal-updated {
 		font-size: 0.9375rem;
@@ -264,14 +267,14 @@ const p = t.legal.privacy;
 	}
 
 	.legal-section :global(a) {
-		color: var(--color-accent-400);
+		color: var(--color-accent-text);
 		text-decoration: underline;
-		text-decoration-color: color-mix(in srgb, var(--color-accent-400) 40%, transparent);
+		text-decoration-color: color-mix(in srgb, var(--color-accent-text) 40%, transparent);
 		transition: text-decoration-color 0.2s;
 	}
 
 	.legal-section :global(a:hover) {
-		text-decoration-color: var(--color-accent-400);
+		text-decoration-color: var(--color-accent-text);
 	}
 
 	.legal-section :global(strong) {

@@ -57,7 +57,7 @@ export interface IntegrationsUi {
 	copied: string;
 	/** Used as `{name} in EDDI` for the structured data headline and the meta title. */
 	pageTitle: string;
-	/** Short meta description template, {name} and {summary}. */
+	/** Meta description template. {summary} already names the product; {name} is available too. */
 	pageDescription: string;
 	ctaTitle: string;
 	/** HTML. */
@@ -73,7 +73,7 @@ export interface IntegrationsCopy {
 const copy: IntegrationsCopy = {
 	ui: {
 		title: 'Integrations',
-		metaTitle: 'EDDI Integrations: Slack, Email, MCP, OpenAPI, SAP, vector stores and Kubernetes',
+		metaTitle: 'EDDI Integrations: Slack, MCP, OpenAPI, SAP, RAG',
 		description:
 			'How EDDI connects to Slack, email, Open WebUI, Keycloak, MCP and A2A, any REST API through OpenAPI, SAP through its APIs, six vector stores, Kubernetes, OpenShift and Ollama. Each page has the real configuration.',
 		heroTitle: 'EDDI',
@@ -107,7 +107,7 @@ const copy: IntegrationsCopy = {
 		copy: 'Copy',
 		copied: 'Copied',
 		pageTitle: '{name} in EDDI',
-		pageDescription: '{name}: {summary}',
+		pageDescription: '{summary}',
 		ctaTitle: 'Do not see your system?',
 		ctaDesc: 'Describe it to us or start from the <a href="/integrations/openapi/">OpenAPI</a> route. If it has an API, an agent can call it, with approvals and an audit trail.',
 	},
@@ -251,9 +251,9 @@ const copy: IntegrationsCopy = {
 			],
 			steps: [
 				'Run the installer with <code>--with-auth</code>. It starts Keycloak and imports the <code>eddi</code> realm on first boot.',
-				'Set a password for the <code>eddi</code> user in the Keycloak admin console. The shipped realm has none.',
-				'Sign in to the Manager. Give people the roles they need and add approvers to <code>eddi-approver</code>.',
-				'For an existing identity provider, set the <code>QUARKUS_OIDC_*</code> variables (tenant enabled, auth server URL, client id, client secret).',
+				'Sign in as <code>eddi</code> with the one-time password the installer prints, and set your own at the first login. The other accounts ship without a password.',
+				'In the Keycloak admin console, give people the roles they need and add approvers to <code>eddi-approver</code>.',
+				'For an existing identity provider, set the <code>QUARKUS_OIDC_*</code> variables (tenant enabled, auth server URL, client id). EDDI only checks tokens, so it needs no client secret. Tokens must carry the audience <code>eddi-backend</code>, and roles are read from <code>realm_access/roles</code> unless you set another path. The Manager signs in through a public client with the id <code>eddi-frontend</code> and needs <code>EDDI_KEYCLOAK_PUBLIC_URL</code>, the Keycloak address the browser uses.',
 				'In an HTTP call, use <code>${caller:token}</code> to call an API with the signed-in user\'s own token instead of one shared credential.',
 			],
 			captions: [
@@ -266,7 +266,7 @@ const copy: IntegrationsCopy = {
 				'With <code>${caller:token}</code> the audit trail records the real user. A shared static credential would collapse every action into one principal.',
 			],
 			goodToKnow: [
-				'Authentication is optional and off by default. Keycloak is what the installer provisions. Other OIDC providers use the same settings, and some details (for example the advertised token endpoint for A2A) assume Keycloak paths unless you set them.',
+				'Authentication is optional and off by default. Keycloak is what the installer provisions, and the Manager\'s login needs it. Other OIDC providers can issue API tokens, or sit behind Keycloak as an identity provider, and some details (for example the advertised token endpoint for A2A) assume Keycloak paths unless you set them.',
 				'The shipped realm import is one-shot. Later edits to the JSON do not reach a running Keycloak.',
 			],
 		},
@@ -407,7 +407,7 @@ const copy: IntegrationsCopy = {
 			],
 			governance: [
 				'Approval patterns can address what a tool calls (<code>http.post:*</code>), which stays correct when an operationId changes.',
-				'Outbound calls are protected against SSRF and path traversal by the platform.',
+				'Calls to cloud metadata addresses are always blocked. To also block private addresses, set <code>eddi.security.ssrf-protection.enabled=true</code>.',
 				'Through REST, <code>setup-api</code> accepts a <code>hitlConfig</code>, so an agent can be provisioned with its write tools gated from the first version. The MCP tool cannot set it.',
 				'Decisions land in the audit ledger.',
 			],
@@ -434,7 +434,7 @@ const copy: IntegrationsCopy = {
 				'Writes wait for a human. Reads go through.',
 			],
 			governance: [
-				'Writes are held for approval, with the decision recorded in the HMAC-signed, append-only audit ledger.',
+				'Writes are held for approval, with the decision recorded in the append-only audit ledger. Entries are HMAC-signed once a signing key is set.',
 				'Credentials stay in the vault and never appear in the agent configuration or in exports.',
 				'The endpoint allow-list means an undeclared SAP operation cannot be called, whatever a user types.',
 			],
@@ -590,8 +590,8 @@ const copy: IntegrationsCopy = {
 			],
 			captions: [
 				'EDDI and MongoDB in one command. The pod waits until the eddi-secrets Secret exists.',
-				'Helm install with a generated vault master key.',
-				'The Helm values that switch the datastore to PostgreSQL.',
+				'Helm install from a clone of the EDDI repository, with a generated vault master key and MongoDB password. The two allow settings switch the login requirement off, so use it only through a port-forward. For anything others can reach, enable OIDC instead.',
+				'The Helm values that switch the datastore to PostgreSQL. The chart also requires <code>postgres.password</code>.',
 			],
 			governance: [
 				'No manifest ever writes the master-key Secret, so a re-apply cannot replace a live key and make existing secrets undecryptable.',
@@ -604,27 +604,28 @@ const copy: IntegrationsCopy = {
 			],
 		},
 		openshift: {
-			summary: 'EDDI ships a Red Hat certified container image built on UBI 10 that runs non-root on OpenShift 4.12 or newer, plus an Operator for OperatorHub.',
+			summary: 'EDDI ships a Red Hat certified container image built on UBI 10 that runs non-root on OpenShift 4.12 or newer. Install it with the Helm chart.',
 			gets: [
 				'A Red Hat certified image',
 				'Non-root execution as UID 185 on a UBI 10 base with OpenJDK 25',
-				'An Operator that creates an EDDI instance and a route from a custom resource',
+				'The same Helm chart as on any Kubernetes cluster, with MongoDB or PostgreSQL',
 				'Certification checked in CI with Red Hat preflight',
 			],
 			steps: [
-				'On OpenShift 4.12 or newer, open OperatorHub and install the EDDI Operator.',
-				'Create an <code>Eddi</code> instance from Installed Operators, with the size and storage for MongoDB.',
-				'The Operator creates the route automatically.',
+				'On OpenShift 4.12 or newer, install the Helm chart from the EDDI repository.',
+				'Choose MongoDB or PostgreSQL in the Helm values.',
+				'Create a route to the <code>eddi</code> service once authentication is on.',
 				'Add authentication and secrets as you would on any cluster.',
 			],
-			captions: ['An Eddi custom resource from the docs.'],
+			captions: ['Helm install with generated passwords and no login, for use through a port-forward only. For anything others can reach, enable OIDC instead.'],
 			governance: [
 				'The container runs as a non-root user, and the image carries third-party license files.',
 				'Releases are checked against Red Hat certification requirements in CI.',
 				'Production start still requires OIDC unless you opt out explicitly.',
 			],
 			goodToKnow: [
-				'The Operator is being updated for EDDI 6 to support both MongoDB and PostgreSQL. The generic Kubernetes route works on any conformant cluster.',
+				'An EDDI Operator exists in OperatorHub, but it only covers MongoDB and is not verified against EDDI 6. Use the Helm chart for EDDI 6.',
+				'The chart runs its pods under fixed user IDs, which the default OpenShift security policy refuses. Allow them for the service account, for example with the <code>nonroot-v2</code> security context constraint.',
 				'A RHEL 8 host is not supported for the UBI 10 image. RHEL 9 or newer is.',
 			],
 		},

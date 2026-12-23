@@ -185,52 +185,52 @@ const enterpriseCtaHref = SOLUTIONS_LIVE ? solutionsUrl(lang) : localePath(lang,
 	<div class="trust-signals-grid not-content">
 		<div class="trust-signal-card">
 			<div class="trust-signal-icon" aria-hidden="true">🛡️</div>
-			<h4 class="trust-signal-title">{trust.devOpenSSF}</h4>
+			<h3 class="trust-signal-title">{trust.devOpenSSF}</h3>
 			<p class="trust-signal-desc">{trust.devOpenSSFDesc}</p>
 		</div>
 		<div class="trust-signal-card">
 			<div class="trust-signal-icon" aria-hidden="true">📋</div>
-			<h4 class="trust-signal-title">{trust.devScorecard}</h4>
+			<h3 class="trust-signal-title">{trust.devScorecard}</h3>
 			<p class="trust-signal-desc">{trust.devScorecardDesc}</p>
 		</div>
 		<div class="trust-signal-card">
 			<div class="trust-signal-icon" aria-hidden="true">📊</div>
-			<h4 class="trust-signal-title">{trust.devCodacy}</h4>
+			<h3 class="trust-signal-title">{trust.devCodacy}</h3>
 			<p class="trust-signal-desc">{trust.devCodacyDesc}</p>
 		</div>
 		<div class="trust-signal-card">
 			<div class="trust-signal-icon" aria-hidden="true">🐳</div>
-			<h4 class="trust-signal-title">{trust.devDocker}</h4>
+			<h3 class="trust-signal-title">{trust.devDocker}</h3>
 			<p class="trust-signal-desc">{trust.devDockerDesc}</p>
 		</div>
 		<div class="trust-signal-card">
 			<div class="trust-signal-icon" aria-hidden="true">✅</div>
-			<h4 class="trust-signal-title">{trust.devCI}</h4>
+			<h3 class="trust-signal-title">{trust.devCI}</h3>
 			<p class="trust-signal-desc">{trust.devCIDesc}</p>
 		</div>
 		<div class="trust-signal-card">
 			<div class="trust-signal-icon" aria-hidden="true">🔍</div>
-			<h4 class="trust-signal-title">{trust.devCodeQL}</h4>
+			<h3 class="trust-signal-title">{trust.devCodeQL}</h3>
 			<p class="trust-signal-desc">{trust.devCodeQLDesc}</p>
 		</div>
 		<div class="trust-signal-card">
 			<div class="trust-signal-icon" aria-hidden="true">🧪</div>
-			<h4 class="trust-signal-title">{trust.devTests}</h4>
+			<h3 class="trust-signal-title">{trust.devTests}</h3>
 			<p class="trust-signal-desc">{trust.devTestsDesc}</p>
 		</div>
 		<div class="trust-signal-card">
 			<div class="trust-signal-icon" aria-hidden="true">🔗</div>
-			<h4 class="trust-signal-title">{trust.devIntegration}</h4>
+			<h3 class="trust-signal-title">{trust.devIntegration}</h3>
 			<p class="trust-signal-desc">{trust.devIntegrationDesc}</p>
 		</div>
 		<div class="trust-signal-card">
 			<div class="trust-signal-icon" aria-hidden="true">🖥️</div>
-			<h4 class="trust-signal-title">{trust.devE2E}</h4>
+			<h3 class="trust-signal-title">{trust.devE2E}</h3>
 			<p class="trust-signal-desc">{trust.devE2EDesc}</p>
 		</div>
 		<div class="trust-signal-card">
 			<div class="trust-signal-icon" aria-hidden="true">⚖️</div>
-			<h4 class="trust-signal-title">{trust.devApache}</h4>
+			<h3 class="trust-signal-title">{trust.devApache}</h3>
 			<p class="trust-signal-desc">{trust.devApacheDesc}</p>
 		</div>
 	</div>
@@ -321,6 +321,9 @@ const enterpriseCtaHref = SOLUTIONS_LIVE ? solutionsUrl(lang) : localePath(lang,
 	background-clip: text;
 	line-height: 1.1;
 }
+html[data-theme='light'] .trust-stat-value {
+	background-image: linear-gradient(135deg, var(--color-accent-600), var(--color-accent-700));
+}
 .trust-stat-label {
 	font-size: 0.75rem;
 	color: var(--color-text-subtle);
@@ -391,7 +394,7 @@ const enterpriseCtaHref = SOLUTIONS_LIVE ? solutionsUrl(lang) : localePath(lang,
 	justify-content: center;
 	font-size: 0.8125rem;
 	font-weight: 700;
-	color: var(--color-accent);
+	color: var(--color-accent-fg);
 	background: color-mix(in srgb, var(--color-accent) 12%, var(--color-bg, #09090b));
 	border: 1px solid color-mix(in srgb, var(--color-accent) 30%, transparent);
 	box-shadow: 0 0 16px color-mix(in srgb, var(--color-accent) 20%, transparent);
@@ -462,7 +465,7 @@ const enterpriseCtaHref = SOLUTIONS_LIVE ? solutionsUrl(lang) : localePath(lang,
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	color: var(--color-accent);
+	color: var(--color-accent-fg);
 	box-shadow: 0 0 24px color-mix(in srgb, var(--color-accent) 20%, transparent);
 	transition: all 0.4s ease;
 }
@@ -501,7 +504,7 @@ const enterpriseCtaHref = SOLUTIONS_LIVE ? solutionsUrl(lang) : localePath(lang,
 	gap: 0.5rem;
 	font-size: 0.9375rem;
 	font-weight: 600;
-	color: var(--color-accent);
+	color: var(--color-accent-fg);
 	text-decoration: none;
 	transition: opacity 0.2s;
 }
